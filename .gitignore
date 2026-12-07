@@ -23,3 +23,7 @@ Thumbs.db
 
 # Tài liệu tham khảo của môn (không nộp kèm)
 MI-OOP-*.pdf
+
+# Danh sách lớp do giảng viên cung cấp — chứa MSSV/họ tên của sinh viên khác.
+# Giữ trên máy, KHÔNG đưa vào repo. Rubric (Checklist_BTL_LTHDT_v2.xlsx) thì có commit.
+174373-OOP-nhom-final.xlsx
