@@ -1,0 +1,25 @@
+# .NET build output
+bin/
+obj/
+out/
+dist/
+*.user
+*.suo
+.vs/
+
+# Test output — chép tệp .trx cuối cùng vào docs/evidence/ khi nộp
+TestResults/
+*.trx
+
+# Công cụ
+__pycache__/
+*.pyc
+.idea/
+
+# Hệ điều hành
+Thumbs.db
+*~
+~$*
+
+# Tài liệu tham khảo của môn (không nộp kèm)
+MI-OOP-*.pdf
