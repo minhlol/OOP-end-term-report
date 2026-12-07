@@ -109,9 +109,11 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 | 14 | `Augmentation` | một đường tăng luồng + lượng tăng + tổng luồng sau đó | — |
 | 15 | `MinimumCut` | phân hoạch phía nguồn/phía đích + sức chứa lát cắt | — |
 
-- **Bốn kiểu hỗ trợ** — `ValidationIssue`, `VertexVisualState`, `LayoutResult`,
-  `TimelineSnapshot` — trình bày ở **bảng riêng**, ghi rõ "kiểu hỗ trợ, không tính vào
-  15 lớp thực thể". Tổng 19 kiểu; báo cáo **không** được gọi 19 là "19 lớp thực thể".
+- **Năm kiểu hỗ trợ** — `ValidationIssue`, `VertexVisualState`, `EdgeVisualState`,
+  `LayoutResult`, `TimelineSnapshot` — trình bày ở **bảng riêng**, ghi rõ "kiểu hỗ trợ,
+  không tính vào 15 lớp thực thể". Tổng 20 kiểu; báo cáo **không** được gọi 20 là
+  "20 lớp thực thể". (`EdgeVisualState` được thêm trong Ngày 2 khi tách nhãn cạnh khỏi
+  nhãn đỉnh — xem nhật ký quyết định.)
 - Các lớp **không** nằm trong 15 nhưng có mặt trong sơ đồ lớp (Command 6 lớp, giao diện,
   repository, service, ViewModel) trình bày ở Phần II, không trộn vào bảng B2.
 - Câu bắt buộc: nêu tiêu chí "thực thể" đã dùng (khái niệm miền dùng chung, có ngữ nghĩa
@@ -251,8 +253,18 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 - Ba lỗi thật đã sửa, mỗi lỗi: triệu chứng → nguyên nhân → cách sửa → test hồi quy.
 
 **V.6. Kết luận và hướng phát triển** — *dòng 20*
-- Đối chiếu lại mục tiêu; hạn chế đã biết (chỉ 3 thuật toán; không có đồ thị động);
-  hướng phát triển 3–4 ý, ngắn.
+- Đối chiếu lại mục tiêu; hạn chế đã biết; hướng phát triển 3–4 ý, ngắn.
+- **Hạn chế bắt buộc phải nêu (nguyên văn ý, không giấu):**
+  *"Mô hình đồ thị hiện tại không hỗ trợ cạnh song song giữa cùng một cặp đỉnh có thứ tự.
+  Các cạnh như vậy sinh ra id trùng và bị BR2 từ chối."*
+  Kèm ghi chú: id đỉnh bị cấm chứa `->` và `,` để id cạnh sinh tự động `<from>-><to>`
+  luôn đọc ngược được duy nhất.
+- Hạn chế khác: chỉ 3 thuật toán; không có đồ thị động; A* chỉ tối ưu khi BR7 thoả.
+- **Chính sách BR7 phải nói rõ:** hình học không thoả thì **từ chối chạy** (ném
+  `ValidationException` mang mã BR7, không ghi bước nào), **không** tự động thay bằng
+  `ZeroHeuristic`. Nhờ vậy một lần chạy được báo là "A* + Euclid" không bao giờ thực chất
+  lại chạy bằng h = 0; muốn dùng h = 0 thì người dùng chọn heuristic zero một cách tường
+  minh, và khi đó báo cáo không được nói A* cắt được đỉnh.
 
 ---
 
