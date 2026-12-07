@@ -1,0 +1,82 @@
+using System.IO;
+using GraphLab.Core.Error;
+using GraphLab.Core.Model;
+using GraphLab.Core.Persistence;
+using GraphLab.Tests.TestSupport;
+using Xunit;
+
+namespace GraphLab.Tests.Persistence;
+
+public class CsvRepositoryTests
+{
+    private readonly CsvGraphRepository _repo = new();
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void BR08_MalformedWeightReportsLineNumber()
+    {
+        var ex = Assert.Throws<ValidationException>(() => _repo.Load(TestData.Path("malformed.csv")));
+
+        var issue = Assert.Single(ex.Issues);
+        Assert.Equal(5, issue.Line);
+        Assert.Contains("không phải số", issue.Message);
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void BR08_VertexBeforeGraphHeaderReportsLineNumber()
+    {
+        var path = TestData.TempFile();
+        try
+        {
+            File.WriteAllText(path, "vertex,a,A,0,0\n");
+
+            var ex = Assert.Throws<ValidationException>(() => _repo.Load(path));
+
+            Assert.Equal(1, Assert.Single(ex.Issues).Line);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void Load_SampleSmallWeighted_HasExpectedShape()
+    {
+        var graph = _repo.Load(TestData.Path("small-weighted.csv"));
+
+        Assert.Equal("small-weighted", graph.Name);
+        Assert.False(graph.IsDirected);
+        Assert.Equal(5, graph.VertexCount);
+        Assert.Equal(6, graph.EdgeCount);
+        Assert.True(graph.GetVertex("A").HasAlgorithmicCoordinates);
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void BR11_CsvRoundTripPreservesGraph()
+    {
+        var original = _repo.Load(TestData.Path("small-weighted.csv"));
+        var first = TestData.TempFile();
+        var second = TestData.TempFile();
+
+        try
+        {
+            _repo.Save(original, first);
+            var reloaded = _repo.Load(first);
+            _repo.Save(reloaded, second);
+
+            Assert.Equal(File.ReadAllText(first), File.ReadAllText(second));
+            Assert.Equal(original.VertexCount, reloaded.VertexCount);
+            Assert.Equal(original.EdgeCount, reloaded.EdgeCount);
+            Assert.Equal(original.IsDirected, reloaded.IsDirected);
+        }
+        finally
+        {
+            File.Delete(first);
+            File.Delete(second);
+        }
+    }
+}

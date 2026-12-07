@@ -1,0 +1,5 @@
+﻿# Tep co loi o dong 5: trong so khong phai so
+graph,broken,UNDIRECTED
+vertex,a,A,0,0
+vertex,b,B,10,0
+edge,a,b,khong-phai-so

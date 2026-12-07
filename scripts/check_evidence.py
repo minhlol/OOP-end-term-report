@@ -370,13 +370,18 @@ def check_trx(root: Path, strict: bool) -> Result:
         return r
 
     owner_by_id: dict[str, str] = {}
+    owner_by_name: dict[str, str] = {}
     for node in tree.iter():
         if _local(node.tag) != "UnitTest":
             continue
         test_id = node.get("id") or ""
+        name = node.get("name") or ""
         owner = _match_owner(_owners_of(node))
         if owner:
-            owner_by_id[test_id] = owner
+            if test_id:
+                owner_by_id[test_id] = owner
+            if name:
+                owner_by_name[name] = owner
 
     declared_counters = None
     for node in tree.iter():
@@ -393,6 +398,10 @@ def check_trx(root: Path, strict: bool) -> Result:
             continue
         outcome = (node.get("outcome") or "").lower()
         owner = owner_by_id.get(node.get("testId") or "")
+        if owner is None:
+            # Một số ca Theory có testId không khớp UnitTest.id: tra theo tên phương thức.
+            name = (node.get("testName") or "").split("(", 1)[0]
+            owner = owner_by_name.get(name)
         ok = outcome == "passed"
         if owner is None:
             unowned += 1
@@ -579,7 +588,11 @@ def check_core_independence(root: Path) -> Result:
     forbidden = ("avalonia", "graphlab.app", "communitytoolkit.mvvm")
     hits: list[str] = []
     for path in iter_files(core, ("*.cs", "*.csproj")):
-        for lineno, line in enumerate(read_text(path).splitlines(), 1):
+        raw = read_text(path)
+        # Chú thích không phải phụ thuộc: một câu như "Core không phụ thuộc Avalonia"
+        # sẽ bị bắt oan nếu quét nguyên văn.
+        text = strip_code(raw) if path.suffix == ".cs" else raw
+        for lineno, line in enumerate(text.splitlines(), 1):
             lowered = line.lower()
             if any(token in lowered for token in forbidden):
                 hits.append(f"{path.relative_to(root)}:{lineno}: {line.strip()[:100]}")

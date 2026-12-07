@@ -1,0 +1,13 @@
+# 5 dinh, vo huong. Duong di ngan nhat A -> E la A-C-B-D-E = 11
+graph,small-weighted,UNDIRECTED
+vertex,A,A,0,0
+vertex,B,B,200,0
+vertex,C,C,0,80
+vertex,D,D,200,140
+vertex,E,E,320,80
+edge,A,B,4
+edge,A,C,1
+edge,C,B,2
+edge,B,D,5
+edge,C,D,8
+edge,D,E,3
