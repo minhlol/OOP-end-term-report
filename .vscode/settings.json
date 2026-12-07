@@ -1,0 +1,15 @@
+﻿{
+  "files.watcherExclude": {
+    "**/paper/*.aux": true,
+    "**/paper/*.log": true,
+    "**/paper/*.out": true,
+    "**/paper/*.synctex.gz": true,
+    "**/paper/*.fls": true,
+    "**/paper/*.fdb_latexmk": true,
+    "**/GraphLab/**/bin/**": true,
+    "**/GraphLab/**/obj/**": true,
+    "**/GraphLab/dist/**": true,
+    "**/GraphLab/build/**": true,
+    "**/report/archive/**": true
+  }
+}
