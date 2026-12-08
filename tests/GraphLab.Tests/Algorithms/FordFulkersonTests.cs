@@ -88,6 +88,46 @@ public class FordFulkersonTests
 
     [Fact]
     [Trait("Owner", "Hùng")]
+    public void FordFulkerson_FlowConservation_HoldsOnEveryEdgeLabel()
+    {
+        var (graph, recorder) = LoadFlow();
+        var run = (MaxFlowRun)new FordFulkersonAlgorithm()
+            .Solve(graph, new AlgorithmParameters("s", "t"), recorder);
+
+        // Nhãn "luồng/sức chứa" cuối cùng phải thoả: 0 ≤ luồng ≤ sức chứa,
+        // tổng luồng ra khỏi nguồn = tổng luồng vào đích = luồng cực đại.
+        var labels = recorder.State.Edges;
+        var outOfSource = 0.0;
+        var intoSink = 0.0;
+
+        foreach (var edge in graph.Edges.OfType<FlowEdge>())
+        {
+            Assert.True(labels.TryGetValue(edge.Id, out var state), $"thiếu nhãn cho {edge.Id}");
+            var parts = state!.Label!.Split('/');
+            var used = double.Parse(parts[0], System.Globalization.CultureInfo.InvariantCulture);
+            var cap = double.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture);
+
+            Assert.Equal(edge.Capacity, cap, 6);
+            Assert.InRange(used, 0, edge.Capacity + 1e-9);
+
+            if (edge.From.Id == "s")
+            {
+                outOfSource += used;
+            }
+
+            if (edge.To.Id == "t")
+            {
+                intoSink += used;
+            }
+        }
+
+        Assert.Equal(run.MaxFlow, outOfSource, 6);
+        Assert.Equal(run.MaxFlow, intoSink, 6);
+        Assert.Equal(23, outOfSource, 6);
+    }
+
+    [Fact]
+    [Trait("Owner", "Hùng")]
     public void FordFulkerson_AugmentationTotalsAreMonotonic()
     {
         var (graph, recorder) = LoadFlow();

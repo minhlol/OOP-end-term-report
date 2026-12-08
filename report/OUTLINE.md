@@ -58,7 +58,12 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 | H7 | Hoạt động: nạp tệp có xử lý lỗi | `diagrams/activity/load-graph.puml` | PL B | I.6 |
 | B5 | Bảng 4 mẫu: lớp tham gia, cơ chế, lý do | III.1 | III.1 | PL A |
 | B6 | Bảng 28 test: tệp, số ca, người phụ trách, kết quả `.trx` | V.3 | V.3 | PL C |
-| H8 | Ảnh giao diện: 3 khung của cùng một lần chạy | `report/figures/gui-*.png` | V.2 | PL D |
+| H8 | Ảnh giao diện: 3 khung của cùng một lần chạy | `report/figures/ui-*.png` | V.2 | PL D |
+
+> H8 hiện có: `ui-dijkstra.png` (Dijkstra trên `small-weighted`), `ui-ford-fulkerson.png`
+> (luồng 23/… trên `flow-directed`), `ui-astar.png` và `ui-dijkstra-grid.png` (cùng cặp
+> `00→04` trên `grid-consistent`, để so sánh số đỉnh chốt). Sinh lại bằng lệnh trong
+> `Program.cs` (`--render`), không chụp màn hình tay.
 
 ---
 
@@ -111,9 +116,9 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 
 - **Năm kiểu hỗ trợ** — `ValidationIssue`, `VertexVisualState`, `EdgeVisualState`,
   `LayoutResult`, `TimelineSnapshot` — trình bày ở **bảng riêng**, ghi rõ "kiểu hỗ trợ,
-  không tính vào 15 lớp thực thể". Tổng 20 kiểu; báo cáo **không** được gọi 20 là
-  "20 lớp thực thể". (`EdgeVisualState` được thêm trong Ngày 2 khi tách nhãn cạnh khỏi
-  nhãn đỉnh — xem nhật ký quyết định.)
+  không tính vào 15 lớp thực thể". Tổng 20 kiểu miền/hỗ trợ; báo cáo **không** được gọi
+  20 là "20 lớp thực thể". Mã nguồn hiện khai **59 kiểu** (gồm giao diện, thuật toán,
+  repository, service, ViewModel, control) — sơ đồ lớp H3 vẽ đủ 59 kiểu.
 - Các lớp **không** nằm trong 15 nhưng có mặt trong sơ đồ lớp (Command 6 lớp, giao diện,
   repository, service, ViewModel) trình bày ở Phần II, không trộn vào bảng B2.
 - Câu bắt buộc: nêu tiêu chí "thực thể" đã dùng (khái niệm miền dùng chung, có ngữ nghĩa

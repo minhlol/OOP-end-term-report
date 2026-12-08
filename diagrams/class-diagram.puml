@@ -1,0 +1,495 @@
+﻿' GraphLab — sơ đồ lớp (nhóm 69)
+' Nguồn: mã nguồn đã commit tại src/. Mỗi kiểu dưới đây tồn tại thật; không có kiểu "dự kiến".
+' Kiểm tự động: python scripts/check_evidence.py (cổng 4 so kiểu, thành viên và hai đầu quan hệ).
+'
+' Quy ước ký pháp:
+'   <|--  kế thừa (generalization)      <|..  thực thi giao diện (realization)
+'   *--   hợp thành (composition)       o--   kết tập (aggregation)
+'   -->   liên kết có tham chiếu        ..>   phụ thuộc (dependency)
+'   Chỉ rõ bội số ở hai đầu khi nó là bất biến của thiết kế.
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+' ============================================================
+' 15 LỚP THỰC THỂ (miền nghiệp vụ)
+' ============================================================
+package "Domain — thực thể (15)" as domain {
+
+  class Graph {
+    + Name : string
+    + IsDirected : bool
+    + Vertices : IReadOnlyList<Vertex>
+    + Edges : IReadOnlyList<WeightedEdge>
+    + VertexCount : int
+    + EdgeCount : int
+    + AddVertex(id, label, x, y) : Vertex
+    + AddEdge(edge) : void
+    + Neighbours(vertex) : IEnumerable
+    + GetVertex(id) : Vertex
+    + TryGetVertex(id, out vertex) : bool
+    + Validate() : void
+  }
+
+  class Vertex {
+    + Id : string
+    + Label : string
+    + AlgorithmicX : double?
+    + AlgorithmicY : double?
+    + HasAlgorithmicCoordinates : bool
+  }
+
+  abstract class GraphEdge {
+    + Id : string
+    + From : Vertex
+    + To : Vertex
+  }
+
+  class WeightedEdge {
+    + Weight : double
+  }
+
+  class FlowEdge {
+    + Capacity : double
+  }
+
+  class AlgorithmParameters {
+    + SourceId : string
+    + TargetId : string
+    + HeuristicId : string
+    + ValidateFor(graph, kind) : void
+  }
+
+  abstract class AlgorithmRun {
+    + Parameters : AlgorithmParameters
+    + StepCount : int
+    + Summary : string
+  }
+
+  class ShortestPathRun {
+    + Path : GraphPath
+    + SettledCount : int
+    + ExpandedCount : int
+  }
+
+  class MaxFlowRun {
+    + MaxFlow : double
+    + Augmentations : IReadOnlyList<Augmentation>
+    + Cut : MinimumCut
+  }
+
+  class GraphPath {
+    + Vertices : IReadOnlyList<Vertex>
+    + TotalCost : double
+    + IsEmpty : bool
+    + Empty : GraphPath
+  }
+
+  class DistanceLabel {
+    + Vertex : Vertex
+    + G : double
+    + F : double
+    + Predecessor : Vertex
+    + IsSettled : bool
+    + IsReached : bool
+  }
+
+  class ResidualNetwork {
+    + Graph : Graph
+    + Arcs : IReadOnlyList<ResidualArc>
+    + From(graph) : ResidualNetwork
+    + EnsureFlowCapable(graph) : void
+    + Forward(edgeId) : ResidualArc
+    + Reverse(edgeId) : ResidualArc
+    + UsableArcs() : IEnumerable
+  }
+
+  class ResidualArc {
+    + Id : string
+    + From : Vertex
+    + To : Vertex
+    + IsReverse : bool
+    + ResidualCapacity : double
+    + Twin : ResidualArc
+  }
+
+  class Augmentation {
+    + VertexIds : IReadOnlyList<string>
+    + Amount : double
+    + TotalAfter : double
+  }
+
+  class MinimumCut {
+    + SourceSide : IReadOnlyList<string>
+    + SinkSide : IReadOnlyList<string>
+    + Capacity : double
+  }
+}
+
+' ============================================================
+' 5 KIỂU HỖ TRỢ (không tính vào 15 lớp thực thể)
+' ============================================================
+package "Support — kiểu hỗ trợ (5)" as support {
+
+  class ValidationIssue {
+    + Message : string
+    + Line : int?
+  }
+
+  class VertexVisualState <<record>>
+
+  class EdgeVisualState <<record>>
+
+  class TimelineSnapshot <<record>>
+
+  note bottom of TimelineSnapshot
+    LayoutResult chưa tồn tại: sẽ thêm cùng ILayoutStrategy
+    ở ngày 4, khi đó nhóm hỗ trợ đủ 5 kiểu.
+  end note
+
+  enum AlgorithmKind
+}
+
+' ============================================================
+' Thuật toán (Strategy + Template Method)
+' ============================================================
+package "Algorithms" as algorithms {
+
+  interface IGraphAlgorithm {
+    + Kind : AlgorithmKind
+    + DisplayName : string
+    + Solve(graph, parameters, recorder) : AlgorithmRun
+  }
+
+  interface IHeuristic {
+    + Id : string
+    + DisplayName : string
+    + Estimate(from, to) : double
+    + ValidateFor(graph) : void
+  }
+
+  abstract class ShortestPathAlgorithmBase {
+    # Priority(label, target) : double
+    # Prepare(graph, parameters) : void
+    + Solve(graph, parameters, recorder) : AlgorithmRun
+  }
+
+  class DijkstraAlgorithm {
+  }
+
+  class AStarAlgorithm {
+  }
+
+  class FordFulkersonAlgorithm {
+    + Solve(graph, parameters, recorder) : AlgorithmRun
+  }
+
+  class ZeroHeuristic {
+  }
+
+  class EuclideanHeuristic {
+  }
+
+  class AlgorithmFactory {
+    + Create(id, heuristicId) : IGraphAlgorithm
+    + SupportedIds : IReadOnlyList<string>
+  }
+
+  class HeuristicFactory {
+    + Create(id) : IHeuristic
+    + SupportedIds : IReadOnlyList<string>
+  }
+}
+
+' ============================================================
+' Command + Observer
+' ============================================================
+package "Steps" as steps {
+
+  interface IGraphStep {
+    + Description : string
+    + Apply() : void
+    + Undo() : void
+  }
+
+  interface IStepObserver {
+    + OnTimelineChanged(snapshot) : void
+  }
+
+  class VertexStateStep {
+  }
+
+  class EdgeStateStep {
+  }
+
+  class MetricUpdateStep {
+  }
+
+  class FlowStateStep {
+  }
+
+  class HighlightPathStep {
+  }
+
+  class VisualizationState {
+    + GetVertex(id) : VertexVisualState
+    + SetVertex(id, state) : void
+    + GetEdge(id) : EdgeVisualState
+    + SetEdge(id, state) : void
+    + GetMetric(name) : double?
+    + SetMetric(name, value) : void
+    + HighlightedPath : IReadOnlyList<string>
+    + SetHighlightedPath(ids) : void
+    + Clear() : void
+  }
+
+  class StepRecorder {
+    + State : VisualizationState
+    + Cursor : int
+    + Count : int
+    + IsAtStart : bool
+    + IsAtEnd : bool
+    + Record(step) : void
+    + StepForward() : bool
+    + StepBack() : bool
+    + SeekTo(index) : void
+    + Subscribe(observer) : void
+    + Unsubscribe(observer) : void
+    + Snapshot() : TimelineSnapshot
+  }
+}
+
+' ============================================================
+' Lưu trữ + dịch vụ
+' ============================================================
+package "Persistence & Service" as io {
+
+  interface IGraphRepository {
+    + Load(path) : Graph
+    + Save(graph, path) : void
+  }
+
+  class CsvGraphRepository {
+  }
+
+  class JsonGraphRepository {
+  }
+
+  class GraphService {
+    + Current : Graph
+    + Load(path) : Graph
+    + Save(path) : void
+    + RepositoryFor(path) : IGraphRepository
+  }
+
+  class Fmt {
+    {static} + Number(value) : string
+  }
+
+  package "Layout" as layout {
+    interface ILayoutStrategy {
+      + Id : string
+      + DisplayName : string
+      + Compute(graph) : LayoutResult
+    }
+
+    class LayoutResult {
+      + StrategyId : string
+      + Positions : IReadOnlyDictionary<string, (double, double)>
+      + PositionOf(vertexId) : (double, double)
+    }
+
+    class RadialLayout {
+    }
+
+    class LayeredLayout {
+    }
+
+    class LayoutFactory {
+      + Create(id) : ILayoutStrategy
+    }
+  }
+}
+
+' ============================================================
+' Ngoại lệ
+' ============================================================
+package "Error" as error {
+
+  class GraphLabException {
+  }
+
+  class ValidationException {
+    + Issues : IReadOnlyList<ValidationIssue>
+  }
+
+  class GraphFormatException {
+  }
+}
+
+' ============================================================
+' Tầng trình bày (Avalonia + MVVM)
+' ============================================================
+package "Presentation" as ui {
+
+  abstract class ObservableObjectBase {
+  }
+
+  class GraphViewModel {
+    + Recorder : StepRecorder
+    + Result : ResultViewModel
+    + Graph : Graph
+    + Layout : LayoutResult
+    + Snapshot : TimelineSnapshot
+    + AlgorithmIds : IReadOnlyList<string>
+    + LayoutIds : IReadOnlyList<string>
+    + HeuristicIds : IReadOnlyList<string>
+    + VertexIds : IReadOnlyList<string>
+    + StatusText : string
+    + CurrentIndex : int
+    + TotalSteps : int
+    + StepLabel : string
+    + IsPlaying : bool
+    + SelectedAlgorithmId : string
+    + SelectedHeuristicId : string
+    + SelectedLayoutId : string
+    + SourceId : string
+    + TargetId : string
+    + Run() : void
+    + StepForward() : bool
+    + StepBack() : bool
+    + Seek(index) : void
+    + Advance() : bool
+    + TogglePlay() : void
+    + SetGraph(graph) : void
+    + ApplyLayout() : void
+    + SetStatus(text) : void
+    + OnTimelineChanged(snapshot) : void
+  }
+
+  class ResultViewModel {
+    + Summary : string
+    + Cost : string
+    + StepText : string
+    + OnTimelineChanged(snapshot) : void
+  }
+
+  class GraphCanvas {
+    + Render(context) : void
+    + ViewModel : GraphViewModel
+  }
+
+  class PlaybackController {
+    + IsRunning : bool
+    + Start(advance) : void
+    + Stop() : void
+    + Dispose() : void
+  }
+
+  class App {
+    + Initialize() : void
+    + OnFrameworkInitializationCompleted() : void
+  }
+
+  class MainWindow {
+  }
+}
+
+' ---------- Tầng thực thể ----------
+' Hợp thành ở Graph: AddVertex tạo đỉnh, AddEdge từ chối cạnh trỏ tới đỉnh không thuộc
+' đồ thị (so sánh tham chiếu), nên cạnh không thể chia sẻ giữa hai đồ thị — vòng đời gắn với Graph.
+Graph "1" *-- "0..*" Vertex : chứa
+Graph "1" *-- "0..*" WeightedEdge : chứa
+GraphEdge <|-- WeightedEdge
+WeightedEdge <|-- FlowEdge
+
+DistanceLabel --> Vertex : nhãn của
+GraphPath "1" o-- "0..*" Vertex : dãy đỉnh (không sở hữu)
+AlgorithmRun <|-- ShortestPathRun
+AlgorithmRun <|-- MaxFlowRun
+ShortestPathRun "1" *-- "1" GraphPath : kết quả
+MaxFlowRun "1" *-- "0..*" Augmentation : các lần đẩy
+MaxFlowRun "1" *-- "1" MinimumCut : lát cắt
+ResidualNetwork "1" *-- "0..*" ResidualArc : cung thặng dư
+ResidualNetwork ..> Graph : dựng từ
+ResidualNetwork ..> FlowEdge : yêu cầu mọi cạnh là FlowEdge
+ResidualArc --> ResidualArc : Twin
+
+' ---------- Thuật toán ----------
+IGraphAlgorithm <|.. ShortestPathAlgorithmBase
+ShortestPathAlgorithmBase <|-- DijkstraAlgorithm
+ShortestPathAlgorithmBase <|-- AStarAlgorithm
+IGraphAlgorithm <|.. FordFulkersonAlgorithm
+IHeuristic <|.. ZeroHeuristic
+IHeuristic <|.. EuclideanHeuristic
+AStarAlgorithm o-- IHeuristic : được tiêm
+FordFulkersonAlgorithm ..> ResidualNetwork : chạy trên
+AlgorithmFactory ..> IGraphAlgorithm : tạo
+HeuristicFactory ..> IHeuristic : tạo
+ShortestPathAlgorithmBase ..> DistanceLabel : nhãn tạm
+IGraphAlgorithm ..> AlgorithmParameters : tham số
+IGraphAlgorithm ..> AlgorithmRun : trả về
+
+' ---------- Command + Observer ----------
+' Mỗi bước cụ thể giữ một tham chiếu tới receiver; giao diện IGraphStep không biết
+' VisualizationState, nên phụ thuộc được vẽ từ các lớp cụ thể.
+IGraphStep <|.. VertexStateStep
+IGraphStep <|.. EdgeStateStep
+IGraphStep <|.. MetricUpdateStep
+IGraphStep <|.. FlowStateStep
+IGraphStep <|.. HighlightPathStep
+VertexStateStep ..> VisualizationState : receiver
+EdgeStateStep ..> VisualizationState : receiver
+MetricUpdateStep ..> VisualizationState : receiver
+FlowStateStep ..> VisualizationState : receiver
+HighlightPathStep ..> VisualizationState : receiver
+FlowStateStep ..> ResidualArc : sửa sức chứa dư
+VisualizationState ..> VertexVisualState : lưu
+VisualizationState ..> EdgeVisualState : lưu
+StepRecorder "1" *-- "0..*" IGraphStep : lịch sử
+StepRecorder "1" *-- "1" VisualizationState : trạng thái
+StepRecorder "1" o-- "0..*" IStepObserver : thông báo
+StepRecorder ..> TimelineSnapshot : phát
+
+' ---------- Lưu trữ + dịch vụ ----------
+IGraphRepository <|.. CsvGraphRepository
+IGraphRepository <|.. JsonGraphRepository
+GraphService --> Graph : đồ thị hiện tại
+GraphService ..> IGraphRepository : chọn theo đuôi tệp
+
+' ---------- Ngoại lệ ----------
+GraphLabException <|-- ValidationException
+GraphLabException <|-- GraphFormatException
+ValidationException "1" o-- "0..*" ValidationIssue : chi tiết
+
+' ---------- Bố trí (Strategy lần thứ hai) ----------
+ILayoutStrategy <|.. RadialLayout
+ILayoutStrategy <|.. LayeredLayout
+ILayoutStrategy ..> Graph : đọc để bố trí
+ILayoutStrategy ..> LayoutResult : trả về
+LayoutFactory ..> ILayoutStrategy : tạo
+LayoutResult ..> Vertex : vị trí theo id
+
+' ---------- Trình bày ----------
+ObservableObjectBase <|-- GraphViewModel
+ObservableObjectBase <|-- ResultViewModel
+IStepObserver <|.. GraphViewModel
+IStepObserver <|.. ResultViewModel
+GraphViewModel "1" *-- "1" StepRecorder : sở hữu
+GraphViewModel "1" *-- "1" ResultViewModel : panel kết quả
+GraphViewModel --> Graph : đồ thị đang mở
+GraphViewModel --> LayoutResult : bố trí hiện tại
+GraphViewModel --> TimelineSnapshot : ảnh chụp mới nhất
+GraphViewModel ..> IGraphAlgorithm : tạo qua factory
+GraphViewModel ..> ILayoutStrategy : đổi bố trí
+GraphCanvas --> GraphViewModel : vẽ từ
+GraphCanvas ..> LayoutResult : đọc vị trí
+GraphCanvas ..> TimelineSnapshot : đọc trạng thái
+MainWindow --> GraphViewModel : DataContext
+MainWindow "1" *-- "1" PlaybackController : điều khiển phát lại
+MainWindow ..> GraphService : mở / lưu
+PlaybackController ..> GraphViewModel : gọi Advance
+App ..> MainWindow : tạo
+
+@enduml
