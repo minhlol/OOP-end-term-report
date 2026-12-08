@@ -1,11 +1,198 @@
+using System;
+using System.IO;
+using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Platform.Storage;
+using GraphLab.App.Controls;
+using GraphLab.App.ViewModels;
+using GraphLab.Core.Model;
+using GraphLab.Core.Services;
 
 namespace GraphLab.App;
 
 public partial class MainWindow : Window
 {
+    private readonly GraphService _service = new();
+    private readonly PlaybackController _playback = new();
+    private GraphViewModel _viewModel = null!;
+    private bool _syncingSlider;
+
     public MainWindow()
     {
         InitializeComponent();
+        Bootstrap();
+    }
+
+    /// <summary>
+    /// Nạp đồ thị mẫu nếu tìm thấy cạnh tệp chạy; nếu không, mở với đồ thị rỗng để người
+    /// dùng tự chọn tệp. Đường dẫn tính tương đối từ thư mục chạy — không hard-code.
+    /// </summary>
+    private void Bootstrap()
+    {
+        var candidate = Path.Combine(AppContext.BaseDirectory, "data", "graphs", "small-weighted.csv");
+        try
+        {
+            var graph = File.Exists(candidate)
+                ? _service.Load(candidate)
+                : new Graph("(chưa nạp)", isDirected: false);
+
+            _viewModel = new GraphViewModel(graph);
+            DataContext = _viewModel;
+            _viewModel.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(GraphViewModel.TotalSteps))
+                {
+                    SyncSlider();
+                }
+            };
+
+            _playback.Finished += (_, _) => _viewModel.TogglePlay();
+        }
+        catch (Exception ex)
+        {
+            _viewModel = new GraphViewModel(new Graph("(lỗi nạp)", isDirected: false));
+            DataContext = _viewModel;
+            _viewModel.SetStatus($"Không nạp được dữ liệu mẫu: {ex.Message}");
+        }
+    }
+
+    private void SyncSlider()
+    {
+        _syncingSlider = true;
+        TimelineSlider.Maximum = Math.Max(_viewModel.TotalSteps, 1);
+        TimelineSlider.Value = _viewModel.CurrentIndex;
+        _syncingSlider = false;
+    }
+
+    private async void OnOpen(object? sender, RoutedEventArgs e)
+    {
+        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = "Mở đồ thị",
+            AllowMultiple = false,
+            FileTypeFilter = new[]
+            {
+                new FilePickerFileType("Đồ thị GraphLab") { Patterns = new[] { "*.csv", "*.json" } },
+            },
+        });
+
+        var path = files.FirstOrDefault()?.TryGetLocalPath();
+        if (path is null)
+        {
+            return;
+        }
+
+        try
+        {
+            // BR9: GraphService chỉ đổi Current sau khi tệp đã phân tích xong.
+            _viewModel.SetGraph(_service.Load(path));
+            _viewModel.SetStatus($"Đã nạp {_viewModel.Graph}");
+            SyncSlider();
+        }
+        catch (Exception ex)
+        {
+            _viewModel.SetStatus($"Lỗi nạp tệp: {ex.Message}");
+        }
+    }
+
+    private async void OnSave(object? sender, RoutedEventArgs e)
+    {
+        var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = "Lưu đồ thị",
+            DefaultExtension = "csv",
+            SuggestedFileName = "graph.csv",
+            FileTypeChoices = new[]
+            {
+                new FilePickerFileType("CSV") { Patterns = new[] { "*.csv" } },
+                new FilePickerFileType("JSON") { Patterns = new[] { "*.json" } },
+            },
+        });
+
+        var path = file?.TryGetLocalPath();
+        if (path is null)
+        {
+            return;
+        }
+
+        try
+        {
+            _service.Save(path);
+            _viewModel.SetStatus($"Đã lưu {Path.GetFileName(path)}");
+        }
+        catch (Exception ex)
+        {
+            _viewModel.SetStatus($"Lỗi lưu tệp: {ex.Message}");
+        }
+    }
+
+    private void OnRun(object? sender, RoutedEventArgs e)
+    {
+        _viewModel.Run();
+        SyncSlider();
+    }
+
+    private void OnStepBack(object? sender, RoutedEventArgs e)
+    {
+        _viewModel.StepBack();
+        SyncSlider();
+    }
+
+    private void OnStepForward(object? sender, RoutedEventArgs e)
+    {
+        _viewModel.StepForward();
+        SyncSlider();
+    }
+
+    private void OnPlay(object? sender, RoutedEventArgs e)
+    {
+        _viewModel.TogglePlay();
+
+        if (_viewModel.IsPlaying)
+        {
+            _playback.Start(_viewModel.Advance);
+        }
+        else
+        {
+            _playback.Stop();
+        }
+    }
+
+    private void OnTimelineSliderChanged(object? sender, Avalonia.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+    {
+        if (_syncingSlider || _viewModel is null)
+        {
+            return;
+        }
+
+        _viewModel.Seek((int)Math.Round(e.NewValue));
+    }
+
+    private void OnExit(object? sender, RoutedEventArgs e) => Close();
+
+    private async void OnAbout(object? sender, RoutedEventArgs e)
+    {
+        var window = new Window
+        {
+            Title = "Về GraphLab",
+            Width = 420,
+            Height = 200,
+            Content = new TextBlock
+            {
+                Margin = new Avalonia.Thickness(16),
+                TextWrapping = Avalonia.Media.TextWrapping.Wrap,
+                Text = "GraphLab — trực quan hoá Dijkstra, A*, Ford–Fulkerson.\n" +
+                       "Nhóm 69 · Đinh Thế Minh (202418942) · Đoàn Việt Hùng (202418910).",
+            },
+        };
+
+        await window.ShowDialog(this);
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        _playback.Dispose();
+        base.OnClosed(e);
     }
 }

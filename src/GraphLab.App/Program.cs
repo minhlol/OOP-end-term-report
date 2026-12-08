@@ -1,6 +1,8 @@
 ﻿using Avalonia;
 using Avalonia.Media.Imaging;
 using GraphLab.App.Controls;
+using GraphLab.App.ViewModels;
+using GraphLab.Core.Model;
 using System;
 using System.IO;
 
@@ -14,33 +16,91 @@ class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        if (args.Length >= 2 && args[0] == "--spike-render")
+        if (args.Length >= 2 && args[0] == "--render")
         {
-            RenderSpikeToPng(args[1]);
+            RenderToPng(args);
             return;
         }
 
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 
-    // Spike Ngày 1: vẽ control ra PNG không cần cửa sổ. Xoá sau khi xác nhận.
-    private static void RenderSpikeToPng(string path)
+    /// <summary>
+    /// Vẽ canvas ra PNG không cần cửa sổ — dùng để sinh hình cho báo cáo một cách tái lập
+    /// được (script hoá), thay vì chụp màn hình bằng tay.
+    /// Cú pháp: --render &lt;out.png&gt; [graph.csv] [algorithm] [phân_đoạn_0..1] [nguồn] [đích]
+    /// </summary>
+    private static void RenderToPng(string[] args)
     {
         BuildAvaloniaApp().SetupWithoutStarting();
 
-        const int width = 640;
-        const int height = 320;
-        var canvas = new SpikeCanvas { Width = width, Height = height };
+        const int width = 900;
+        const int height = 600;
+        var output = args[1];
+        var graphFile = args.Length > 2 ? args[2] : "small-weighted.csv";
+        var algorithmId = args.Length > 3 ? args[3] : "dijkstra";
+        var fraction = args.Length > 4 && double.TryParse(args[4], out var f) ? f : 1.0;
+
+        var graphPath = FindData(graphFile);
+        var graph = graphPath is null
+            ? DemoGraph()
+            : new GraphLab.Core.Persistence.CsvGraphRepository().Load(graphPath);
+
+        var viewModel = new GraphViewModel(graph)
+        {
+            SelectedAlgorithmId = algorithmId,
+        };
+
+        if (args.Length > 5)
+        {
+            viewModel.SourceId = args[5];
+        }
+
+        if (args.Length > 6)
+        {
+            viewModel.TargetId = args[6];
+        }
+
+        viewModel.Run();
+        viewModel.Seek((int)Math.Round(viewModel.TotalSteps * Math.Clamp(fraction, 0, 1)));
+
+        var canvas = new GraphCanvas { Width = width, Height = height, ViewModel = viewModel };
         canvas.Measure(new Size(width, height));
         canvas.Arrange(new Rect(0, 0, width, height));
 
         using var bitmap = new RenderTargetBitmap(new PixelSize(width, height));
         bitmap.Render(canvas);
-        // Avalonia 12.2 đánh dấu Save(string) là obsolete; overload mới cần BitmapEncoderOptions.
 #pragma warning disable CS0618
-        bitmap.Save(path);
+        bitmap.Save(output);
 #pragma warning restore CS0618
-        Console.WriteLine($"rendered {width}x{height} -> {Path.GetFullPath(path)}");
+        Console.WriteLine($"{graph.Name} | {algorithmId} | bước {viewModel.CurrentIndex}/{viewModel.TotalSteps} | {viewModel.StatusText}");
+    }
+
+    private static string? FindData(string fileName)
+    {
+        // Đi ngược từ thư mục build tới gốc repo: không hard-code đường dẫn tuyệt đối.
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            var candidate = Path.Combine(dir.FullName, "data", "graphs", fileName);
+            if (File.Exists(candidate))
+            {
+                return candidate;
+            }
+
+            dir = dir.Parent;
+        }
+
+        return null;
+    }
+
+    private static Graph DemoGraph()
+    {
+        var graph = new Graph("vi-du", isDirected: false);
+        var a = graph.AddVertex("A", "A", 0, 0);
+        var b = graph.AddVertex("B", "B", 100, 0);
+        graph.AddEdge(new WeightedEdge("A->B", a, b, 4));
+        return graph;
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.

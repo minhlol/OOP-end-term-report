@@ -40,6 +40,11 @@ public sealed class FordFulkersonAlgorithm : IGraphAlgorithm
         var augmentations = new List<Augmentation>();
         double total = 0;
 
+        // Trạng thái ban đầu: mọi cạnh có luồng 0. Ghi thành bước đầu tiên để timeline
+        // bắt đầu từ "0/sức chứa" thay vì để cạnh không có nhãn — nếu thiếu bước này,
+        // cạnh không bao giờ được đẩy luồng sẽ hiển thị trọng số (0) và gây hiểu sai.
+        InitialiseEdgeLabels(graph, network, recorder);
+
         while (augmentations.Count < MaxAugmentations)
         {
             var path = FindAugmentingPath(outgoing, source, sink);
@@ -97,9 +102,11 @@ public sealed class FordFulkersonAlgorithm : IGraphAlgorithm
         IReadOnlyList<ResidualArc> path,
         StepRecorder recorder)
     {
-        foreach (var arc in path.Where(a => !a.IsReverse))
+        // Xét MỌI cung trên đường, kể cả cung ngược: đẩy trên cung ngược là huỷ luồng của
+        // cạnh gốc, nên nhãn của cạnh đó cũng phải được cập nhật. Nếu chỉ xét cung xuôi,
+        // một lần huỷ luồng sẽ để nhãn hiển thị sai (cao hơn luồng thật).
+        foreach (var edgeId in path.Select(a => a.Id[..^1]).Distinct())
         {
-            var edgeId = arc.Id[..^1];
             var edge = graph.Edges.FirstOrDefault(e => e.Id == edgeId) as FlowEdge;
             var forward = network.Forward(edgeId);
             var used = edge is null ? 0 : edge.Capacity - forward.ResidualCapacity;
@@ -166,6 +173,21 @@ public sealed class FordFulkersonAlgorithm : IGraphAlgorithm
 
         path.Reverse();
         return path;
+    }
+
+    private static void InitialiseEdgeLabels(Graph graph, ResidualNetwork network, StepRecorder recorder)
+    {
+        foreach (var edge in graph.Edges.OfType<FlowEdge>())
+        {
+            var used = edge.Capacity - network.Forward(edge.Id).ResidualCapacity;
+            var state = recorder.State;
+            var before = state.GetEdge(edge.Id);
+            recorder.Record(new EdgeStateStep(
+                state,
+                edge.Id,
+                before,
+                before with { Label = $"{Fmt.Number(used)}/{Fmt.Number(edge.Capacity)}" }));
+        }
     }
 
     /// <summary>
