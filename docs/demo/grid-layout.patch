@@ -1,0 +1,157 @@
+diff --git a/src/GraphLab.App/ViewModels/GraphViewModel.cs b/src/GraphLab.App/ViewModels/GraphViewModel.cs
+index 0fd41a2..a0bc52b 100644
+--- a/src/GraphLab.App/ViewModels/GraphViewModel.cs
++++ b/src/GraphLab.App/ViewModels/GraphViewModel.cs
+@@ -56,7 +56,7 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
+ 
+     public IReadOnlyList<string> AlgorithmIds => AlgorithmFactory.SupportedIds;
+ 
+-    public IReadOnlyList<string> LayoutIds { get; } = new[] { "radial", "layered" };
++    public IReadOnlyList<string> LayoutIds { get; } = LayoutFactory.SupportedIds;
+ 
+     public IReadOnlyList<string> HeuristicIds => HeuristicFactory.SupportedIds;
+ 
+diff --git a/src/GraphLab.Core/Layout/GridLayout.cs b/src/GraphLab.Core/Layout/GridLayout.cs
+new file mode 100644
+index 0000000..ef0d30c
+--- /dev/null
++++ b/src/GraphLab.Core/Layout/GridLayout.cs
+@@ -0,0 +1,42 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using GraphLab.Core.Model;
++
++namespace GraphLab.Core.Layout;
++
++/// <summary>
++/// Bố trí theo lưới đều: số cột là căn bậc hai của số đỉnh, làm tròn lên. Dùng cho đồ thị
++/// không có cấu trúc hình học rõ ràng, khi cả vòng tròn và phân tầng đều cho hình khó đọc.
++/// Tất định: chỉ phụ thuộc thứ tự id.
++/// </summary>
++public sealed class GridLayout : ILayoutStrategy
++{
++    private const double Margin = 0.08;
++
++    public string Id => "grid";
++
++    public string DisplayName => "Lưới đều (grid)";
++
++    public LayoutResult Compute(Graph graph)
++    {
++        ArgumentNullException.ThrowIfNull(graph);
++
++        var ids = graph.Vertices.Select(v => v.Id).OrderBy(id => id, StringComparer.Ordinal).ToArray();
++        var positions = new Dictionary<string, (double X, double Y)>(StringComparer.Ordinal);
++        var columns = Math.Max(1, (int)Math.Ceiling(Math.Sqrt(Math.Max(ids.Length, 1))));
++        var rows = Math.Max(1, (int)Math.Ceiling(ids.Length / (double)columns));
++        var usable = 1.0 - (2 * Margin);
++
++        for (var i = 0; i < ids.Length; i++)
++        {
++            var row = i / columns;
++            var column = i % columns;
++            var x = columns == 1 ? 0.5 : Margin + (usable * column / (columns - 1));
++            var y = rows == 1 ? 0.5 : Margin + (usable * row / (rows - 1));
++            positions[ids[i]] = (x, y);
++        }
++
++        return new LayoutResult(Id, positions);
++    }
++}
+diff --git a/src/GraphLab.Core/Layout/LayoutFactory.cs b/src/GraphLab.Core/Layout/LayoutFactory.cs
+index a3ca794..0f59181 100644
+--- a/src/GraphLab.Core/Layout/LayoutFactory.cs
++++ b/src/GraphLab.Core/Layout/LayoutFactory.cs
+@@ -8,6 +8,11 @@ public static class LayoutFactory
+     public static ILayoutStrategy Create(string? id) => (id ?? "radial").ToLowerInvariant() switch
+     {
+         "layered" => new LayeredLayout(),
++        "grid" => new GridLayout(),
+         _ => new RadialLayout(),
+     };
++
++    /// <summary>Danh sách cho combo box: thêm bố trí mới chỉ phải sửa hai chỗ trong tệp này.</summary>
++    public static System.Collections.Generic.IReadOnlyList<string> SupportedIds { get; } =
++        new[] { "radial", "layered", "grid" };
+ }
+diff --git a/tests/GraphLab.Tests/Layout/GridLayoutTests.cs b/tests/GraphLab.Tests/Layout/GridLayoutTests.cs
+new file mode 100644
+index 0000000..245c007
+--- /dev/null
++++ b/tests/GraphLab.Tests/Layout/GridLayoutTests.cs
+@@ -0,0 +1,74 @@
++using System;
++using System.Linq;
++using GraphLab.Core.Layout;
++using GraphLab.Core.Model;
++using GraphLab.Core.Persistence;
++using GraphLab.Tests.TestSupport;
++using Xunit;
++
++namespace GraphLab.Tests.Layout;
++
++/// <summary>
++/// Ca kiểm thử của phần mở rộng <see cref="GridLayout"/>. Tệp mới, không sửa ca nào cũ —
++/// đó là điểm cần chứng minh khi trình diễn mở rộng: thêm một bố trí không phải sửa
++/// kiểm thử cũ.
++/// </summary>
++public class GridLayoutTests
++{
++    private static Graph Load(string file) => new CsvGraphRepository().Load(TestData.Path(file));
++
++    [Fact]
++    [Trait("Owner", "Hùng")]
++    public void Grid_FactoryCreatesItFromId()
++    {
++        Assert.IsType<GridLayout>(LayoutFactory.Create("grid"));
++        Assert.Contains("grid", LayoutFactory.SupportedIds);
++    }
++
++    [Fact]
++    [Trait("Owner", "Hùng")]
++    public void Grid_PlacesEveryVertexDistinctlyInsideBounds()
++    {
++        var graph = Load("small-weighted.csv");
++
++        var layout = new GridLayout().Compute(graph);
++
++        Assert.Equal(graph.VertexCount, layout.Positions.Count);
++        Assert.Equal(graph.VertexCount, layout.Positions.Values.Distinct().Count());
++        Assert.All(layout.Positions.Values, p =>
++        {
++            Assert.InRange(p.X, 0.0, 1.0);
++            Assert.InRange(p.Y, 0.0, 1.0);
++        });
++    }
++
++    [Fact]
++    [Trait("Owner", "Hùng")]
++    public void Grid_IsDeterministic()
++    {
++        var graph = Load("grid-consistent.csv");
++
++        var first = new GridLayout().Compute(graph);
++        var second = new GridLayout().Compute(graph);
++
++        foreach (var id in first.Positions.Keys)
++        {
++            Assert.Equal(first.Positions[id], second.Positions[id]);
++        }
++    }
++
++    [Fact]
++    [Trait("Owner", "Hùng")]
++    public void Grid_HandlesSingleVertexWithoutDividingByZero()
++    {
++        var graph = new Graph("mot-dinh", isDirected: false);
++        graph.AddVertex("a");
++
++        var layout = new GridLayout().Compute(graph);
++
++        var position = layout.PositionOf("a");
++        Assert.Equal(0.5, position.X, 6);
++        Assert.Equal(0.5, position.Y, 6);
++        _ = Math.Sqrt(1);
++    }
++}
