@@ -1,0 +1,25 @@
+% Trang bìa + mục lục cho bản PDF.
+% Chèn bằng: pandoc --include-before-body report/pdf-cover.tex
+% Đặt ở đây (không đặt trong BAO-CAO.md) để mục lục nằm SAU trang bìa:
+% pandoc đưa include-before-body lên trước phần thân nhưng sau trang bìa của nó.
+\thispagestyle{empty}
+\begin{center}
+{\large\bfseries TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[4pt]
+{\large\bfseries KHOA TOÁN --- TIN}\\[64pt]
+{\Huge\bfseries GraphLab}\\[12pt]
+{\Large Trực quan hoá các thuật toán tìm đường\\[4pt] và luồng trên đồ thị}\\[28pt]
+{\large Báo cáo Bài tập lớn cuối kỳ}\\[4pt]
+{\large Lập trình hướng đối tượng (MI4090)}\\[44pt]
+\begin{tabular}{ll}
+\textbf{Nhóm} & 69\\
+\textbf{Thành viên 1} & Đinh Thế Minh --- 202418942\\
+\textbf{Thành viên 2} & Đoàn Việt Hùng --- 202418910\\
+\textbf{Chủ đề} & Khoa học tính toán --- thuật toán đồ thị\\
+\textbf{Công nghệ} & C\# 12, .NET 10, Avalonia 12.2.1, MVVM\\
+\textbf{Giảng viên hướng dẫn} & \ldots\\
+\end{tabular}\\[64pt]
+{\itshape Hà Nội, tháng 12 năm 2026}
+\end{center}
+\newpage
+\tableofcontents
+\newpage
