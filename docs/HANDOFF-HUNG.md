@@ -1,0 +1,379 @@
+# Hướng dẫn bàn giao — phần việc của Hùng
+
+Tài liệu này mô tả **từng bước** để hoàn tất phần còn lại của đồ án trên máy Hùng:
+nhận phần việc từ Minh, xác minh, rồi commit thành **11 commit** đúng tác giả, trải trên
+4 ngày. Làm đúng thứ tự dưới đây là đủ; không cần đọc thêm tài liệu nào khác.
+
+- Repo: `https://github.com/minhlol/OOP-end-term-report.git`
+- Nhánh làm việc: `master` (nhánh mở rộng `demo/grid-layout` tạo ở Ngày 4)
+- Tệp bàn giao: `hung-part.patch` — **441.434 byte** (≈431 KB)
+- Kết quả cuối: **Hùng 11 commit**, tổng ≥ 30 commit → cổng 7 đạt, `check_evidence.py`
+  báo 8 PASS
+
+> **Đọc trước khi commit.** Phần III, IV, V và Phụ lục D–E do AI soạn nháp dưới chỉ đạo
+> của nhóm. Bạn phải đọc và **giải thích được** nội dung đó trước khi ký tên vào commit
+> — mục 3 dưới đây là danh sách câu hỏi tối thiểu.
+
+---
+
+## 1. Chuẩn bị máy (một lần)
+
+### 1.1. Danh tính Git — điều kiện để lịch sử đúng tác giả
+
+```powershell
+git config --global user.name  "Đoàn Việt Hùng"
+git config --global user.email "202418910@st.example.edu.vn"
+git config --global user.name        # phải in ra: Đoàn Việt Hùng
+git config --global user.email       # phải in ra email của Hùng
+```
+
+Nếu hai lệnh kiểm tra in ra tên của Minh, dừng lại và sửa — commit sai tác giả không sửa
+được sau khi đã push mà không viết lại lịch sử công khai.
+
+### 1.2. Công cụ cần có
+
+| Công cụ | Dùng cho | Kiểm bằng |
+|---|---|---|
+| Git | toàn bộ | `git --version` |
+| .NET SDK 10.0.4xx (404 **hoặc** 405) | build + test | `dotnet --list-sdks` |
+| Python 3.10+ | `scripts/check_evidence.py` | `python --version` |
+| Java + PlantUML | chỉ khi muốn render lại sơ đồ | `java -version` |
+| pandoc (+ Microsoft Word) | chỉ khi xuất `.docx`/`.pdf` | `pandoc --version` |
+
+`global.json` ghim `10.0.404` với `rollForward: latestPatch`: máy có 10.0.405 dùng 405,
+máy chỉ có 10.0.404 dùng 404, và **không** nhảy sang dải `10.0.1xx` hay `8.0.x`. Không
+cần cài đúng một bản vá giống máy Minh.
+
+---
+
+## 2. Nhận repo và phần việc
+
+### 2.1. Lấy repo
+
+```powershell
+cd D:\                      # hoặc thư mục làm việc bất kỳ
+git clone https://github.com/minhlol/OOP-end-term-report.git graphlab
+cd graphlab
+git --no-pager log --oneline -n 3      # phải thấy commit mới nhất của Minh
+dotnet --version                       # 10.0.404 hoặc 10.0.405
+```
+
+Đặt tệp `hung-part.patch` **cạnh** thư mục repo, không đặt bên trong:
+
+```
+D:\graphlab\              ← repo
+D:\hung-part.patch        ← tệp bàn giao
+```
+
+### 2.2. Áp phần việc của mình
+
+```powershell
+cd D:\graphlab
+git status --short                     # phải TRỐNG trước khi áp patch
+git apply --check ..\hung-part.patch   # không in gì = đạt
+git apply ..\hung-part.patch
+git status --short
+```
+
+Kỳ vọng `git status` in đúng 11 dòng:
+
+```
+?? diagrams/sequence/
+?? report/figures/ford-fulkerson.png
+?? report/figures/run-dijkstra.png
+?? report/figures/undo-seek.png
+?? report/parts/appendix-d.md
+?? report/parts/appendix-e.md
+?? report/parts/part3.md
+?? report/parts/part4.md
+?? report/parts/part5.md
+```
+
+Năm tệp `.md` và ba tệp `.puml` nằm trong hai dòng thư mục (`diagrams/sequence/`), nên
+`git status` gộp lại — đó là bình thường.
+
+### 2.3. Xác minh trước khi commit bất cứ thứ gì
+
+```powershell
+dotnet build GraphLab.sln -c Release
+dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
+python scripts\check_evidence.py
+```
+
+Kỳ vọng:
+
+```
+Build succeeded. 0 Warning(s) 0 Error(s)
+Passed!  - Failed: 0, Passed: 75, Skipped: 0
+Tổng: 7 PASS · 1 FAIL · 0 SKIP        ← FAIL duy nhất là cổng 7 (Git), sẽ tự hết
+```
+
+Cổng 7 đang báo `Đinh Thế Minh=19, tổng 19` — đúng, vì phần của bạn chưa commit.
+
+Nếu bất kỳ bước nào ở 2.3 hỏng, **dừng lại**: đừng commit phần chưa kiểm được.
+
+---
+
+## 3. Đọc phần mình sắp ký tên (bắt buộc)
+
+Đọc hết ba tệp dưới đây; mỗi mục chỉ cần trả lời được **ba câu**: nó chứng minh điều gì,
+nó trỏ tới tệp nào trong mã, và phương án nào đã bị loại.
+
+| Tệp | Trọng tâm |
+|---|---|
+| `report/parts/part3.md` | 4 mẫu (Command, Observer, Strategy, Factory); vì sao **không** Facade/Adapter/Singleton; phép đo mở rộng `GridLayout` (+122 −1, 0 test cũ phải sửa) |
+| `report/parts/part4.md` | 4 giao diện; hai cây kế thừa; 3 ca kiểm thử LSP trực tiếp; bảng "nơi nào phụ thuộc cái gì" |
+| `report/parts/part5.md` | đóng gói `dist/`, 5 bộ dữ liệu, số liệu lấy từ `.trx`, bảng ngoại lệ, hạn chế BR7 và cạnh song song |
+
+Bốn câu hỏi phải tự trả lời được (không cần mở tài liệu):
+
+1. Vì sao bỏ mục hàng đợi cũ phải so `g` mà **không** so `f`?
+   → `Algorithms/ShortestPathAlgorithmBase.cs`, khối `if (label.IsSettled || item.G > label.G + Epsilon)`.
+2. Vì sao `AStarAlgorithm` **không** kế thừa `DijkstraAlgorithm`?
+   → cả hai kế thừa `ShortestPathAlgorithmBase`; "A\* là một Dijkstra" sai ngữ nghĩa và
+   là phản ví dụ LSP.
+3. Vì sao BR7 **từ chối chạy** thay vì tự thay bằng `ZeroHeuristic`?
+   → nếu thay ngầm thì một lần chạy gắn nhãn "A\* + Euclid" thực chất chạy `h = 0`, và
+   kết luận "A\* cắt được đỉnh" thành sai.
+4. Vì sao `ShowFlowOnEdges` xét **cả cung ngược**?
+   → đẩy trên cung ngược là huỷ luồng của cạnh gốc, nên nhãn cạnh đó cũng phải cập nhật.
+
+Phần còn lại của `docs/QA-BANK.md` (Q21–Q40) dùng cho buổi vấn đáp, chưa cần hôm nay.
+
+---
+
+## 4. Ngày 1 — ba sơ đồ tuần tự (3 commit)
+
+Mỗi commit: **stage → commit → kiểm nội dung → push khi hết ngày**.
+
+```powershell
+# Commit 1
+git add diagrams/sequence/run-dijkstra.puml report/figures/run-dijkstra.png
+git commit -m "docs(diagrams): H4 — chạy Dijkstra từ nút bấm tới lần vẽ lại"
+git show --stat --oneline -n 1
+```
+
+`git show --stat` phải liệt kê **đúng 2 tệp**. Nếu thấy tệp khác, xem mục 8.
+
+```powershell
+# Commit 2
+git add diagrams/sequence/undo-seek.puml report/figures/undo-seek.png
+git commit -m "docs(diagrams): H5 — tua lui và kéo thanh tua"
+git show --stat --oneline -n 1
+
+# Commit 3
+git add diagrams/sequence/ford-fulkerson.puml report/figures/ford-fulkerson.png
+git commit -m "docs(diagrams): H6 — Ford–Fulkerson trên mạng thặng dư"
+git show --stat --oneline -n 1
+
+# Kiểm cuối ngày rồi đẩy
+dotnet build GraphLab.sln -c Release
+git status --short          # còn ?? part3/part4/part5/appendix-d/appendix-e là đúng
+git push
+```
+
+### Nếu muốn render lại sơ đồ để kiểm
+
+```powershell
+java -jar <đường-dẫn>\plantuml.jar -charset UTF-8 -tpng `
+     -o "D:/graphlab/report/figures" diagrams\sequence\run-dijkstra.puml
+```
+
+`-charset UTF-8` là bắt buộc, thiếu thì tiếng Việt thành ký tự lạ. `-o` phải là đường
+dẫn **tuyệt đối** dùng dấu `/`, nếu không PlantUML tạo thư mục con sai chỗ.
+
+---
+
+## 5. Ngày 2 — Phần III, IV, V (3 commit)
+
+```powershell
+git add report/parts/part3.md
+git commit -m "docs(report): Phần III — bốn mẫu thiết kế, vai trò lớp, đánh giá mở rộng"
+
+git add report/parts/part4.md
+git commit -m "docs(report): Phần IV — trừu tượng hoá, kế thừa, phụ thuộc qua giao diện"
+
+git add report/parts/part5.md
+git commit -m "docs(report): Phần V — đóng gói, kiểm thử, ngoại lệ, Git, kết luận"
+
+git --no-pager log --oneline -n 3
+git push
+```
+
+Trước khi commit `part5.md`, mở và kiểm hai chỗ dễ lệch thực tế:
+
+- bảng dữ liệu mẫu: `small-weighted` A→E = 11; `flow-directed` luồng 23 / min-cut 23;
+  lưới `00 → 04` Dijkstra 14 · A\* 5, chi phí 400.
+- mục **Đóng gói**: kích thước `dist/GraphLab.App.exe` (47.5 MB). Nếu máy bạn publish ra
+  số khác, **sửa báo cáo theo số máy bạn**, không sửa lời nói.
+
+---
+
+## 6. Ngày 3 — V.7 và hai phụ lục (3 commit)
+
+### 6.1. Sửa `part5-ai.md` bằng số đo của chính bạn
+
+Đây là thay đổi **thật** (không phải commit rỗng): thêm một mục ghi lần kiểm chứng của
+Hùng. Chạy ba lệnh ở mục 2.3, chép số thật vào, rồi thêm vào **cuối** tệp
+`report/parts/part5-ai.md`:
+
+```markdown
+## 6. Lần kiểm chứng độc lập của Hùng
+
+Chạy lại toàn bộ trên máy thứ hai (Windows, .NET SDK 10.0.4xx) ngày ...
+Kết quả: `dotnet build` 0 lỗi; `dotnet test` <số> ca, 0 thất bại; `check_evidence.py`
+<tổng> PASS, trong đó cổng 7 chưa đạt vì phần báo cáo chưa commit.
+
+Đối chiếu tay ba khẳng định dễ sai nhất trong báo cáo:
+
+| Khẳng định | Kiểm bằng | Kết quả |
+|---|---|---|
+| A\* chốt ít đỉnh hơn Dijkstra trên `grid-consistent` `00 → 04` | chạy cả hai, đọc `ShortestPathRun.SettledCount` | <số> so với <số> |
+| BR7 từ chối trước khi ghi bước nào | mở `grid-inconsistent` + A\* + Euclid, xem `recorder.Count` | 0 bước |
+| BR9 nạp lỗi không thay đồ thị đang mở | nạp `small-weighted`, rồi nạp `malformed.csv` | đồ thị cũ còn nguyên |
+```
+
+Điền số thật; **không** chép số của Minh nếu lần chạy của bạn khác.
+
+```powershell
+git add report/parts/part5-ai.md
+git commit -m "docs(report): V.7 cập nhật theo lần chạy kiểm thử của Hùng"
+```
+
+### 6.2. Hai phụ lục
+
+```powershell
+git add report/parts/appendix-d.md
+git commit -m "docs(report): Phụ lục D — kịch bản demo 10 phút"
+
+git add report/parts/appendix-e.md
+git commit -m "docs(report): Phụ lục E — phân công và hiểu chéo"
+
+git push
+```
+
+`appendix-e.md` có mục **E.3. Trạng thái Git — ghi trung thực**. Sau khi bạn commit xong
+Ngày 3, con số trong đó đã thay đổi (không còn "5 commit toàn bộ của Minh"). Sửa đúng
+số hiện tại trước khi commit, hoặc để Ngày 5 sửa một lần — nhưng **không được để báo cáo
+nói sai về trạng thái Git**.
+
+---
+
+## 7. Ngày 4 — demo, QA và nhánh mở rộng
+
+### 7.1. Hai commit tài liệu
+
+Tập `docs/DEMO.md` một lượt, bấm giờ. Số trong kịch bản phải khớp lần chạy thật (chi phí
+11, lưới 14 → 5, luồng 23, `malformed` báo dòng 5). Chỗ nào lệch thì **sửa kịch bản**.
+
+```powershell
+git add docs/DEMO.md
+git commit -m "docs(demo): chốt kịch bản theo số đo lần chạy cuối"
+```
+
+Mở `docs/QA-BANK.md`, chọn ba câu thuộc phần bạn phụ trách, đối chiếu câu trả lời với mã
+hiện tại; sửa chỗ đã trôi.
+
+```powershell
+git add docs/QA-BANK.md
+git commit -m "docs(qa): rà lại câu trả lời khớp mã hiện tại"
+git push
+```
+
+### 7.2. Bản xuất cuối (tuỳ chọn, không tính cổng 7)
+
+Chỉ làm nếu máy có pandoc; script dùng Word để xuất PDF nên cần Microsoft Word.
+
+```powershell
+python report\build_report.py --pdf
+# Kỳ vọng: "Word: <n> trang -> ...\BAO-CAO-GraphLab.pdf"
+git add report/BAO-CAO-GraphLab.docx report/BAO-CAO-GraphLab.pdf
+git commit -m "docs(report): bản xuất .docx/.pdf cuối"
+```
+
+### 7.3. Nhánh mở rộng `demo/grid-layout`
+
+```powershell
+git switch -c demo/grid-layout
+git apply docs/demo/grid-layout.patch
+dotnet build GraphLab.sln
+dotnet test tests\GraphLab.Tests        # kỳ vọng 79 ca, 0 thất bại
+git add src/GraphLab.Core/Layout/GridLayout.cs `
+        src/GraphLab.Core/Layout/LayoutFactory.cs `
+        src/GraphLab.App/ViewModels/GraphViewModel.cs `
+        tests/GraphLab.Tests/Layout/GridLayoutTests.cs
+git commit -m "feat(layout): thêm GridLayout — mở rộng Strategy không sửa mã cũ"
+git push -u origin demo/grid-layout
+git switch master                        # KHÔNG merge trước buổi báo cáo
+```
+
+Commit này **không** được cổng 7 đếm (nhánh chưa merge). Giá trị của nó là bằng chứng mở
+rộng ở mục III.4: `git diff --stat master` → **4 tệp, +122 −1**, không ca kiểm thử cũ nào
+phải sửa.
+
+---
+
+## 8. Kiểm cuối và xử lý sự cố
+
+### 8.1. Ba lệnh kiểm
+
+```powershell
+python scripts\check_evidence.py
+git --no-pager shortlog -sn --no-merges HEAD
+git --no-pager log --no-merges --date=short --format="%ad|%an" |
+  Group-Object | Sort-Object Name |
+  ForEach-Object {
+    $ngay, $nguoi = $_.Name -split '\|'
+    [pscustomobject]@{ Ngay = $ngay; Nguoi = $nguoi; SoCommit = $_.Count }
+  } | Format-Table -AutoSize
+```
+
+Kỳ vọng sau commit thứ 11:
+
+```
+Tổng: 8 PASS · 0 FAIL · 0 SKIP
+   19  Đinh Thế Minh
+   11  Đoàn Việt Hùng
+```
+
+Số của Minh chỉ tăng (Minh vẫn đang commit), nên điều kiện đúng là: **cổng 7 PASS** và
+dòng của bạn ghi **≥ 11**.
+
+> `git shortlog` **không** có tham số revision sẽ đọc từ stdin và in ra rỗng trong
+> PowerShell. Luôn thêm `HEAD` như trên.
+
+### 8.2. Bảng sự cố
+
+| Hiện tượng | Nguyên nhân | Cách xử lý |
+|---|---|---|
+| `error: patch does not apply` | tệp patch cũ, hoặc cây làm việc đã có thay đổi | `git status --short` phải trống; xin lại patch mới nhất (**441.434 byte**) |
+| `error: No valid patches in input` | tệp bị hỏng khi truyền (UTF-16/CRLF) | tải lại tệp; kiểm kích thước; **không** sửa tay |
+| `SDK version 10.0.4xx was not found` | máy không có SDK nào trong dải 10.0.4xx | cài 10.0.405 rồi chạy lại |
+| `! [rejected] ... non-fast-forward` | trên remote có commit mới (Minh vừa push) | `git pull --rebase` rồi `git push` |
+| Test đỏ | môi trường hoặc mã | **không commit**; gửi tên ca thất bại cho Minh |
+| `warning: LF will be replaced by CRLF` | `core.autocrlf` của Windows | bỏ qua, không ảnh hưởng nội dung |
+| Commit xong mới thấy thừa tệp, **chưa push** | `git add -A` gom quá nhiều | `git reset --soft HEAD~1`, stage lại theo đường dẫn, commit lại |
+| Commit sai tác giả, **chưa push** | quên `git config` | sửa config rồi `git commit --amend --reset-author` |
+| Commit sai tác giả, **đã push** | — | không viết lại lịch sử công khai; ghi rõ trong Phụ lục E |
+| `permission denied` khi xuất PDF | tệp `.docx` đang mở trong Word | đóng Word, chạy lại script |
+| Chữ Việt trong commit message thành `?` | gõ lại trong terminal sai bảng mã | dùng đúng chuỗi trong tài liệu này; kiểm `git log -1` |
+
+### 8.3. Năm điều không được làm
+
+1. `git commit --author="..."` để gán tác giả khác.
+2. Đặt `GIT_AUTHOR_DATE` / `GIT_COMMITTER_DATE` để lùi ngày.
+3. `git rebase` / `git push --force` lên commit đã đẩy.
+4. `git add -A` khi trong cây còn tệp của người kia.
+5. Commit `bin/`, `obj/`, `TestResults/`, `report/build/` — đã có trong `.gitignore`.
+
+---
+
+## 9. Bàn giao ngược cho Minh
+
+Sau khi push xong Ngày 4, nhắn Minh ba thông tin: nhánh `master` đã ở commit nào
+(`git log --oneline -n 1`), số commit mỗi người (`git shortlog -sn --no-merges HEAD`), và
+đầu ra `check_evidence.py`. Minh sẽ `git pull`, chạy lại cổng, xuất bản cuối và tag
+`v1.0-submit`.
+
+Phần việc còn lại của Minh sau đó: `git pull` → `python report\build_report.py --pdf` →
+`python scripts\check_evidence.py --strict` → tag.

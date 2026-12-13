@@ -70,7 +70,11 @@ ba ngày × 3 commit là nhịp bình thường.
 
 ## 5. Trạng thái và phần còn lại (cập nhật 2026-12-14)
 
-**Đã xong — Minh, đã đẩy lên `master` (11 commit):** `.gitignore` + `README.md`; ba sơ đồ
+> Hướng dẫn từng bước cho máy Hùng (chuẩn bị, áp patch, 11 commit theo 4 ngày, xử lý sự
+> cố) nằm ở **[`docs/HANDOFF-HUNG.md`](HANDOFF-HUNG.md)**. Mục dưới đây chỉ là bản tóm
+> tắt trạng thái.
+
+**Đã xong — Minh, đã đẩy lên `master`:** `.gitignore` + `README.md`; ba sơ đồ
 (`usecase`, `layers`, `activity/load-graph`) kèm ảnh; `part1.md`; `part2.md`;
 `BAO-CAO.md` (khung + Phụ lục A–B); `appendix-c.md`; script xuất `.docx`/`.pdf`;
 `docs/evidence/`; hướng dẫn Git này.
@@ -90,6 +94,8 @@ ba ngày × 3 commit là nhịp bình thường.
 | 3 | 9 | `report/parts/appendix-e.md` | `docs(report): Phụ lục E — phân công và hiểu chéo` |
 | 4 | 10 | `docs/DEMO.md` (sửa theo lần tập thật) | `docs(demo): chốt kịch bản theo số đo lần chạy cuối` |
 | 4 | 11 | `docs/QA-BANK.md` (rà lại theo mã hiện tại) | `docs(qa): rà lại câu trả lời khớp mã hiện tại` |
+
+Chi tiết từng bước (lệnh, đầu ra mong đợi, xử lý sự cố): `docs/HANDOFF-HUNG.md`.
 
 Sau đó (tuỳ chọn, không tính cổng 7): bản xuất cuối
 `python report\build_report.py --pdf` → commit `report/BAO-CAO-GraphLab.docx` +
@@ -157,11 +163,14 @@ Ba lỗi hay gặp:
 
 ```powershell
 python scripts\check_evidence.py --strict
-git --no-pager shortlog -sn --no-merges
+git --no-pager shortlog -sn --no-merges HEAD
 git --no-pager log --oneline | Measure-Object -Line
 ```
 
 Cổng 7 cần: **≥ 20 commit, ≥ 10 mỗi người** (mục tiêu 14/người).
+
+> `git shortlog` không có tham số revision sẽ đọc stdin và in ra rỗng trong PowerShell —
+> luôn thêm `HEAD`.
 
 Xem nhịp commit theo ngày (để tự kiểm "có giãn hợp lý không"):
 
