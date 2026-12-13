@@ -68,62 +68,83 @@ commit đọc được mới là bằng chứng. Ba nguyên tắc:
 một tệp → commit → làm tệp tiếp). Hai mươi commit trong mười phút là dấu hiệu xấu, còn
 ba ngày × 3 commit là nhịp bình thường.
 
-## 5. Chia việc thành từng commit (bản hiện tại)
+## 5. Trạng thái và phần còn lại (cập nhật 2026-12-14)
 
-Mỗi dòng dưới đây là một commit riêng, và cột phải là người **thực sự làm** phần đó —
-người đó chạy lệnh trên máy của mình.
+**Đã xong — Minh, đã đẩy lên `master` (11 commit):** `.gitignore` + `README.md`; ba sơ đồ
+(`usecase`, `layers`, `activity/load-graph`) kèm ảnh; `part1.md`; `part2.md`;
+`BAO-CAO.md` (khung + Phụ lục A–B); `appendix-c.md`; script xuất `.docx`/`.pdf`;
+`docs/evidence/`; hướng dẫn Git này.
 
-| # | Đường dẫn | Người | Thông điệp gợi ý |
+**Còn lại — Hùng, 11 commit.** Mỗi dòng là một commit riêng, chạy trên máy Hùng:
+
+| Ngày | # | Đường dẫn | Thông điệp |
 |---|---|---|---|
-| 1 | `.gitignore`, `README.md` | Minh | `chore: bỏ qua thư mục build báo cáo, thêm README` |
-| 2 | `diagrams/usecase.puml`, `report/figures/usecase.png` | Minh | `docs(diagrams): sơ đồ use case` |
-| 3 | `diagrams/layers.puml`, `report/figures/layers.png` | Minh | `docs(diagrams): sơ đồ kiến trúc bốn tầng` |
-| 4 | `diagrams/activity/load-graph.puml`, `report/figures/load-graph.png` | Minh | `docs(diagrams): sơ đồ hoạt động nạp tệp` |
-| 5 | `report/parts/part1.md` | Minh | `docs(report): Phần I` |
-| 6 | `report/parts/part2.md` | Minh | `docs(report): Phần II` |
-| 7 | `report/BAO-CAO.md` (khung, Phụ lục A–B) | Minh | `docs(report): khung báo cáo, phụ lục A-B` |
-| 8 | `report/parts/appendix-c.md` | Minh | `docs(report): Phụ lục C — kết quả kiểm thử` |
-| 9 | `report/build_report.py`, `table_widths.py`, `docx-cover.md`, `pdf-cover.tex`, `pdf-header.tex`, `word_pdf.ps1`, `report/reference.docx` | Minh | `feat(report): script ghép và xuất .docx/.pdf` |
-| 10 | `docs/evidence/` | Minh | `docs(evidence): chốt .trx và đầu ra 8 cổng` |
-| 11 | `diagrams/sequence/run-dijkstra.puml` + ảnh | Hùng | `docs(diagrams): H4 chạy Dijkstra` |
-| 12 | `diagrams/sequence/undo-seek.puml` + ảnh | Hùng | `docs(diagrams): H5 tua lui và kéo thanh tua` |
-| 13 | `diagrams/sequence/ford-fulkerson.puml` + ảnh | Hùng | `docs(diagrams): H6 Ford–Fulkerson` |
-| 14 | `report/parts/part3.md` | Hùng | `docs(report): Phần III` |
-| 15 | `report/parts/part4.md` | Hùng | `docs(report): Phần IV` |
-| 16 | `report/parts/part5.md`, `part5-ai.md` | Hùng | `docs(report): Phần V và mục AI` |
-| 17 | `report/parts/appendix-d.md`, `appendix-e.md` | Hùng | `docs(report): Phụ lục D-E` |
-| 18 | `docs/DEMO.md`, `docs/QA-BANK.md` (cập nhật) | Hùng | `docs(demo): chốt kịch bản theo số đo` |
-| 19 | nhánh `demo/grid-layout` | Hùng | `feat(layout): thêm GridLayout` |
+| 1 | 1 | `diagrams/sequence/run-dijkstra.puml` + `report/figures/run-dijkstra.png` | `docs(diagrams): H4 — chạy Dijkstra từ nút bấm tới lần vẽ lại` |
+| 1 | 2 | `undo-seek.puml` + `undo-seek.png` | `docs(diagrams): H5 — tua lui và kéo thanh tua` |
+| 1 | 3 | `ford-fulkerson.puml` + `ford-fulkerson.png` | `docs(diagrams): H6 — Ford–Fulkerson trên mạng thặng dư` |
+| 2 | 4 | `report/parts/part3.md` | `docs(report): Phần III — bốn mẫu thiết kế, vai trò lớp, đánh giá mở rộng` |
+| 2 | 5 | `report/parts/part4.md` | `docs(report): Phần IV — trừu tượng hoá, kế thừa, phụ thuộc qua giao diện` |
+| 2 | 6 | `report/parts/part5.md` | `docs(report): Phần V — đóng gói, kiểm thử, ngoại lệ, Git, kết luận` |
+| 3 | 7 | `report/parts/part5-ai.md` (sửa: thêm số đo lần chạy của Hùng) | `docs(report): V.7 cập nhật theo lần chạy kiểm thử của Hùng` |
+| 3 | 8 | `report/parts/appendix-d.md` | `docs(report): Phụ lục D — kịch bản demo 10 phút` |
+| 3 | 9 | `report/parts/appendix-e.md` | `docs(report): Phụ lục E — phân công và hiểu chéo` |
+| 4 | 10 | `docs/DEMO.md` (sửa theo lần tập thật) | `docs(demo): chốt kịch bản theo số đo lần chạy cuối` |
+| 4 | 11 | `docs/QA-BANK.md` (rà lại theo mã hiện tại) | `docs(qa): rà lại câu trả lời khớp mã hiện tại` |
 
-Mười chín dòng + 5 commit đã có của Minh = **24 commit**, trong đó Minh 15, Hùng 9.
-Thiếu một commit của Hùng, nên dòng 18 hoặc 19 phải **tách làm hai** (ví dụ commit
-`docs/DEMO.md` riêng và `docs/QA-BANK.md` riêng) — hoặc Hùng thêm commit cho nhánh
-`demo/grid-layout` khi cập nhật patch.
+Sau đó (tuỳ chọn, không tính cổng 7): bản xuất cuối
+`python report\build_report.py --pdf` → commit `report/BAO-CAO-GraphLab.docx` +
+`.pdf` với thông điệp `docs(report): bản xuất .docx/.pdf cuối`.
+
+Kết quả kỳ vọng: **tổng 27 commit, Minh 16, Hùng 11** → cổng 7 đạt, `check_evidence.py`
+báo **8 PASS · 0 FAIL**, và `--strict` cũng đạt (75 ca, 39/36).
 
 > Commit trên nhánh **chưa merge** (`demo/grid-layout`) **không** được cổng 7 đếm
 > (`git log --no-merges` trên `master`). Nó vẫn có giá trị làm bằng chứng mở rộng ở
 > mục III.4, nhưng đừng tính vào con số.
 
-**Handoff giữa hai máy.** Không ai được commit tệp của người kia. Trình tự:
+### SDK: hai máy có thể lệch bản vá
+
+`global.json` ghim `10.0.404` với `rollForward: latestPatch`: máy có 10.0.405 dùng 405,
+máy chỉ có 10.0.404 dùng 404, và **không** nhảy sang dải `10.0.1xx` hay `8.0.x`. Vì vậy
+Hùng không buộc phải cài đúng 10.0.405. Kiểm sau khi `git pull`:
 
 ```powershell
-# Máy Minh — đóng gói phần chưa commit của Hùng để chuyển
-git add -N report/parts/part3.md report/parts/part4.md report/parts/part5.md `
-         report/parts/part5-ai.md report/parts/appendix-d.md report/parts/appendix-e.md `
-         diagrams/sequence report/figures/run-dijkstra.png
-git diff --binary > ..\hung-part.patch
-git reset            # bỏ đánh dấu, trả lại trạng thái chưa theo dõi
+dotnet --version          # 10.0.404 hoặc 10.0.405 — cả hai đều đúng
+dotnet build GraphLab.sln -c Release
+dotnet test tests\GraphLab.Tests      # phải 75/75
+```
+
+Nếu máy báo *"SDK version 10.0.4xx was not found"* thì máy đó không có SDK nào trong dải
+10.0.4xx — cài 10.0.405 rồi chạy lại.
+
+**Handoff giữa hai máy.** Không ai được commit tệp của người kia. Phần của Hùng nằm sẵn
+trong tệp `hung-part.patch` (≈433 KB, 8 tệp văn bản + 3 ảnh PNG), đặt **cạnh** thư mục
+repo trên máy Hùng (không đặt trong repo, kẻo bị commit nhầm).
+
+```powershell
+# Máy Minh — sinh lại patch khi nội dung phần Hùng thay đổi
+git add -N diagrams/sequence report/parts/part3.md report/parts/part4.md `
+         report/parts/part5.md report/parts/appendix-d.md report/parts/appendix-e.md `
+         report/figures/run-dijkstra.png report/figures/undo-seek.png `
+         report/figures/ford-fulkerson.png
+git diff --binary --output=D:\Downloads\hung-part.patch
+git reset                                   # trả lại trạng thái chưa theo dõi
 
 # Máy Hùng — nhận rồi commit từng phần
 git pull
+git apply --check ..\hung-part.patch        # không in gì là đạt
 git apply ..\hung-part.patch
-dotnet build GraphLab.sln; dotnet test tests\GraphLab.Tests
+dotnet build GraphLab.sln -c Release; dotnet test tests\GraphLab.Tests
 git add diagrams/sequence/run-dijkstra.puml report/figures/run-dijkstra.png
-git commit -m "docs(diagrams): H4 chạy Dijkstra"
+git commit -m "docs(diagrams): H4 — chạy Dijkstra từ nút bấm tới lần vẽ lại"
 ```
 
-`git add` theo **đường dẫn cụ thể**, không `git add -A`: trên máy còn phần chưa commit
-của người kia, `-A` sẽ gom cả phần đó vào commit của mình.
+Hai lỗi hay gặp:
+
+- `git diff > file.patch` trong PowerShell ghi **UTF-16**; `git apply` báo
+  *"No valid patches in input"*. Dùng `--output=<tệp>` để Git tự ghi UTF-8.
+- `git add -A` gom cả tệp chưa commit của người kia vào commit của mình. Luôn `git add`
+  theo **đường dẫn cụ thể**.
 
 ## 6. Trước khi nộp
 
