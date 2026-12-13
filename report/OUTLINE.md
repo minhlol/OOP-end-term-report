@@ -235,7 +235,8 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 ### Phần V — Triển khai và đóng gói (≈ 6–8 trang, Hùng viết)
 
 **V.1. Cấu trúc dự án và đóng gói** — *dòng 17*
-- Cây thư mục; `global.json` ghim SDK `10.0.404`; `dotnet publish -c Release -r win-x64 --self-contained`.
+- Cây thư mục; `global.json` ghim SDK `10.0.404` với `rollForward: latestPatch` (chạy được
+  trên mọi bản vá 10.0.4xx); `dotnet publish -c Release -r win-x64 --self-contained`.
 - Kết quả `dist/`; đường dẫn dữ liệu **tương đối**; thử nghiệm trên máy không có .NET (ngày 4).
 - Nếu dùng single-file: nêu đã bật `IncludeNativeLibrariesForSelfExtract`.
 

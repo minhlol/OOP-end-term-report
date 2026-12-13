@@ -19,7 +19,8 @@ Bài tập lớn môn **Lập trình hướng đối tượng (MI4090)** — nh�
 
 ## Yêu cầu
 
-- .NET SDK **10.0.404** (ghim trong `global.json`, `rollForward: disable`).
+- .NET SDK **10.0.404 trở lên trong dải 10.0.4xx** (`global.json` ghim `10.0.404` với
+  `rollForward: latestPatch`, nên 10.0.405 cũng chạy được).
 - Chạy bản đã đóng gói (`dist/GraphLab.App.exe`) thì **không cần** cài .NET.
 
 ## Lệnh thường dùng
