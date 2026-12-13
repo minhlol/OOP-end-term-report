@@ -1,0 +1,33 @@
+' Sơ đồ use case — nhóm 69
+' Tám use case độc lập; KHÔNG dùng include/extend (lý do: mục I.2 của báo cáo).
+@startuml
+left to right direction
+skinparam shadowing false
+
+actor "Người dùng" as User
+actor "Hệ thống tệp" as FS
+
+rectangle "GraphLab" {
+  usecase "UC1\nMở đồ thị từ tệp" as UC1
+  usecase "UC2\nLưu đồ thị ra tệp" as UC2
+  usecase "UC3\nChọn thuật toán\nvà tham số" as UC3
+  usecase "UC4\nChạy thuật toán,\nxem kết quả" as UC4
+  usecase "UC5\nTua từng bước" as UC5
+  usecase "UC6\nPhát lại tự động" as UC6
+  usecase "UC7\nĐổi kiểu bố trí" as UC7
+  usecase "UC8\nXuất kết quả" as UC8
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+
+UC1 --> FS
+UC2 --> FS
+UC8 --> FS
+@enduml
