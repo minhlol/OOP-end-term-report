@@ -1,0 +1,44 @@
+' H7 — Hoạt động: nạp tệp có xử lý lỗi (UC1; BR8 + BR9)
+' Khớp mã nguồn: CsvGraphRepository.Load gom ValidationIssue rồi ném một lần;
+'                GraphService.Load chỉ gán Current sau khi phân tích xong.
+@startuml
+skinparam shadowing false
+skinparam activityDiamondBackgroundColor #F7F7F7
+
+start
+:Người dùng chọn tệp;
+if (Tệp tồn tại?) then (không)
+  :ném GraphFormatException;
+  :hiện thông điệp lỗi;
+  stop
+else (có)
+endif
+:Hệ thống chọn repository\ntheo phần mở rộng;
+:Dựng đồ thị TẠM;
+:Phân tích từng dòng;
+while (còn dòng?) is (có)
+  if (Dòng hợp lệ\nvà thoả BR1–BR4?) then (có)
+    :thêm đỉnh / cạnh vào đồ thị tạm;
+  else (không)
+    :ghi ValidationIssue\nkèm SỐ DÒNG;
+    note right
+      Lỗi được GOM lại, không dừng ở
+      lỗi đầu tiên — người dùng sửa
+      được cả tệp trong một lần (BR8).
+    end note
+  endif
+endwhile (không)
+if (Có lỗi nào?) then (có)
+  :ném ValidationException\nmang toàn bộ issue;
+  :đồ thị ĐANG MỞ giữ nguyên;
+  note right : BR9 — không có\nphép gán nào vào Current
+  :hiện danh sách lỗi kèm số dòng;
+  stop
+else (không)
+  :GraphService.Current := đồ thị tạm;
+  :tính lại bố trí;
+  :chọn nguồn / đích mặc định;
+  :vẽ đồ thị;
+  stop
+endif
+@enduml
