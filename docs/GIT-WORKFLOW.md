@@ -123,11 +123,15 @@ repo trên máy Hùng (không đặt trong repo, kẻo bị commit nhầm).
 
 ```powershell
 # Máy Minh — sinh lại patch khi nội dung phần Hùng thay đổi
-git add -N diagrams/sequence report/parts/part3.md report/parts/part4.md `
-         report/parts/part5.md report/parts/appendix-d.md report/parts/appendix-e.md `
-         report/figures/run-dijkstra.png report/figures/undo-seek.png `
-         report/figures/ford-fulkerson.png
-git diff --binary --output=D:\Downloads\hung-part.patch
+$paths = @(
+  "diagrams/sequence",
+  "report/parts/part3.md", "report/parts/part4.md", "report/parts/part5.md",
+  "report/parts/appendix-d.md", "report/parts/appendix-e.md",
+  "report/figures/run-dijkstra.png", "report/figures/undo-seek.png",
+  "report/figures/ford-fulkerson.png"
+)
+git add -N @paths
+git diff --binary --output=D:\Downloads\hung-part.patch -- @paths
 git reset                                   # trả lại trạng thái chưa theo dõi
 
 # Máy Hùng — nhận rồi commit từng phần
@@ -139,10 +143,13 @@ git add diagrams/sequence/run-dijkstra.puml report/figures/run-dijkstra.png
 git commit -m "docs(diagrams): H4 — chạy Dijkstra từ nút bấm tới lần vẽ lại"
 ```
 
-Hai lỗi hay gặp:
+Ba lỗi hay gặp:
 
 - `git diff > file.patch` trong PowerShell ghi **UTF-16**; `git apply` báo
   *"No valid patches in input"*. Dùng `--output=<tệp>` để Git tự ghi UTF-8.
+- Quên `-- <đường dẫn>`: patch sẽ kéo theo cả thay đổi **chưa commit của Minh** (ví dụ
+  `global.json`), và trên máy Hùng những hunk đó báo *"patch does not apply"* vì đã có
+  trong commit. Luôn giới hạn pathspec.
 - `git add -A` gom cả tệp chưa commit của người kia vào commit của mình. Luôn `git add`
   theo **đường dẫn cụ thể**.
 
