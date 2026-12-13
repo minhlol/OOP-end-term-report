@@ -1,0 +1,40 @@
+' Kiến trúc bốn tầng và chiều phụ thuộc — nhóm 69
+' Chiều: 1 -> 2 -> 3; 2 -> 4; 4 -> 3. Không có chiều ngược.
+@startuml
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+package "1. Presentation — GraphLab.App" as p1 {
+  [Views / MainWindow]
+  [ViewModels\nGraphViewModel, ResultViewModel]
+  [Controls\nGraphCanvas, PlaybackController]
+}
+
+package "2. Application — Core/Services" as p2 {
+  [GraphService]
+}
+
+package "3. Domain — Core/{Model, Algorithms, Steps, Layout}" as p3 {
+  [Model\n15 lớp thực thể]
+  [Algorithms\nIGraphAlgorithm + 3 cài đặt]
+  [Steps\nCommand + Observer]
+  [Layout\nILayoutStrategy + 3 bố trí]
+}
+
+package "4. Persistence — Core/Persistence" as p4 {
+  [IGraphRepository]
+  [CsvGraphRepository]
+  [JsonGraphRepository]
+}
+
+p1 --> p2 : gọi
+p1 --> p3 : đọc trạng thái
+p2 --> p3 : dùng thực thể
+p2 --> p4 : dùng IGraphRepository
+p4 --> p3 : dựng Graph
+
+note bottom of p3
+  Tầng miền không tham chiếu Avalonia.
+  Cổng 5 của scripts/check_evidence.py kiểm điều này.
+end note
+@enduml
