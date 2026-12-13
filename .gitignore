@@ -16,6 +16,9 @@ __pycache__/
 *.pyc
 .idea/
 
+# Bản ghép tự sinh khi xuất báo cáo (report/build_report.py)
+report/build/
+
 # Hệ điều hành
 Thumbs.db
 *~
