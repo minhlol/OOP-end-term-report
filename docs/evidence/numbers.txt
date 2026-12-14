@@ -1,58 +1,57 @@
 == Môi trường ==
-  SDK                       10.0.404
+  SDK                       10.0.405
 
 == Git ==
-  tổng commit               54
-  commit của                minhlol = 45
-  commit của                Đoàn Việt Hùng = 9
-  tệp chưa commit           9
+  tổng commit               55
+  commit của                minhlol = 46
+  commit của                ─Éo├án Viß╗çt H├╣ng = 9
+  tệp chưa commit           0
   nhánh demo/grid-layout    có
 
 == Kiểm thử ==
-  Passed!  - Failed:     0, Passed:   105, Skipped:     0, Total:   105, Duration: 111 ms - GraphLab.Tests.dll (net10.0)
+  Passed!  - Failed:     0, Passed:   105, Skipped:     0, Total:   105, Duration: 215 ms - GraphLab.Tests.dll (net10.0)
 
 == Cổng kiểm minh chứng ==
-  [PASS] 1. Điểm vào code của use case là thành viên thật của lớp
-  [PASS] 2. BR01–BR12 mỗi quy tắc có ít nhất một ca kiểm thử
-  [PASS] 3. Số ca kiểm thử và phân chia, lấy từ .trx
-  [PASS] 4. Sơ đồ lớp khớp mã nguồn: kiểu, thành viên và quan hệ
-  [PASS] 5. GraphLab.Core không phụ thuộc Avalonia hay tầng trình bày
-  [PASS] 6. Không có đường dẫn tuyệt đối trong src/
-  [FAIL] 7. Git: ≥10 commit/người, ≥20 tổng
-  [PASS] 8. Mọi ảnh được tham chiếu trong báo cáo tồn tại
-  Tổng: 7 PASS · 1 FAIL · 0 SKIP
+  [PASS] 1. ─Éiß╗âm v├áo code cß╗ºa use case l├á th├ánh vi├¬n thß║¡t cß╗ºa lß╗¢p
+  [PASS] 2. BR01ΓÇôBR12 mß╗ùi quy tß║»c c├│ ├¡t nhß║Ñt mß╗Öt ca kiß╗âm thß╗¡
+  [PASS] 3. Sß╗æ ca kiß╗âm thß╗¡ v├á ph├ón chia, lß║Ñy tß╗½ .trx
+  [PASS] 4. S╞í ─æß╗ô lß╗¢p khß╗¢p m├ú nguß╗ôn: kiß╗âu, th├ánh vi├¬n v├á quan hß╗ç
+  [PASS] 5. GraphLab.Core kh├┤ng phß╗Ñ thuß╗Öc Avalonia hay tß║ºng tr├¼nh b├áy
+  [PASS] 6. Kh├┤ng c├│ ─æ╞░ß╗¥ng dß║½n tuyß╗çt ─æß╗æi trong src/
+  [FAIL] 7. Git: ΓëÑ10 commit/ng╞░ß╗¥i, ΓëÑ20 tß╗òng
+  [PASS] 8. Mß╗ìi ß║únh ─æ╞░ß╗úc tham chiß║┐u trong b├ío c├ío tß╗ôn tß║íi
 
 == Số liệu thuật toán (tools/ReportNumbers) ==
   
-  == Bộ dữ liệu trong D:/Downloads/OOP-end-term report/data/graphs ==
-    flow-directed.csv      6 đỉnh · 10 cạnh · có hướng
-    grid-consistent.csv    20 đỉnh · 31 cạnh · vô hướng
-    grid-inconsistent.csv  20 đỉnh · 31 cạnh · vô hướng
-    malformed.csv          tệp lỗi có chủ ý — 1 issue, dòng 5
-    small-weighted.csv     5 đỉnh · 6 cạnh · vô hướng
+  == Bß╗Ö dß╗» liß╗çu trong C:/Users/PC/Desktop/MI1/OOP/Endterm/OOP-end-term-report/data/graphs ==
+    flow-directed.csv      6 ─æß╗ënh ┬╖ 10 cß║ính ┬╖ c├│ h╞░ß╗¢ng
+    grid-consistent.csv    20 ─æß╗ënh ┬╖ 31 cß║ính ┬╖ v├┤ h╞░ß╗¢ng
+    grid-inconsistent.csv  20 ─æß╗ënh ┬╖ 31 cß║ính ┬╖ v├┤ h╞░ß╗¢ng
+    malformed.csv          tß╗çp lß╗ùi c├│ chß╗º ├╜ ΓÇö 1 issue, d├▓ng 5
+    small-weighted.csv     5 ─æß╗ënh ┬╖ 6 cß║ính ┬╖ v├┤ h╞░ß╗¢ng
   
-  == small-weighted — Dijkstra A → E ==
-    chi phí                11
-    đường đi               A → C → B → D → E
-    số đỉnh chốt           5
-    tổng số bước           18
+  == small-weighted ΓÇö Dijkstra A ΓåÆ E ==
+    chi ph├¡                11
+    ─æ╞░ß╗¥ng ─æi               A ΓåÆ C ΓåÆ B ΓåÆ D ΓåÆ E
+    sß╗æ ─æß╗ënh chß╗æt           5
+    tß╗òng sß╗æ b╞░ß╗¢c           18
   
-  == grid-consistent — Dijkstra so với A* + Euclid ==
-    00 → 04
-      Dijkstra             chốt 11, chi phí 400
-      A* + Euclid          chốt 5, chi phí 400
-      chênh lệch           6 đỉnh
-    00 → 34
-      Dijkstra             chốt 20, chi phí 700
-      A* + Euclid          chốt 20, chi phí 700
-      chênh lệch           0 đỉnh
+  == grid-consistent ΓÇö Dijkstra so vß╗¢i A* + Euclid ==
+    00 ΓåÆ 04
+      Dijkstra             chß╗æt 11, chi ph├¡ 400
+      A* + Euclid          chß╗æt 5, chi ph├¡ 400
+      ch├¬nh lß╗çch           6 ─æß╗ënh
+    00 ΓåÆ 34
+      Dijkstra             chß╗æt 20, chi ph├¡ 700
+      A* + Euclid          chß╗æt 20, chi ph├¡ 700
+      ch├¬nh lß╗çch           0 ─æß╗ënh
   
-  == flow-directed — Ford–Fulkerson s → t ==
-    luồng cực đại          23
+  == flow-directed ΓÇö FordΓÇôFulkerson s ΓåÆ t ==
+    luß╗ông cß╗▒c ─æß║íi          23
     min-cut                23
-    số đường tăng          3
-    lượng tăng             4 → 7 → 12
+    sß╗æ ─æ╞░ß╗¥ng t─âng          3
+    l╞░ß╗úng t─âng             4 ΓåÆ 7 ΓåÆ 12
   
-  == malformed.csv — BR8 ==
-    số issue               1
-    dòng 5                 trọng số không phải số: 'khong-phai-so'
+  == malformed.csv ΓÇö BR8 ==
+    sß╗æ issue               1
+    d├▓ng 5                 trß╗ìng sß╗æ kh├┤ng phß║úi sß╗æ: 'khong-phai-so'
