@@ -3,17 +3,17 @@
 [PASS] 1. Điểm vào code của use case là thành viên thật của lớp
         bỏ qua tham chiếu thư viện ngoài: CommunityToolkit.Mvvm
         bỏ qua 29 mẫu không phải `Lớp.Thành viên` (tên tệp, namespace, chữ Việt).
-        đã kiểm 88 tham chiếu `Lớp.Thành viên` trong 12 tệp báo cáo.
+        đã kiểm 90 tham chiếu `Lớp.Thành viên` trong 12 tệp báo cáo.
 
 [PASS] 2. BR01–BR12 mỗi quy tắc có ít nhất một ca kiểm thử
         đã phủ 12/12 quy tắc.
 
 [PASS] 3. Số ca kiểm thử và phân chia, lấy từ .trx
-        tests\GraphLab.Tests\TestResults\team69.trx → tổng 96 ca có Owner; Minh: 52/52 đạt, Hùng: 44/44 đạt
-        Counters trong .trx: total=96, failed=0
+        tests\GraphLab.Tests\TestResults\team69.trx → tổng 105 ca có Owner; Minh: 58/58 đạt, Hùng: 47/47 đạt
+        Counters trong .trx: total=105, failed=0
 
 [PASS] 4. Sơ đồ lớp khớp mã nguồn: kiểu, thành viên và quan hệ
-        sơ đồ 67 kiểu / 205 thành viên / 89 quan hệ; mã nguồn 67 kiểu.
+        sơ đồ 68 kiểu / 206 thành viên / 90 quan hệ; mã nguồn 68 kiểu.
 
 [PASS] 5. GraphLab.Core không phụ thuộc Avalonia hay tầng trình bày
         Core sạch: không Avalonia, không GraphLab.App, không CommunityToolkit.Mvvm.
@@ -22,10 +22,10 @@
         không có đường dẫn tuyệt đối.
 
 [PASS] 7. Git: ≥10 commit/người, ≥20 tổng
-        phân bố: minhlol=20, Đinh Thế Minh=15, Đoàn Việt Hùng=9
+        phân bố: Đinh Thế Minh=22, minhlol=20, Đoàn Việt Hùng=9
 
 [PASS] 8. Mọi ảnh được tham chiếu trong báo cáo tồn tại
-        đã kiểm 13 tham chiếu ảnh.
+        đã kiểm 14 tham chiếu ảnh.
 
 ========================================================================
 Tổng: 8 PASS · 0 FAIL · 0 SKIP
