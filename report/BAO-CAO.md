@@ -11,7 +11,7 @@ kiến trúc bốn tầng trong đó tầng miền không tham chiếu giao di�
 một mô hình đồ thị duy nhất: `GraphEdge → WeightedEdge → FlowEdge`, với Ford–Fulkerson
 dựng mạng thặng dư riêng cho mỗi lần chạy thay vì sửa đồ thị đã nạp.
 
-Kết quả: **112 ca kiểm thử** (0 thất bại, chia 65/47 giữa hai thành viên), **12 quy tắc
+Kết quả: **116 ca kiểm thử** (0 thất bại, chia 69/47 giữa hai thành viên), **12 quy tắc
 nghiệp vụ** mỗi quy tắc có ca kiểm thử riêng, sơ đồ lớp **68 kiểu** đồng bộ với mã theo
 ba chiều (kiểu, thành viên, hai đầu quan hệ), và một tệp thực thi duy nhất chạy được
 trên máy không cài .NET.
@@ -61,7 +61,7 @@ Cột **Mức** phân biệt ba tình trạng: *đầy đủ* (chứng minh ngay
 | 1 | Bài toán, tác nhân, ≥8 use case khớp hàm điều khiển | I.1–I.3; 8 bảng đặc tả; Hình H1; cổng 1 kiểm điểm vào code | Đầy đủ |
 | 2 | ≥15 lớp thực thể + ý nghĩa thuộc tính | I.4: 15 lớp + 5 kiểu hỗ trợ, bảng thuộc tính từng lớp; tiêu chí "thực thể" và phân biệt 15 / 5 / 68 ở đầu I.4 | Đầy đủ |
 | 3 | ≥8 quy tắc nghiệp vụ cài trong phương thức | I.5: BR1–BR12, mỗi quy tắc có nơi cài + ca kiểm thử; cổng 2 | Đầy đủ |
-| 4 | Tách giao diện khỏi nghiệp vụ | I.6; cổng 5 (0 vi phạm); 112 ca chạy không khởi tạo Avalonia | Đầy đủ |
+| 4 | Tách giao diện khỏi nghiệp vụ | I.6; cổng 5 (0 vi phạm); 116 ca chạy không khởi tạo Avalonia | Đầy đủ |
 | 5 | Sơ đồ lớp ≥16 lớp đồng bộ code | II.2: Hình H3 (68 kiểu) + tiêu chí giữ lớp + bảng "bỏ nhóm thì mất gì"; cổng 4 kiểm kiểu + thành viên + quan hệ | Đầy đủ |
 | 6 | Cài đúng các quan hệ | II.3: bảng 6 loại quan hệ, mỗi loại có ví dụ thật | Đầy đủ |
 | 7 | ≥4 sơ đồ tuần tự/hoạt động khớp thứ tự gọi | II.4: H4, H5, H6, H7 — thứ tự khớp tên phương thức thật | Đầy đủ |
@@ -75,7 +75,7 @@ Cột **Mức** phân biệt ba tình trạng: *đầy đủ* (chứng minh ngay
 | 15 | Mỗi lớp một nhiệm vụ, interface gọn, coding convention | IV.3: bảng nhiệm vụ; 6 giao diện ≤4 thành viên; bảng quy ước | Đầy đủ |
 | 16 | Phụ thuộc qua interface, mở rộng không sửa cũ | IV.4: bảng phụ thuộc; đổi định dạng = 1 dòng; 4 factory | Đầy đủ |
 | 17 | Đóng gói 1 tệp thực thi, chạy trên máy khác | V.1: `dist/GraphLab.App.exe` 47.5 MB, self-contained, chạy từ thư mục copy; cổng 6 | Đầy đủ |
-| 18 | Dữ liệu mẫu + ≥20 test case | V.3: 112 ca (65/47) lấy từ `.trx`; 11 bộ dữ liệu mỗi bộ một vai trò | Đầy đủ |
+| 18 | Dữ liệu mẫu + ≥20 test case | V.3: 116 ca (69/47) lấy từ `.trx`; 11 bộ dữ liệu mỗi bộ một vai trò | Đầy đủ |
 | 19 | Ngoại lệ, cấu hình, Git ≥20 commit chia đều | V.4 ngoại lệ đầy đủ; cấu hình: **không cần** (lý do ở V.4); Git: 72 commit, `minhlol` 62 / Hùng 10 — cổng 7 đạt (Phụ lục D.3) | Đầy đủ |
 | 20 | Báo cáo, README, kịch bản demo, Git, thuyết trình | Báo cáo + `docs/DEMO.md` + `docs/QA-BANK.md` (40 câu); Git: xem dòng 19 | Đầy đủ |
 

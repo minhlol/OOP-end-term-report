@@ -76,7 +76,7 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
         {
             if (SetProperty(ref _currentIndex, value))
             {
-                OnPropertyChanged(nameof(StepLabel));
+                NotifyTimelineState();
             }
         }
     }
@@ -88,17 +88,41 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
         {
             if (SetProperty(ref _totalSteps, value))
             {
-                OnPropertyChanged(nameof(StepLabel));
+                NotifyTimelineState();
             }
         }
     }
 
     public string StepLabel => $"{CurrentIndex}/{TotalSteps}";
 
+    /// <summary>Thanh tua và nút Phát chỉ có nghĩa khi đã chạy ra ít nhất một bước.</summary>
+    public bool CanPlay => TotalSteps > 0;
+
+    public bool CanStepBack => CurrentIndex > 0;
+
+    public bool CanStepForward => CurrentIndex < TotalSteps;
+
     public bool IsPlaying
     {
         get => _isPlaying;
-        private set => SetProperty(ref _isPlaying, value);
+        private set
+        {
+            if (SetProperty(ref _isPlaying, value))
+            {
+                OnPropertyChanged(nameof(PlayLabel));
+            }
+        }
+    }
+
+    /// <summary>Chữ trên nút phát: đổi theo trạng thái để biết bấm lần nữa là tạm dừng.</summary>
+    public string PlayLabel => IsPlaying ? "Tạm dừng" : "Phát";
+
+    private void NotifyTimelineState()
+    {
+        OnPropertyChanged(nameof(StepLabel));
+        OnPropertyChanged(nameof(CanPlay));
+        OnPropertyChanged(nameof(CanStepBack));
+        OnPropertyChanged(nameof(CanStepForward));
     }
 
     public string SelectedAlgorithmId
@@ -158,6 +182,8 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
     /// <summary>UC4: chạy thuật toán đang chọn trên đồ thị đang mở.</summary>
     public void Run()
     {
+        IsPlaying = false;
+
         try
         {
             Recorder.Clear();
@@ -166,7 +192,6 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
             var run = algorithm.Solve(_graph, parameters, Recorder);
             StatusText = run.Summary;
             Recorder.SeekTo(0);
-            IsPlaying = false;
         }
         catch (Exception ex) when (ex is GraphLab.Core.Error.GraphLabException or ArgumentException)
         {
@@ -197,6 +222,12 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
 
     public void TogglePlay()
     {
+        // Timeline rỗng: không có gì để phát, và bật cờ lên chỉ khiến đồng hồ chạy một nhịp vô ích.
+        if (Recorder.Count == 0)
+        {
+            return;
+        }
+
         if (Recorder.IsAtEnd)
         {
             Recorder.SeekTo(0);
@@ -205,10 +236,14 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
         IsPlaying = !IsPlaying;
     }
 
+    /// <summary>Dừng phát lại; gọi lại bao nhiêu lần cũng được (đổi việc giữa chừng thì dừng).</summary>
+    public void StopPlayback() => IsPlaying = false;
+
     /// <summary>UC1: thay đồ thị đang mở (do <c>GraphService</c> nạp thành công).</summary>
     public void SetGraph(Graph graph)
     {
         _graph = graph ?? throw new ArgumentNullException(nameof(graph));
+        IsPlaying = false;
         Recorder.Clear();
         ApplyLayout();
 

@@ -130,7 +130,7 @@ Kỳ vọng (sau commit thứ 10 của bạn, `3d4611e`):
 
 ```
 Build succeeded. 0 Warning(s) 0 Error(s)
-Passed!  - Failed: 0, Passed: 112, Skipped: 0
+Passed!  - Failed: 0, Passed: 116, Skipped: 0
 [PASS] 7. Git: ≥10 commit/người, ≥20 tổng
         phân bố: minhlol=46, Đoàn Việt Hùng=10
 Tổng: 8 PASS · 0 FAIL · 0 SKIP

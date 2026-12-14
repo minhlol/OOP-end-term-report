@@ -24,7 +24,7 @@ OOP-end-term report/
 │   └── GraphLab.App/           # Avalonia: Views, ViewModels, Controls
 │       ├── ViewModels/         # GraphViewModel, ResultViewModel
 │       └── Controls/           # GraphCanvas, Renderer, Playback
-├── tests/GraphLab.Tests/       # 17 tệp kiểm thử, 112 ca
+├── tests/GraphLab.Tests/       # 17 tệp kiểm thử, 116 ca
 ├── diagrams/                   # PlantUML (.puml) + graphlab-style.iuml
 ├── report/                     # Markdown + figures/ (PNG sinh tự động)
 ├── data/graphs/                # 11 bộ dữ liệu mẫu
@@ -34,7 +34,7 @@ OOP-end-term report/
 └── dist/                       # sản phẩm đóng gói (không commit)
 ```
 
-**Kích thước:** 69 tệp `.cs` trong `src/` (4 131 dòng không trống), 17 tệp kiểm thử, 112 ca kiểm thử.
+**Kích thước:** 69 tệp `.cs` trong `src/` (4 250 dòng không trống), 17 tệp kiểm thử, 116 ca kiểm thử.
 
 ### Ghim SDK
 
@@ -211,8 +211,19 @@ Bước sau ▶, Phát, thanh tua, chỉ số bước `i/n`, **Vừa khung**); b
 quả** (số đo lớn ở trên, tóm tắt bước đang xem ở dưới). Dưới cùng là thanh trạng thái,
 xuống tối đa hai dòng cho thông điệp lỗi dài.
 
+Nút **Phát** đổi chữ thành **Tạm dừng** khi đang phát (`GraphViewModel.PlayLabel`), và
+ba nút bước cùng thanh tua tự tắt theo trạng thái timeline (`CanPlay`, `CanStepBack`,
+`CanStepForward`) nên không bấm được vào thứ không có tác dụng. Mọi lần **Chạy**, mở đồ
+thị hay kéo thanh tua đều dừng đồng hồ phát lại trước, để nó không phát tiếp lần chạy mới
+hay kéo ngược thao tác người dùng. Lỗi nạp/lưu hiện ở **cả** thanh trạng thái lẫn panel
+kết quả, vì panel là chỗ người dùng đang nhìn. Cửa sổ có `MinWidth`/`MinHeight` để thanh
+thiết lập không bị cắt; panel kết quả cuộn được khi tóm tắt dài.
+
 Phím tắt: `Ctrl+O` mở, `Ctrl+S` lưu, `Ctrl+0` vừa khung, `Space` phát/tạm dừng, `←`/`→`
-lùi/tiến một bước (bỏ qua khi tiêu điểm ở ô chọn hoặc thanh tua).
+lùi/tiến một bước, `+`/`-` phóng, `Ctrl`+mũi tên di chuyển khung. Các phím này nhường
+cho ô chọn, thanh tua và nút đang có tiêu điểm — ở đó chúng đã có nghĩa riêng; **Chạy** là
+nút mặc định nên `Enter` chạy được. Mỗi ô chọn và khung vẽ có tên trợ năng (AutomationProperties)
+để trình đọc màn hình gọi đúng tên.
 
 **Bốn việc phần vẽ phải làm đúng** (mỗi việc có ca kiểm thử trong
 `RenderingGeometryTests`, vì chúng là phép tính thuần, không cần giao diện):
@@ -235,25 +246,25 @@ bấm **Vừa khung** để trở lại. Chỉ **vị trí** đi qua phép đổ
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 112, Skipped: 0, Total: 112
+# Passed! - Failed: 0, Passed: 116, Skipped: 0, Total: 116
 ```
 
 Cổng 3 của `check_evidence.py` đọc **tệp `.trx`** (không đếm `[Fact]` trong mã) và lấy
 thuộc tính `Owner` từ mỗi ca. Lý do: một `[Theory]` có 4 dòng `InlineData` là **4 ca thực
 thi**, và đếm `[Fact]` sẽ báo sai.
 
-Kết quả hiện tại: **112 ca, 0 thất bại — Minh 65, Hùng 47.**
+Kết quả hiện tại: **116 ca, 0 thất bại — Minh 69, Hùng 47.**
 
 ### Phân bố theo mô-đun
 
 | Người | Tệp | Ca |
 |---|---|---:|
-| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `LayoutQualityTests` (6), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (8), `GraphViewModelTests` (4), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **65** |
+| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `LayoutQualityTests` (6), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (8), `GraphViewModelTests` (8), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **69** |
 | **Hùng** | `LayoutTests` (11), `FordFulkersonTests` (9), `DijkstraTests` (7), `AStarTests` (7), `RenderingGeometryTests` (5), `AlgorithmFactoryTests` (4), `GraphServiceTests` (4) | **47** |
-| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 116** |
+| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 120** |
 
-Con số trên là **112 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
-`demo/grid-layout`, nên tổng khi áp patch là 116. Cả hai con số đều lấy từ `.trx`.
+Con số trên là **116 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
+`demo/grid-layout`, nên tổng khi áp patch là 120. Cả hai con số đều lấy từ `.trx`.
 
 Hai người đều vượt mục tiêu 14 ca/người.
 
@@ -280,7 +291,7 @@ Hai người đều vượt mục tiêu 14 ca/người.
 | "Timeline và trạng thái không lệch nhau" | `SeekTo(0)` rồi kiểm trạng thái rỗng, `SeekTo(Count)` rồi kiểm trạng thái cuối — đi cả hai chiều |
 | "Undo không trôi sau nhiều lần tua" | `Apply`/`Undo` **ghi lại giá trị**, không tính ngược — nên không có sai số tích luỹ để test |
 | "Đổi bố trí không đổi kết quả" | `ChoosingALayoutDoesNotChangeTheAlgorithmResult` so đường đi và chi phí giữa hai lần chạy |
-| "Core không phụ thuộc giao diện" | 112 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
+| "Core không phụ thuộc giao diện" | 116 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
 | "Bố trí này đẹp hơn bố trí kia" | không kiểm bằng mắt: `LayoutQualityTests` đếm **số giao cắt** và **độ dài cạnh trung bình** của `LayoutResult` rồi so hai cách xếp (xem V.2) |
 
 **Điều bộ kiểm thử không chứng minh:** rằng các ca kiểm thử có ý nghĩa. Nhóm giới hạn rủi
@@ -340,7 +351,7 @@ thứ như vậy là đường dẫn dữ liệu, và nó đã được tính t�
 - Thông điệp: `type(scope): mô tả` — `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
 - Trước khi commit: `dotnet build` xanh và `dotnet test` xanh.
 
-### Sáu lỗi thật đã sửa (có ca kiểm thử hồi quy)
+### Chín lỗi thật đã sửa (có ca kiểm thử hồi quy)
 
 | Lỗi | Triệu chứng | Nguyên nhân | Ca kiểm thử |
 |---|---|---|---|
@@ -350,6 +361,9 @@ thứ như vậy là đường dẫn dữ liệu, và nó đã được tính t�
 | Nhãn cạnh chỉ cộng, không trừ khi huỷ luồng | Đẩy trên cung ngược làm cạnh gốc hiện `1/1` trong khi luồng thật đã về `0` | nhãn cộng `bottleneck` cho mọi cung trên đường, kể cả cung ngược | `FordFulkerson_CancelsFlowThroughReverseArc_AndLabelFollowsTheDecrease` |
 | Mở đồ thị khác xong, Nguồn/Đích trống trơn | nạp `grid-consistent` xong thì hai combo rỗng, bấm Chạy báo `BR6: đỉnh nguồn '' …` | `SetGraph` chọn nguồn/đích mặc định **trước** khi báo đổi danh sách đỉnh: combo còn giữ danh sách cũ, xoá lựa chọn rồi ghi `null` ngược vào ViewModel | `SetGraph_AnnouncesNewVertexListBeforeNewEndpoints`, `NullFromComboBox_IsCoercedToEmptyString_InsteadOfClearingTheEndpoint` |
 | Ảnh H8b giống hệt H8c | Phân đoạn `0.5` bị hiểu thành `5` rồi kẹp về khung cuối | `double.TryParse` đọc theo culture hiện tại (máy đặt dấu `,`) | kiểm bằng mắt trên cặp ảnh H8b/H8c, sửa bằng cách đọc theo **văn hoá bất biến** (`InvariantCulture`) |
+| Đang phát mà bấm **Chạy**, mở đồ thị hay kéo thanh tua | Đồng hồ phát tiếp lần chạy mới; kéo thanh tua để xem một bước thì nhịp sau kéo đi tiếp | `OnRun`/`OnOpen` không gọi `_playback.Stop()`, `Run()` không tắt `IsPlaying`, thao tác tay không dừng đồng hồ | `PlayLabel_FollowsIsPlaying_AndRunStopsPlayback`, `SetGraph_StopsPlayback_AndStopPlaybackIsIdempotent` |
+| Nút **Phát** vẫn ghi "Phát" khi đang phát | Người dùng không biết bấm lần nữa là tạm dừng | `Content` viết cứng trong `.axaml`, không bind theo `IsPlaying` | `PlayLabel_FollowsIsPlaying_AndRunStopsPlayback` |
+| Timeline rỗng mà **Phát** / **Bước sau** vẫn bấm được | Bấm xong không có gì xảy ra; `TogglePlay` bật cờ lên rồi đồng hồ tắt ngay ở nhịp đầu | không bind `IsEnabled`, và `TogglePlay` không chặn khi Recorder chưa có bước nào | `TogglePlay_WithoutSteps_LeavesIsPlayingFalse`, `StepButtons_AreDisabledAtTimelineEnds` |
 
 Mỗi lỗi đều có ca kiểm thử **sẽ đỏ nếu lỗi quay lại**. Riêng lỗi `--render` không có ca
 tự động: nó nằm ở nhánh dòng lệnh của tầng trình bày, nơi bộ kiểm thử cố ý không chạm tới.
@@ -369,7 +383,7 @@ soát bằng ảnh `--render-window out.png 1100 680 2 play` (ảnh cho `12/18` 
 | Mảng | Minh | Hùng |
 |---|---|---|
 | Mã nguồn | `Model`, `Steps`, `Persistence`, `Services`, `Error`, `Util`, `Rendering` | `Algorithms`, `Layout`, `App` (View, ViewModel, Control) |
-| Kiểm thử | 65 ca | 47 ca |
+| Kiểm thử | 69 ca | 47 ca |
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
@@ -382,8 +396,8 @@ tính merge): `minhlol` 58 và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Ph�
 
 | Mục tiêu | Kết quả | Bằng chứng |
 |---|---|---|
-| Cài đặt đúng ba thuật toán | Đạt | 112 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
-| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 112 ca chạy không khởi tạo Avalonia |
+| Cài đặt đúng ba thuật toán | Đạt | 116 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
+| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 116 ca chạy không khởi tạo Avalonia |
 | Timeline tua lui/phát lại được, có giải thích | Đạt | Command + Observer; 10 ca cho `StepRecorder` |
 | Đóng gói chạy được trên máy khác | Đạt | Một tệp exe 47.5 MB, chạy từ thư mục copy, không cần .NET |
 | Tám use case | Đạt | Bảng đặc tả I.3; cổng 1 kiểm điểm vào code |

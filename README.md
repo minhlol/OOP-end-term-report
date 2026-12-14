@@ -15,7 +15,7 @@ Bài tập lớn môn **Lập trình hướng đối tượng (MI4090)** — nh�
   (Command), nên tua lui là khôi phục trạng thái, không phải chạy lại thuật toán.
 - **Bố trí thay đổi khi chạy:** `radial`, `layered`, `force` — đổi bố trí không đổi kết quả thuật toán.
 - **Nạp/lưu CSV và JSON**, lỗi báo kèm số dòng cho cả tệp.
-- **Không phụ thuộc giao diện ở tầng miền:** 112 ca kiểm thử chạy mà không khởi tạo Avalonia.
+- **Không phụ thuộc giao diện ở tầng miền:** 116 ca kiểm thử chạy mà không khởi tạo Avalonia.
 
 ## Yêu cầu
 
@@ -27,7 +27,7 @@ Bài tập lớn môn **Lập trình hướng đối tượng (MI4090)** — nh�
 
 ```powershell
 dotnet build GraphLab.sln
-dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"   # 112 ca
+dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"   # 116 ca
 dotnet run --project src\GraphLab.App
 ```
 
@@ -63,7 +63,7 @@ Tệp `.puml` vẫn là nguồn gốc; sửa trong `.drawio` thì báo cáo khô
 |---|---|
 | `src/GraphLab.Core/` | Tầng miền, ứng dụng và lưu trữ — **không** tham chiếu Avalonia |
 | `src/GraphLab.App/` | Giao diện Avalonia: Views, ViewModels, Controls |
-| `tests/GraphLab.Tests/` | 112 ca kiểm thử, chia 65 (Minh) / 47 (Hùng) |
+| `tests/GraphLab.Tests/` | 116 ca kiểm thử, chia 69 (Minh) / 47 (Hùng) |
 | `data/graphs/` | 11 bộ dữ liệu mẫu (đường đi, luồng, lưới nhất quán/không, tệp lỗi, cạnh âm, cạnh song song, thiếu toạ độ, không liên thông, lưới 6×6) |
 | `diagrams/` | Nguồn PlantUML của mọi hình trong báo cáo; `graphlab-style.iuml` là bảng màu dùng chung |
 | `diagrams/drawio/` | Bản chép `.drawio` của 7 sơ đồ, mở và sửa tay bằng diagrams.net |

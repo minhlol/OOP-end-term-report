@@ -394,7 +394,7 @@ MainWindow.OnRun
 ```
 
 Không có mũi tên nào từ `Core` quay lại `App`. Nhờ vậy `GraphLab.Tests` kiểm được toàn
-bộ logic mà không dựng giao diện: **112 ca kiểm thử chạy mà không khởi tạo Avalonia**.
+bộ logic mà không dựng giao diện: **116 ca kiểm thử chạy mà không khởi tạo Avalonia**.
 Chế độ dòng lệnh `--render` cũng đi đúng đường này (`GraphViewModel.Run` rồi
 `GraphCanvas.Render` ra PNG — chi tiết ở mục V.2), nên ảnh trong báo cáo là ảnh của
 chính chương trình.

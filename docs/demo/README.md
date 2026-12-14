@@ -25,7 +25,7 @@ git config user.email "204541120+AkkiraVH@users.noreply.github.com"
 git switch -c demo/grid-layout
 git apply docs/demo/grid-layout.patch
 dotnet build GraphLab.sln
-dotnet test tests\GraphLab.Tests        # 116 ca, 0 thất bại
+dotnet test tests\GraphLab.Tests        # 120 ca, 0 thất bại
 
 git add -A
 git commit -m "feat(layout): thêm GridLayout — mở rộng Strategy không sửa mã cũ"

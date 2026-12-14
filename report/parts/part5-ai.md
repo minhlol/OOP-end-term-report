@@ -24,7 +24,7 @@ Phân định trách nhiệm rõ ràng:
 
 Mọi khẳng định kỹ thuật trong báo cáo phải truy được về một trong bốn nguồn máy kiểm:
 
-1. **Bộ kiểm thử 112 ca** (`dotnet test`), số liệu lấy từ tệp `.trx`, không đếm tay.
+1. **Bộ kiểm thử 116 ca** (`dotnet test`), số liệu lấy từ tệp `.trx`, không đếm tay.
 2. **Tám cổng minh chứng** (`scripts/check_evidence.py`): điểm vào use case là thành
    viên thật của lớp; BR01–BR12 mỗi quy tắc có ca kiểm thử; số ca và phân chia lấy
    từ `.trx`; sơ đồ lớp khớp mã theo **kiểu, thành viên và hai đầu quan hệ**; Core
@@ -80,7 +80,7 @@ bất kỳ đoạn mã nào, và sẽ không dùng câu "phần đó do AI viế
 ## 6. Lần kiểm chứng độc lập của Hùng
 
 Chạy lại toàn bộ trên máy thứ hai (Windows 11, .NET SDK 10.0.405) ngày 14–15/12/2026 bằng
-`scripts\get-numbers.ps1 -Save`. Kết quả: `dotnet build` 0 lỗi; `dotnet test` **112 ca,
+`scripts\get-numbers.ps1 -Save`. Kết quả: `dotnet build` 0 lỗi; `dotnet test` **116 ca,
 0 thất bại**; `check_evidence.py` báo **8 PASS · 0 FAIL** sau commit thứ 10 của tôi
 (`3d4611e`) — trước đó, khi tôi mới có 9 commit, cổng 7 là cổng duy nhất chưa đạt. Số
 liệu lần chạy trên máy tôi nằm ở `docs/evidence/numbers.txt`.

@@ -84,5 +84,79 @@ public class GraphViewModelTests
         Assert.False(viewModel.ShowHeuristic);
 
         Assert.Contains(nameof(GraphViewModel.ShowHeuristic), events);
+
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void TogglePlay_WithoutSteps_LeavesIsPlayingFalse()
+    {
+        // Timeline rỗng (chưa chạy, hoặc lần chạy bị từ chối): Phát không được đổi cờ,
+        // nếu không đồng hồ chạy một nhịp rồi tự tắt và nút đứng ở chữ "Tạm dừng".
+        var viewModel = new GraphViewModel(Load("small-weighted.csv"));
+        Assert.Equal(0, viewModel.TotalSteps);
+
+        viewModel.TogglePlay();
+
+        Assert.False(viewModel.IsPlaying);
+        Assert.Equal("Phát", viewModel.PlayLabel);
+        Assert.False(viewModel.CanPlay);
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void PlayLabel_FollowsIsPlaying_AndRunStopsPlayback()
+    {
+        var viewModel = new GraphViewModel(Load("small-weighted.csv"));
+        viewModel.Run();
+        var events = new List<string>();
+        viewModel.PropertyChanged += (_, e) => events.Add(e.PropertyName ?? string.Empty);
+
+        viewModel.TogglePlay();
+        Assert.True(viewModel.IsPlaying);
+        Assert.Equal("Tạm dừng", viewModel.PlayLabel);
+
+        // Bấm Chạy giữa lúc đang phát: cờ phải tắt, nếu không đồng hồ phát tiếp lần chạy mới.
+        viewModel.Run();
+        Assert.False(viewModel.IsPlaying);
+        Assert.Equal("Phát", viewModel.PlayLabel);
+        Assert.Contains(nameof(GraphViewModel.PlayLabel), events);
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void StepButtons_AreDisabledAtTimelineEnds()
+    {
+        var viewModel = new GraphViewModel(Load("small-weighted.csv"));
+        viewModel.Run();
+
+        Assert.True(viewModel.CanPlay);
+        Assert.False(viewModel.CanStepBack);
+        Assert.True(viewModel.CanStepForward);
+
+        while (viewModel.StepForward())
+        {
+        }
+
+        Assert.False(viewModel.CanStepForward);
+        Assert.True(viewModel.CanStepBack);
+        Assert.True(viewModel.CanPlay, "ở bước cuối vẫn bấm Phát được để xem lại từ đầu");
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void SetGraph_StopsPlayback_AndStopPlaybackIsIdempotent()
+    {
+        var viewModel = new GraphViewModel(Load("small-weighted.csv"));
+        viewModel.Run();
+        viewModel.TogglePlay();
+        Assert.True(viewModel.IsPlaying);
+
+        viewModel.SetGraph(Load("grid-consistent.csv"));
+        Assert.False(viewModel.IsPlaying);
+
+        viewModel.StopPlayback();
+        viewModel.StopPlayback();
+        Assert.False(viewModel.IsPlaying);
     }
 }

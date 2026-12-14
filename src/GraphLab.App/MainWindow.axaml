@@ -7,7 +7,8 @@
         mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="680"
         x:Class="GraphLab.App.MainWindow"
         x:DataType="vm:GraphViewModel"
-        Title="GraphLab — nhóm 69" Width="1100" Height="680">
+        Title="GraphLab — nhóm 69" Width="1100" Height="680"
+        MinWidth="820" MinHeight="560">
 
     <Window.Styles>
         <Style Selector="TextBlock.caption">
@@ -17,11 +18,14 @@
         <Style Selector="Border.rule">
             <Setter Property="Width" Value="1" />
             <Setter Property="Background" Value="#D7DFE7" />
-            <Setter Property="Margin" Value="4,0" />
         </Style>
     </Window.Styles>
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto" ColumnDefinitions="*,300">
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="520" />
+            <ColumnDefinition Width="300" MinWidth="260" />
+        </Grid.ColumnDefinitions>
 
         <!-- Menu -->
         <Menu Grid.Row="0" Grid.ColumnSpan="2" Background="#F7F9FB">
@@ -47,26 +51,30 @@
                 <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,12,0">
                     <TextBlock Text="Thuật toán" Classes="caption" />
                     <ComboBox Width="150" ItemsSource="{Binding AlgorithmIds}"
-                              SelectedItem="{Binding SelectedAlgorithmId}" />
+                              SelectedItem="{Binding SelectedAlgorithmId}"
+                              AutomationProperties.Name="Thuật toán" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Spacing="2" Margin="0,0,12,0"
                             IsVisible="{Binding ShowHeuristic}">
                     <TextBlock Text="Heuristic" Classes="caption" />
                     <ComboBox Width="110" ItemsSource="{Binding HeuristicIds}"
-                              SelectedItem="{Binding SelectedHeuristicId}" />
+                              SelectedItem="{Binding SelectedHeuristicId}"
+                              AutomationProperties.Name="Heuristic" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Spacing="2" Margin="0,0,12,0">
                     <TextBlock Text="Nguồn" Classes="caption" />
                     <ComboBox Width="100" ItemsSource="{Binding VertexIds}"
-                              SelectedItem="{Binding SourceId}" />
+                              SelectedItem="{Binding SourceId}"
+                              AutomationProperties.Name="Đỉnh nguồn" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="3" Spacing="2" Margin="0,0,12,0">
                     <TextBlock Text="Đích" Classes="caption" />
                     <ComboBox Width="100" ItemsSource="{Binding VertexIds}"
-                              SelectedItem="{Binding TargetId}" />
+                              SelectedItem="{Binding TargetId}"
+                              AutomationProperties.Name="Đỉnh đích" />
                 </StackPanel>
 
                 <Border Grid.Column="4" Classes="rule" Margin="0,0,12,0" />
@@ -74,20 +82,25 @@
                 <StackPanel Grid.Column="5" Spacing="2" Margin="0,0,12,0">
                     <TextBlock Text="Bố trí" Classes="caption" />
                     <ComboBox Width="130" ItemsSource="{Binding LayoutIds}"
-                              SelectedItem="{Binding SelectedLayoutId}" />
+                              SelectedItem="{Binding SelectedLayoutId}"
+                              AutomationProperties.Name="Kiểu bố trí" />
                 </StackPanel>
 
                 <Button Grid.Column="7" Classes="accent" Content="Chạy" Click="OnRun"
-                        MinWidth="88" Height="32" VerticalAlignment="Bottom" />
+                        IsDefault="True" MinWidth="88" Height="32" VerticalAlignment="Bottom"
+                        AutomationProperties.Name="Chạy thuật toán" />
             </Grid>
         </Border>
 
         <!-- Stage: canvas + thanh vận chuyển -->
         <Grid Grid.Row="2" Grid.Column="0" RowDefinitions="*,Auto">
 
-            <!-- Canvas: cuộn chuột để phóng, kéo chuột để di chuyển, nháy đúp để vừa khung -->
-            <Border Grid.Row="0" Margin="12,12,12,0" BorderBrush="#DCE3EA" BorderThickness="1"
+            <!-- Canvas: cuộn chuột hoặc phím +/- để phóng, kéo chuột hoặc Ctrl+mũi tên để di
+                 chuyển, nháy đúp hoặc Ctrl+0 để vừa khung. Focusable để nhận phím khi bấm vào. -->
+            <Border Grid.Row="0" Margin="12,8,12,0" BorderBrush="#DCE3EA" BorderThickness="1"
                     CornerRadius="6" x:Name="CanvasHost" Background="White" ClipToBounds="True"
+                    Focusable="True" IsTabStop="True"
+                    AutomationProperties.Name="Khung đồ thị"
                     PointerWheelChanged="OnCanvasWheel"
                     PointerPressed="OnCanvasPressed"
                     PointerMoved="OnCanvasMoved"
@@ -97,44 +110,61 @@
             </Border>
 
             <!-- Thanh vận chuyển: bước trước / bước sau / phát, thanh tua, chỉ số bước -->
-            <Border Grid.Row="1" Margin="12,8,12,12" Background="#F7F9FB" BorderBrush="#DCE3EA"
+            <Border Grid.Row="1" Margin="12,8,12,8" Background="#F7F9FB" BorderBrush="#DCE3EA"
                     BorderThickness="1" CornerRadius="6" Padding="10,8">
                 <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto" ColumnSpacing="8">
                     <Button Grid.Column="0" Content="◀ Bước trước" Click="OnStepBack"
-                            ToolTip.Tip="Lùi một bước (phím ←)" />
+                            IsEnabled="{Binding CanStepBack}"
+                            ToolTip.Tip="Lùi một bước (phím ←)"
+                            AutomationProperties.Name="Bước trước" />
                     <Button Grid.Column="1" Content="Bước sau ▶" Click="OnStepForward"
-                            ToolTip.Tip="Tiến một bước (phím →)" />
-                    <Button Grid.Column="2" Content="Phát" Click="OnPlay"
-                            ToolTip.Tip="Phát hoặc tạm dừng (phím Space)" />
+                            IsEnabled="{Binding CanStepForward}"
+                            ToolTip.Tip="Tiến một bước (phím →)"
+                            AutomationProperties.Name="Bước sau" />
+                    <Button Grid.Column="2" Content="{Binding PlayLabel}" Click="OnPlay"
+                            IsEnabled="{Binding CanPlay}"
+                            MinWidth="76"
+                            ToolTip.Tip="Phát hoặc tạm dừng (phím Space)"
+                            AutomationProperties.Name="Phát hoặc tạm dừng" />
                     <Slider Grid.Column="3" x:Name="TimelineSlider" Minimum="0" Maximum="1"
-                            VerticalAlignment="Center" ValueChanged="OnTimelineSliderChanged" />
+                            VerticalAlignment="Center" ValueChanged="OnTimelineSliderChanged"
+                            IsEnabled="{Binding CanPlay}"
+                            AutomationProperties.Name="Tiến trình các bước" />
                     <TextBlock Grid.Column="4" Text="{Binding StepLabel}" Classes="caption"
                                VerticalAlignment="Center" MinWidth="44" TextAlignment="Right" />
                     <Button Grid.Column="5" Content="Vừa khung" Click="OnFitView"
-                            ToolTip.Tip="Đưa toàn bộ đồ thị về giữa khung (Ctrl+0 hoặc nháy đúp vào khung vẽ)" />
+                            ToolTip.Tip="Đưa toàn bộ đồ thị về giữa khung (Ctrl+0 hoặc nháy đúp vào khung vẽ)"
+                            AutomationProperties.Name="Vừa khung" />
                 </Grid>
             </Border>
         </Grid>
 
         <!-- Panel kết quả -->
-        <Border Grid.Row="2" Grid.Column="1" Margin="0,12,12,12" Padding="14" Background="#F7F9FB"
+        <Border Grid.Row="2" Grid.Column="1" Margin="0,8,12,8" Padding="14" Background="#F7F9FB"
                 BorderBrush="#DCE3EA" BorderThickness="1" CornerRadius="6">
-            <StackPanel Spacing="4">
-                <TextBlock Text="Kết quả" FontSize="15" FontWeight="SemiBold" />
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Kết quả" FontSize="15" FontWeight="SemiBold" />
 
-                <TextBlock Text="{Binding Result.Cost}" FontSize="20" FontWeight="SemiBold"
-                           TextWrapping="Wrap" Margin="0,8,0,0" />
+                    <TextBlock Text="{Binding Result.Cost}" FontSize="20" FontWeight="SemiBold"
+                               TextWrapping="Wrap" />
 
-                <TextBlock Text="Tóm tắt" Classes="caption" Margin="0,12,0,0" />
-                <TextBlock Text="{Binding Result.Summary}" TextWrapping="Wrap" LineHeight="20" />
-            </StackPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Tóm tắt" Classes="caption" />
+                        <TextBlock Text="{Binding Result.Summary}" TextWrapping="Wrap" LineHeight="20" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
         </Border>
 
         <!-- Thanh trạng thái: thông điệp lỗi của BR dài nên cho xuống tối đa 2 dòng, và rê chuột
              lên để đọc đầy đủ -->
-        <Border Grid.Row="3" Grid.ColumnSpan="2" Background="#ECEFF1" Padding="12,6">
+        <Border Grid.Row="3" Grid.ColumnSpan="2" Background="#ECEFF1" BorderBrush="#DCE3EA"
+                BorderThickness="0,1,0,0" Padding="12,6">
             <TextBlock Text="{Binding StatusText}" FontSize="12" TextWrapping="Wrap" MaxLines="2"
-                       TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding StatusText}" />
+                       TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding StatusText}"
+                       AutomationProperties.LiveSetting="Polite"
+                       AutomationProperties.Name="Trạng thái" />
         </Border>
     </Grid>
 </Window>

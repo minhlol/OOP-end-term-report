@@ -26,7 +26,8 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 3. Bấm **◀ Bước trước** 3–4 lần: nhãn tự quay về giá trị cũ. Nói rõ: *"đây là
    hoàn tác thật — mỗi bước lưu giá trị trước và sau, không phải vẽ lại từ đầu."*
 4. Kéo thanh timeline về giữa → **Phát** → tua tiếp từ đúng chỗ đó. Thanh vận chuyển
-   nằm ngay dưới canvas; `Space` phát/tạm dừng, `←`/`→` lùi/tiến một bước.
+   nằm ngay dưới canvas; `Space` phát/tạm dừng, `←`/`→` lùi/tiến một bước, `+`/`-` phóng.
+   Nút đổi thành **Tạm dừng** khi đang phát, và nút bước tự tắt khi không còn bước nào.
 5. Kết quả ở panel phải: **chi phí A → E = 11**, đường `A → C → B → D → E`.
 6. Cuộn chuột để phóng quanh con trỏ, kéo chuột để di chuyển, nháy đúp hoặc bấm
    **Vừa khung** để trở lại. Nói rõ: *"chỉ vị trí đỉnh đi qua hệ toạ độ; cỡ chữ và
@@ -113,7 +114,7 @@ Trên lưới này đúng, nên heuristic nhất quán."*
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 112
+# Passed! - Failed: 0, Passed: 116
 python scripts\check_evidence.py
 # 8 cổng: BR 12/12, sơ đồ 68 kiểu khớp mã, Core không phụ thuộc Avalonia
 ```

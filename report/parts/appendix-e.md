@@ -3,7 +3,7 @@
 | Mảng | Đinh Thế Minh (202418942) | Đoàn Việt Hùng (202418910) |
 |---|---|---|
 | Mã nguồn | `Model`, `Steps`, `Persistence`, `Services` | `Algorithms`, `Layout`, `App` (View/ViewModel/Control) |
-| Kiểm thử | 65 ca: Model, Persistence, Steps, hình học vẽ, chất lượng bố trí | 47 ca: Algorithms, Layout, Service, hình học vẽ |
+| Kiểm thử | 69 ca: Model, Persistence, Steps, hình học vẽ, chất lượng bố trí | 47 ca: Algorithms, Layout, Service, hình học vẽ |
 | Báo cáo | Phần I, Phần II | Phần III, IV, V, mục AI |
 | Công cụ | `scripts/check_evidence.py`, `diagrams/` (use case, kiến trúc, hoạt động) | sơ đồ tuần tự, `docs/DEMO.md`, nhánh `demo/grid-layout`, đóng gói |
 | Dữ liệu | bộ CSV mẫu, `data/graphs/` | `docs/QA-BANK.md` |

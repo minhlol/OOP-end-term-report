@@ -39,8 +39,10 @@ internal sealed class GraphRenderer
     private static readonly IBrush SettledFill = new SolidColorBrush(Color.FromRgb(0xC8, 0xE6, 0xC9));
     private static readonly IBrush ActiveFill = new SolidColorBrush(Color.FromRgb(0xFF, 0xF1, 0x76));
     private static readonly IBrush PathFill = new SolidColorBrush(Color.FromRgb(0xBB, 0xDE, 0xFB));
-    private static readonly IBrush EdgeBrush = new SolidColorBrush(Color.FromRgb(0x90, 0xA4, 0xAE));
+    private static readonly IBrush EdgeBrush = new SolidColorBrush(Color.FromRgb(0x60, 0x7D, 0x8B));
     private static readonly IBrush HotEdgeBrush = new SolidColorBrush(Color.FromRgb(0xE5, 0x39, 0x35));
+    // Chữ đỏ trên nền trắng phải đậm hơn nét vẽ: #E53935 chỉ đạt 4,23:1, dưới ngưỡng 4,5:1.
+    private static readonly IBrush HotEdgeInk = new SolidColorBrush(Color.FromRgb(0xC6, 0x28, 0x28));
     private static readonly IBrush ResidualBrush = new SolidColorBrush(Color.FromRgb(0x6A, 0x1B, 0x9A));
     private static readonly IBrush TextBrush = Brushes.Black;
     private static readonly IBrush LabelInk = new SolidColorBrush(Color.FromRgb(0x21, 0x2B, 0x36));
@@ -64,7 +66,7 @@ internal sealed class GraphRenderer
 
         if (graph.Vertices.Count == 0)
         {
-            DrawText(context, "Chưa nạp đồ thị — dùng Tệp → Mở (Ctrl+O).", new Point(20, 20), 14, Brushes.Gray);
+            DrawText(context, "Chưa nạp đồ thị — dùng Tệp → Mở (Ctrl+O).", new Point(20, 20), 14, LabelInk);
             return;
         }
 
@@ -268,7 +270,7 @@ internal sealed class GraphRenderer
                 .ToArray();
 
             var chosen = LabelLayout.Place(candidates, size.Width, size.Height, occupied);
-            var ink = state.IsHighlighted ? HotEdgeBrush : LabelInk;
+            var ink = state.IsHighlighted ? HotEdgeInk : LabelInk;
             DrawChip(context, text, candidates[chosen], EdgeLabelFontSize, ink, occupied[^1]);
 
             if (state.Annotations is { Count: > 0 } notes)
@@ -277,7 +279,7 @@ internal sealed class GraphRenderer
                 var note = string.Join("  ", notes);
                 var noteSize = ChipSize(note, AnnotationFontSize);
                 LabelLayout.Place(new[] { noteAnchor }, noteSize.Width, noteSize.Height, occupied);
-                DrawChip(context, note, noteAnchor, AnnotationFontSize, HotEdgeBrush, occupied[^1]);
+                DrawChip(context, note, noteAnchor, AnnotationFontSize, HotEdgeInk, occupied[^1]);
             }
         }
     }

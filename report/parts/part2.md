@@ -31,7 +31,7 @@ không" và "zoom có giữ đúng điểm dưới con trỏ không" chỉ kiể
 chiều thành 4 → 2, và khi đó tầng lưu trữ buộc phải biết tầng ứng dụng.
 
 Ranh giới này được kiểm tự động bởi cổng 5 (mục I.6): Core không có một tham chiếu nào
-tới Avalonia, và 112 ca kiểm thử chạy mà không khởi tạo Avalonia.
+tới Avalonia, và 116 ca kiểm thử chạy mà không khởi tạo Avalonia.
 
 ## II.2. Sơ đồ lớp
 
