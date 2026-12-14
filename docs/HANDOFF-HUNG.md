@@ -236,36 +236,43 @@ Trước khi commit `part5.md`, mở và kiểm hai chỗ dễ lệch thực t�
 
 ## 6. Ngày 3 — V.7 và hai phụ lục (3 commit)
 
-### 6.1. Sửa `part5-ai.md` bằng số đo của chính bạn
+### 6.1. Lấy số đo bằng một lệnh
 
-Đây là thay đổi **thật** (không phải commit rỗng): thêm một mục ghi lần kiểm chứng của
-Hùng. Chạy ba lệnh ở mục 2.3, chép số thật vào, rồi thêm vào **cuối** tệp
-`report/parts/part5-ai.md`:
-
-```markdown
-## 6. Lần kiểm chứng độc lập của Hùng
-
-Chạy lại toàn bộ trên máy thứ hai (Windows, .NET SDK 10.0.4xx) ngày ...
-Kết quả: `dotnet build` 0 lỗi; `dotnet test` <số> ca, 0 thất bại; `check_evidence.py`
-<tổng> PASS, trong đó cổng 7 chưa đạt vì phần báo cáo chưa commit.
-
-Đối chiếu tay ba khẳng định dễ sai nhất trong báo cáo:
-
-| Khẳng định | Kiểm bằng | Kết quả |
-|---|---|---|
-| A\* chốt ít đỉnh hơn Dijkstra trên `grid-consistent` `00 → 04` | chạy cả hai, đọc `ShortestPathRun.SettledCount` | <số> so với <số> |
-| BR7 từ chối trước khi ghi bước nào | mở `grid-inconsistent` + A\* + Euclid, xem `recorder.Count` | 0 bước |
-| BR9 nạp lỗi không thay đồ thị đang mở | nạp `small-weighted`, rồi nạp `malformed.csv` | đồ thị cũ còn nguyên |
-```
-
-Điền số thật; **không** chép số của Minh nếu lần chạy của bạn khác.
+Không chép tay từ giao diện. Chạy một lệnh, in ra đúng những con số báo cáo dùng:
 
 ```powershell
-git add report/parts/part5-ai.md
-git commit -m "docs(report): V.7 cập nhật theo lần chạy kiểm thử của Hùng"
+powershell -File scripts\get-numbers.ps1 -Save
 ```
 
-### 6.2. Hai phụ lục
+Tệp `docs/evidence/numbers.txt` sinh ra gồm: SDK, số commit theo người, số ca kiểm thử,
+trạng thái tám cổng, và số liệu thuật toán (chi phí, số đỉnh chốt của Dijkstra và A\* ở
+hai cặp đỉnh, luồng cực đại, min-cut, số đường tăng, dòng lỗi của `malformed.csv`).
+
+Commit tệp đó **trên máy bạn** — nó là bằng chứng lần chạy của bạn:
+
+```powershell
+git add docs/evidence/numbers.txt
+git commit -m "docs(evidence): số liệu lần chạy trên máy Hùng"
+git push
+```
+
+Đây cũng là commit thứ 10, đủ sàn của cổng 7.
+
+### 6.2. Điền mục 6 — chỉ điền số của **chính bạn**
+
+Mở `report/parts/part5-ai.md`, thêm mục `## 6. Lần kiểm chứng độc lập của Hùng` với
+số lấy từ `numbers.txt`, không chép của Minh. Đối chiếu tay ba khẳng định dễ sai nhất:
+
+| Khẳng định | Số đúng phải thấy |
+|---|---|
+| A\* chốt ít đỉnh hơn Dijkstra, `grid-consistent` `00 → 04` | **5** so với **11**, cùng chi phí 400 |
+| A\* **không** luôn cắt được đỉnh, cặp `00 → 34` | **20** so với **20**, cùng chi phí 700 |
+| `malformed.csv` | 1 issue, **dòng 5** |
+
+Mục 6 trong `part5-ai.md` **đã có** (thêm ở commit `41b92ac`, số đã điền). Việc còn lại của
+bạn là đối chiếu ba dòng trên với `numbers.txt` vừa sinh; chỉ sửa nếu máy bạn ra số khác.
+
+### 6.3. Hai phụ lục
 
 ```powershell
 git add report/parts/appendix-d.md

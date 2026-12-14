@@ -58,7 +58,7 @@ Trên lưới này đúng, nên heuristic nhất quán."*
 1. Mở `flow-directed.csv`, thuật toán **ford-fulkerson**, Nguồn `s`, Đích `t` → **Chạy**.
 2. Nhãn trên cạnh dạng `luồng/sức chứa`; kéo timeline xem từng lần đẩy.
 3. Kết quả: **luồng cực đại = 23**, min-cut = 23, 3 đường tăng luồng
-   (`12 → 4 → 7`).
+   (`4 → 7 → 12`).
 4. Chỉ vào cạnh `v2 → v1` có nhãn `0/4` và giải thích: *"đây là cạnh ngược được
    đẩy để huỷ luồng; nếu chỉ cập nhật nhãn cho cung xuôi thì nhãn sẽ sai."*
 5. Câu chốt: *"Mạng thặng dư dựng riêng cho mỗi lần chạy, nên đồ thị đã nạp không
