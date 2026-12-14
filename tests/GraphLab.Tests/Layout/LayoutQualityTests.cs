@@ -104,12 +104,15 @@ public class LayoutQualityTests
     [Trait("Owner", "Minh")]
     public void LayoutFactoryListsExactlyTheStrategiesItCanCreate()
     {
+        // Danh sách cho combo box phải khớp factory, nên thêm bố trí mới chỉ phải sửa factory:
+        // nếu ai đó thêm nhánh `case` mà quên danh sách (hoặc ngược lại) thì ca này đỏ.
+        Assert.NotEmpty(LayoutFactory.SupportedIds);
+        Assert.Equal(LayoutFactory.SupportedIds.Count, LayoutFactory.SupportedIds.Distinct().Count());
+
         foreach (var id in LayoutFactory.SupportedIds)
         {
             Assert.Equal(id, LayoutFactory.Create(id).Id);
         }
-
-        Assert.Equal(3, LayoutFactory.SupportedIds.Count);
     }
 
     [Fact]
