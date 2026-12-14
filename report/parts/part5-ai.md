@@ -1,4 +1,4 @@
-# V.7. Sử dụng AI có trách nhiệm
+﻿# V.7. Sử dụng AI có trách nhiệm
 
 Mục này thuộc Phần V của báo cáo. Nội dung dưới đây nói đúng mức độ AI đã tham gia,
 kèm cách nhóm kiểm chứng — theo yêu cầu của đề bài: *"nếu sử dụng AI => minh chứng sử
@@ -24,7 +24,7 @@ Phân định trách nhiệm rõ ràng:
 
 Mọi khẳng định kỹ thuật trong báo cáo phải truy được về một trong bốn nguồn máy kiểm:
 
-1. **Bộ kiểm thử 105 ca** (`dotnet test`), số liệu lấy từ tệp `.trx`, không đếm tay.
+1. **Bộ kiểm thử 108 ca** (`dotnet test`), số liệu lấy từ tệp `.trx`, không đếm tay.
 2. **Tám cổng minh chứng** (`scripts/check_evidence.py`): điểm vào use case là thành
    viên thật của lớp; BR01–BR12 mỗi quy tắc có ca kiểm thử; số ca và phân chia lấy
    từ `.trx`; sơ đồ lớp khớp mã theo **kiểu, thành viên và hai đầu quan hệ**; Core
@@ -36,7 +36,9 @@ Mọi khẳng định kỹ thuật trong báo cáo phải truy được về m�
    kiểu và hai đầu quan hệ, **không** kiểm ngữ nghĩa quan hệ; nhóm đã rà 90 quan hệ
    và sửa 5 chỗ sai (một phụ thuộc thừa, một mũi tên ngược chiều, một phụ thuộc đặt
    sai từ giao diện xuống lớp cụ thể, một hợp thành thực chất là liên kết, và một
-   phụ thuộc còn thiếu).
+   phụ thuộc còn thiếu). Đây là **ghi chép rà tay của nhóm**: không có tệp log hay
+   commit riêng nào ghi lại năm chỗ đã sửa, nên báo cáo nêu đúng như vậy thay vì dẫn
+   một minh chứng máy không tồn tại.
 
 ## 3. Những chỗ AI làm sai và nhóm phát hiện
 
@@ -81,7 +83,7 @@ bất kỳ đoạn mã nào, và sẽ không dùng câu "phần đó do AI viế
 ## 6. Lần kiểm chứng độc lập của Hùng
 
 Chạy lại toàn bộ trên máy thứ hai (Windows 11, .NET SDK 10.0.405) ngày 14–15/12/2026 bằng
-`scripts\get-numbers.ps1 -Save`. Kết quả: `dotnet build` 0 lỗi; `dotnet test` **105 ca,
+`scripts\get-numbers.ps1 -Save`. Kết quả: `dotnet build` 0 lỗi; `dotnet test` **108 ca,
 0 thất bại**; `check_evidence.py` báo **8 PASS · 0 FAIL** sau commit thứ 10 của tôi
 (`3d4611e`) — trước đó, khi tôi mới có 9 commit, cổng 7 là cổng duy nhất chưa đạt, và
 nhóm ghi đúng như vậy. Số liệu lần chạy trên máy tôi nằm ở `docs/evidence/numbers.txt`.

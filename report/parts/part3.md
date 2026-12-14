@@ -1,4 +1,4 @@
-# Phần III — Mẫu thiết kế
+﻿# Phần III — Mẫu thiết kế
 
 > Ứng với mục **"Design Pattern & Code (2 điểm)"** — các dòng 9, 10, 11, 12.
 
@@ -178,7 +178,7 @@ mục V.2). Bản mở rộng nằm ở `docs/demo/` và trên nhánh `demo/grid
 | `src/GraphLab.Core/Layout/LayoutFactory.cs` | sửa — thêm một nhánh `case` và một id trong `SupportedIds` | +3 −2 |
 | `tests/GraphLab.Tests/Layout/GridLayoutTests.cs` | **mới** — 4 ca | +74 |
 
-**Tổng: 3 tệp, +119 −2. Không có ca kiểm thử cũ nào phải sửa** (105 → 109 ca, tất cả
+**Tổng: 3 tệp, +119 −2. Không có ca kiểm thử cũ nào phải sửa** (108 → 112 ca, tất cả
 xanh) — kể cả ca kiểm "factory liệt kê đúng những gì nó tạo được", vì ca đó đối chiếu hai
 chiều chứ không ghim số lượng.
 
@@ -196,7 +196,7 @@ và mỗi bố trí mới là một nhánh phải kiểm thử lại thủ công
 |---|---|
 | Bộ nhớ O(số bước), mỗi bước vài chục byte | Mỗi lớp bước phải cài `Undo()` **đúng** |
 | Timeline vừa là dữ liệu vừa là lời giải thích | Lỗi `Undo()` **không ném ngoại lệ** — chỉ tua sai |
-| Tua lui O(|Δ|) không chạy lại thuật toán | 5 lớp bước + 11 ca kiểm thử để bảo đảm BR10 |
+| Hoàn tác **một bước** O(|Δ|) — chỉ chạm đúng ô bước đó đổi; tua qua k bước là O(k·|Δ|), vẫn không chạy lại thuật toán | 5 lớp bước + 11 ca kiểm thử để bảo đảm BR10 |
 
 Đây là lý do `StepRecorder` và các lớp bước chiếm tỉ lệ lớn nhất trong bộ kiểm thử.
 

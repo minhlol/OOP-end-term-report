@@ -1,4 +1,4 @@
-Số liệu dưới đây **chép từ `.trx`**, không đếm `[Fact]` trong mã nguồn. Tệp sinh bằng:
+﻿Số liệu dưới đây **chép từ `.trx`**, không đếm `[Fact]` trong mã nguồn. Tệp sinh bằng:
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
@@ -8,13 +8,13 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 
 | Chỉ số | Giá trị |
 |---|---|
-| Tổng số ca | **105** |
-| Chạy được | 105 |
-| Đạt | **105** |
+| Tổng số ca | **108** |
+| Chạy được | 108 |
+| Đạt | **108** |
 | Thất bại | **0** |
 | Bỏ qua | 0 |
-| Thời gian | ≈ 100–150 ms (không khởi tạo Avalonia) |
-| Phân chia theo Owner | Minh **58/58**, Hùng **47/47** |
+| Thời gian | ≈ 150 ms (không khởi tạo Avalonia) |
+| Phân chia theo Owner | Minh **61/61**, Hùng **47/47** |
 
 ## C.2. Phân bố theo tệp kiểm thử
 
@@ -33,12 +33,13 @@ Số ca là số **lần thực thi**, nên một `[Theory]` có nhiều dòng d
 | `Rendering/RenderingGeometryTests.cs` | 12 | 7 Minh / 5 Hùng | cạnh thẳng cắt đúng biên, **cung song song hai phía**, vòng tự thân phía trên đỉnh, tiếp tuyến luôn là vectơ đơn vị, `Vector2` suy biến không sinh `NaN`, **xếp nhãn tránh chồng lấn** (2 ca), `ViewportTransform` khứ hồi world↔screen, **zoom giữ điểm dưới con trỏ**, chặn zoom, `Fit` chừa lề (2 ca) |
 | `Steps/StepRecorderTests.cs` | 10 | Minh | BR10 cho cả năm lớp bước, ghi bước, `SeekTo`, cắt "tương lai" sau khi tua lui, observer, huỷ đăng ký |
 | `Model/GraphInvariantsTests.cs` | 6 | Minh | BR1 (hai ca), BR2 (ba ca, gồm cạnh trỏ đỉnh *cùng id nhưng khác đối tượng*), `Neighbours` hai chiều |
-| `Model/EdgeHierarchyTests.cs` | 13 | Minh | BR3 (ba dòng dữ liệu: `NaN`, `∞`, `−∞`), **dấu và độ chính xác của trọng số** (năm dòng dữ liệu, gồm số âm), BR4 (bốn dòng), **LSP `FlowEdge` thay được `WeightedEdge`**, lớp cơ sở chỉ mang định danh + hai đầu mút |
+| `Model/EdgeHierarchyTests.cs` | 13 | Minh | BR3 (ba dòng dữ liệu: `NaN`, `∞`, `−∞`), **dấu và độ chính xác của trọng số** (năm dòng dữ liệu, gồm số âm), BR4 (bốn dòng), **LSP: `FlowEdge` thay được `WeightedEdge` trong hợp đồng lớp cha** (`AddEdge`, `Neighbours`, `Weight`; `ResidualNetwork.From` vẫn kiểm riêng BR5), lớp cơ sở chỉ mang định danh + hai đầu mút |
 | `Model/AlgorithmParametersTests.cs` | 5 | Minh | BR6 (bốn ca), BR5 qua tham số |
 | `Model/ResidualNetworkTests.cs` | 3 | Minh | BR5 (hai ca), dựng cung xuôi/ngược có `Twin` |
 | `Persistence/CsvRepositoryTests.cs` | 5 | Minh | BR8 (hai ca, kèm số dòng), hình dạng tệp mẫu, BR11 vòng đọc-ghi, **cạnh song song sinh id `A->B#2`** |
 | `Persistence/JsonRepositoryTests.cs` | 3 | Minh | nạp `flow-directed` ra `FlowEdge`, BR11 JSON, BR11 CSV→JSON→CSV |
-| **Tổng** | **105** | 58 Minh / 47 Hùng | |
+| `ViewModel/GraphViewModelTests.cs` | 3 | Minh | nạp đồ thị mới thì danh sách đỉnh được báo **trước** nguồn/đích mặc định (thứ tự mà combo box dựa vào), nguồn/đích mặc định là đỉnh đầu/cuối của đồ thị mới, combo ghi `null` về thì ép thành chuỗi rỗng |
+| **Tổng** | **108** | 61 Minh / 47 Hùng | |
 
 ## C.3. Phủ quy tắc nghiệp vụ
 
@@ -62,16 +63,16 @@ xác nhận **12/12** quy tắc có ít nhất một ca. Bảng dưới đây gh
 
 ## C.4. Đầu ra cổng kiểm minh chứng
 
-Chạy `python scripts/check_evidence.py` sau commit `3d4611e` (commit thứ 10 của Hùng):
+Chạy `python scripts/check_evidence.py` tại HEAD (`8d8f431`):
 
 ```
-[PASS] 1. Điểm vào code của use case là thành viên thật  (90 tham chiếu)
+[PASS] 1. Điểm vào code của use case là thành viên thật  (93 tham chiếu)
 [PASS] 2. BR01–BR12 mỗi quy tắc có ít nhất một ca kiểm thử  (12/12)
-[PASS] 3. Số ca kiểm thử và phân chia, lấy từ .trx  (105 ca; 58/47)
+[PASS] 3. Số ca kiểm thử và phân chia, lấy từ .trx  (108 ca; 61/47)
 [PASS] 4. Sơ đồ lớp khớp mã nguồn  (68 kiểu / 206 thành viên / 90 quan hệ)
 [PASS] 5. GraphLab.Core không phụ thuộc Avalonia  (0 vi phạm)
 [PASS] 6. Không có đường dẫn tuyệt đối trong src/  (0 vi phạm)
-[PASS] 7. Git: ≥10 commit/người, ≥20 tổng  (minhlol=46, Đoàn Việt Hùng=10)
+[PASS] 7. Git: ≥10 commit/người, ≥20 tổng  (minhlol=51, Đoàn Việt Hùng=10)
 [PASS] 8. Mọi ảnh được tham chiếu đều tồn tại  (14 ảnh)
 ```
 

@@ -30,7 +30,7 @@ phải có một dòng `if` nào.
 |---|---|---|
 | `Graph` | `_vertices`, `_edges`, `_verticesById`, `_edgeIds` — `private readonly`; bên ngoài chỉ thấy `IReadOnlyList` | `AddVertex`, `AddEdge` kiểm BR1, BR2 |
 | `Vertex` | Toàn bộ thuộc tính `get`-only; đặt qua hàm dựng | Hàm dựng từ chối id rỗng và id chứa `->` / `,` |
-| `WeightedEdge` | `Weight` là `get`-only | Hàm dựng kiểm BR3 (hữu hạn, ≥ 0) |
+| `WeightedEdge` | `Weight` là `get`-only | Hàm dựng kiểm BR3 (hữu hạn; trọng số âm là dữ liệu hợp lệ, BR12 thuộc về thuật toán) |
 | `FlowEdge` | `Capacity` là `get`-only | Hàm dựng kiểm BR4 |
 | `StepRecorder` | `_steps`, `_observers`, `Cursor` — con trỏ chỉ đổi được qua `StepForward`/`StepBack`/`SeekTo` | Không có setter công khai cho `Cursor` |
 | `GraphService` | `Current` có setter **private** | Chỉ đổi ở nhánh thành công của `Load` (BR9) |
@@ -95,9 +95,16 @@ Không phát biểu suông. Ba ca kiểm thử khẳng định trực tiếp:
 
 | Ca kiểm thử | Khẳng định |
 |---|---|
-| `FlowEdge_IsSubstitutableWhereWeightedEdgeIsExpected` | `FlowEdge` dùng được ở mọi nơi cần `WeightedEdge`: `Graph.AddEdge` nhận nó, `Neighbours` trả nó, `Weight` vẫn đúng |
+| `FlowEdge_IsSubstitutableWhereWeightedEdgeIsExpected` | Trong phạm vi hợp đồng lớp cha, `FlowEdge` thay được `WeightedEdge`: `Graph.AddEdge` nhận nó, `Neighbours` trả nó, `Weight` vẫn đúng |
 | `AStar_WithZeroHeuristicMatchesDijkstra` | Hai cài đặt khác nhau của cùng giao diện cho **cùng kết quả** khi heuristic bằng 0 — thay thế được mà không đổi hành vi quan sát được |
 | `Factory_CreatesEverySupportedAlgorithm` | Cùng một biến kiểu `IGraphAlgorithm` chạy được cả ba thuật toán |
+
+Phạm vi của khẳng định phải nói đúng: thay thế được **trong hợp đồng kế thừa**, không
+phải ở mọi thao tác trên đồ thị. Thuật toán luồng đòi thêm tiền điều kiện riêng — mọi
+cạnh phải là `FlowEdge` (BR5) — và `ResidualNetwork.From` **kiểm** tiền điều kiện đó
+trước khi dựng mạng thặng dư, thay vì ép kiểu ngầm. Các ca kiểm thử trên chứng minh hợp
+đồng lớp cha được giữ nguyên; chúng không chứng minh rằng mọi thao tác đồ thị chấp nhận
+mọi kiểu con.
 
 **Phản ví dụ đã sửa.** Bản nháp đầu cho `AStarAlgorithm : DijkstraAlgorithm`. Về mặt
 máy móc nó chạy đúng, nhưng nó khẳng định "A\* **là một** Dijkstra" — sai ngữ nghĩa, vì

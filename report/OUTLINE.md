@@ -1,4 +1,4 @@
-# GraphLab — Dàn ý báo cáo (Nhóm 69)
+﻿# GraphLab — Dàn ý báo cáo (Nhóm 69)
 
 Tài liệu này là **bản đồ yêu cầu** của báo cáo, không phải báo cáo. Mỗi tiêu đề dưới đây
 trả lời ba câu: nó phục vụ **dòng nào** trong bảng chấm 20 dòng, **minh chứng nào** buộc
@@ -258,7 +258,7 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 
 **V.5. Quản lý mã nguồn** — *dòng 19*
 - Nhánh, merge `--no-ff`, quy ước commit; bảng phân công theo commit (14/14 mục tiêu, sàn 10/10).
-- Năm lỗi thật đã sửa, mỗi lỗi: triệu chứng → nguyên nhân → cách sửa → test hồi quy.
+- Sáu lỗi thật đã sửa, mỗi lỗi: triệu chứng → nguyên nhân → cách sửa → test hồi quy.
 
 **V.6. Kết luận và hướng phát triển** — *dòng 20*
 - Đối chiếu lại mục tiêu; hạn chế đã biết; hướng phát triển 3–4 ý, ngắn.

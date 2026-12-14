@@ -1,9 +1,9 @@
-## E.1. Phân công theo mô-đun
+﻿## E.1. Phân công theo mô-đun
 
 | Mảng | Đinh Thế Minh (202418942) | Đoàn Việt Hùng (202418910) |
 |---|---|---|
 | Mã nguồn | `Model`, `Steps`, `Persistence`, `Services` | `Algorithms`, `Layout`, `App` (View/ViewModel/Control) |
-| Kiểm thử | 58 ca: Model, Persistence, Steps, hình học vẽ, chất lượng bố trí | 47 ca: Algorithms, Layout, Service, hình học vẽ |
+| Kiểm thử | 61 ca: Model, Persistence, Steps, hình học vẽ, chất lượng bố trí | 47 ca: Algorithms, Layout, Service, hình học vẽ |
 | Báo cáo | Phần I, Phần II | Phần III, IV, V, mục AI |
 | Công cụ | `scripts/check_evidence.py`, `diagrams/` (use case, kiến trúc, hoạt động) | sơ đồ tuần tự, `docs/DEMO.md`, nhánh `demo/grid-layout`, đóng gói |
 | Dữ liệu | bộ CSV mẫu, `data/graphs/` | `docs/QA-BANK.md` |
@@ -21,15 +21,17 @@ nhận **20 câu về phần của người kia**.
 
 ## E.3. Trạng thái Git — ghi trung thực
 
-Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Trạng thái sau commit `3d4611e`: `master` có
-**55 commit** (không tính merge) — **`minhlol` 46, `Đoàn Việt Hùng` 10**. Cổng 7 **đạt**.
+Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Trạng thái tại HEAD `8d8f431` (`master`):
+**61 commit** (không tính merge) — **`minhlol` 51, `Đoàn Việt Hùng` 10**. Mốc
+đầu tiên cổng 7 đạt là sau commit thứ 10 của Hùng (`3d4611e`): **56 commit** — `minhlol` 46,
+`Đoàn Việt Hùng` 10. Cổng 7 **đạt**.
 
 Quá trình đi tới con số đó, kể cả phần chưa đẹp:
 
 - Hùng commit đúng thứ tự nhận việc: 8 commit ngày 1–2 (ba sơ đồ tuần tự, Phần III, IV, V),
   rồi commit thứ 9 là phần V.7 – Phụ lục D – E. Ngày 15/12, commit thứ 10 là
   `docs/evidence/numbers.txt` — số đo lấy trên **máy của Hùng** bằng
-  `scripts\get-numbers.ps1 -Save`, đúng số liệu báo cáo dùng (105 ca, chi phí 11, luồng 23,
+  `scripts\get-numbers.ps1 -Save`, đúng số liệu báo cáo dùng (108 ca, chi phí 11, luồng 23,
   A\* chốt 5 so với Dijkstra 11).
 - Trước đó, vì một lần dọn lịch sử để bỏ dòng ghi công của công cụ soạn nháp, 45 commit của
   Minh bị chia dưới **hai tên hiển thị** (`minhlol` và `Đinh Thế Minh`) — cùng một email

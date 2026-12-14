@@ -85,7 +85,7 @@ Trên lưới này đúng, nên heuristic nhất quán."*
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 105
+# Passed! - Failed: 0, Passed: 108
 python scripts\check_evidence.py
 # 8 cổng: BR 12/12, sơ đồ 68 kiểu khớp mã, Core không phụ thuộc Avalonia
 ```

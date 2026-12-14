@@ -1,4 +1,4 @@
-# Hướng dẫn bàn giao — phần việc của Hùng
+﻿# Hướng dẫn bàn giao — phần việc của Hùng
 
 Tài liệu này mô tả **từng bước** để hoàn tất phần còn lại của đồ án trên máy Hùng:
 nhận phần việc từ Minh, xác minh, rồi commit thành **11 commit** đúng tác giả, trải trên
@@ -130,7 +130,7 @@ Kỳ vọng (sau commit thứ 10 của bạn, `3d4611e`):
 
 ```
 Build succeeded. 0 Warning(s) 0 Error(s)
-Passed!  - Failed: 0, Passed: 105, Skipped: 0
+Passed!  - Failed: 0, Passed: 108, Skipped: 0
 [PASS] 7. Git: ≥10 commit/người, ≥20 tổng
         phân bố: minhlol=46, Đoàn Việt Hùng=10
 Tổng: 8 PASS · 0 FAIL · 0 SKIP

@@ -75,10 +75,12 @@ thuật toán không biết gì về timeline: nó chỉ phát ra bước qua re
 **Tham chiếu:** `StepRecorder.Apply`, `StepRecorder.Undo`, `StepRecorder.Seek`
 
 ### Q07 — Vì sao không dùng `event` của C# cho Observer?
-**Trả lời.** Vì `event` không cho người chấm thấy **lớp** nào đóng vai Observer — rubric
-dòng 10 hỏi vai trò từng lớp trong mẫu. Dùng `IStepObserver` cho ta một giao diện để vẽ
-trong sơ đồ lớp, một danh sách để kiểm bằng test ("cả hai observer đều được thông báo"),
-và kiểm soát được vòng đời đăng ký. `event` vẫn đúng về kỹ thuật nhưng kém minh chứng hơn.
+**Trả lời.** `event` là một cách cài Observer hoàn toàn hợp lệ; nhóm không chọn nó, chứ
+không nói nó sai hay nguy hiểm. `IStepObserver` được chọn vì hợp đồng **tường minh**: một
+phương thức `OnTimelineChanged` nhận `TimelineSnapshot` bất biến, đăng ký/huỷ đăng ký qua
+`Subscribe`/`Unsubscribe`, một participant có tên trong sơ đồ lớp để rubric dòng 10 đối
+chiếu, và một danh sách kiểm được bằng test ("cả hai observer đều được thông báo"). Giá
+phải trả là thêm giao diện và mã đăng ký.
 **Mở:** `src/GraphLab.Core/Steps/IStepObserver.cs`
 **Tham chiếu:** `StepRecorder.Subscribe`, Bảng B5
 
@@ -297,7 +299,9 @@ Avalonia tồn tại.
 **Trả lời.** Ảnh trạng thái cho tua `O(1)` nhưng tốn bộ nhớ `O(số bước × kích thước ảnh)` và
 không giải thích được **vì sao** trạng thái đổi. Command lưu đúng phần chênh lệch, nên bộ
 nhớ nhỏ, và mỗi bước tự mô tả hành động của nó — timeline vừa là dữ liệu vừa là lời giải
-thích, đúng thứ cần cho một ứng dụng trực quan hóa.
+thích, đúng thứ cần cho một ứng dụng trực quan hóa. Về chi phí: hoàn tác **một bước** là
+`O(|Δ|)` (chỉ chạm đúng ô bước đó đổi); tua qua `k` bước là `O(k·|Δ|)`, và vẫn không phải
+chạy lại thuật toán.
 **Mở:** `src/GraphLab.Core/Steps/`
 **Tham chiếu:** Bảng B5, BR10
 
@@ -334,10 +338,11 @@ vì đoán. Đây là BR8, và test kiểm đúng số dòng chứ không chỉ 
 **Tham chiếu:** BR8, `malformed.csv`
 
 ### Q38 — Vì sao `IStepObserver` là giao diện chứ không phải `event`?
-**Trả lời.** Vì giao diện cho phép kiểm bằng test mà không cần UI, cho sơ đồ lớp một
-participant có tên, và buộc người viết phải nghĩ tới đăng ký/huỷ đăng ký. Với `event`,
-"ai đang nghe" không nhìn thấy được trong sơ đồ lớp và không kiểm được nếu không dựng
-Avalonia.
+**Trả lời.** Cùng lý do ở Q07: hợp đồng tường minh và kiểm soát đăng ký. Giao diện cho
+phép kiểm bằng test mà không cần UI, cho sơ đồ lớp một participant có tên, và buộc người
+viết nghĩ tới đăng ký/huỷ đăng ký. `event` vẫn đúng về kỹ thuật, nhưng quan hệ
+subject–observer khi đó không hiện thành một kiểu trong sơ đồ lớp và việc đăng ký không
+nằm sau một lớp gọi được trong test.
 **Mở:** `src/GraphLab.Core/Steps/IStepObserver.cs`
 **Tham chiếu:** Q07, Q09
 

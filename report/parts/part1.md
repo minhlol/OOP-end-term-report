@@ -1,4 +1,4 @@
-# Phần I — Phân tích và xây dựng lớp
+﻿# Phần I — Phân tích và xây dựng lớp
 
 > Ứng với mục **"Phân tích & Code (2 điểm)"** của bảng chấm, tương ứng các dòng 1–4.
 > Báo cáo: *GraphLab — trực quan hoá thuật toán tìm đường và luồng trên đồ thị*.
@@ -30,7 +30,7 @@ Ba câu hỏi thiết kế mà bài toán này buộc phải trả lời:
 | Định dạng dữ liệu | CSV và JSON, **cả đọc và ghi** cho cả hai |
 | Giao diện | Ứng dụng desktop Avalonia, một người dùng, chạy trên Windows |
 | Tương tác | Tua từng bước, tua tới vị trí bất kỳ, phát lại tự động |
-| Bố trí | Vòng tròn (radial) và phân tầng (layered); thêm lưới (grid) ở phần mở rộng |
+| Bố trí | Vòng tròn (radial), phân tầng (layered), theo lực (force); thêm lưới (grid) ở phần mở rộng |
 
 ### Ngoài phạm vi (và lý do)
 
@@ -220,11 +220,18 @@ trong tệp.
 
 Tiêu chí "lớp thực thể" đã dùng: **khái niệm của miền bài toán, có ngữ nghĩa nghiệp vụ
 hoặc có vòng đời, và được dùng bởi ít nhất một quy tắc nghiệp vụ hoặc một kết quả**.
-Các kiểu chỉ tồn tại để truyền dữ liệu giữa hai tầng (ví dụ `TimelineSnapshot`) xếp
-vào nhóm **kiểu hỗ trợ**, không tính vào 15.
+Các kiểu không có vòng đời và không mang hành vi nghiệp vụ (ví dụ `TimelineSnapshot`,
+`AlgorithmKind`) xếp vào nhóm **kiểu hỗ trợ**, không tính vào 15.
 
-Năm lớp được đánh dấu ⚠ là những lớp dễ bị coi là "không phải thực thể"; cột cuối trả
-lời trực tiếp vì sao chúng có tư cách thực thể.
+Ba con số trong báo cáo được đọc tách biệt: **15 lớp thực thể** (ba bảng dưới), **5 kiểu
+hỗ trợ** (bảng cuối mục này) — tức 20 kiểu miền — và **68 kiểu** mà sơ đồ lớp H3 vẽ, gồm
+cả giao diện, thuật toán, bố trí, lưu trữ, service, ViewModel, control và hình học vẽ.
+Con số 68 là số kiểu của **cài đặt**, không phải số lớp thực thể, và không được dùng để
+trả lời dòng 2 của bảng chấm.
+
+Năm lớp dễ bị coi là "không phải thực thể" — `GraphEdge`, `AlgorithmParameters`,
+`AlgorithmRun`, `GraphPath`, `DistanceLabel` — được giải thích ở đoạn "Vì sao đây là thực
+thể" dưới mỗi bảng; cột Quan hệ trả lời trực tiếp vì sao chúng có tư cách thực thể.
 
 ### Nhóm cấu trúc đồ thị (5 lớp)
 
@@ -283,7 +290,8 @@ lời trực tiếp vì sao chúng có tư cách thực thể.
 - `DistanceLabel` **có vòng đời rõ ràng**: sinh khi bắt đầu tìm kiếm, biến đổi liên tục
   (`G` giảm khi tìm được đường tốt hơn), bị "chốt" một lần, rồi bị bỏ. Thuật toán không
   thể chạy nếu thiếu nó, và nó **không** thuộc đồ thị đã nạp — đây chính là ranh giới
-  giữa "trạng thái thực thi" và "trạng thái trực quan" mà mục II.6 bàn tới.
+  giữa "trạng thái thực thi" (đối tượng của một lần chạy) và "trạng thái trực quan"
+  (`VisualizationState`, do `StepRecorder` sở hữu — mục III.2).
 - `ResidualNetwork` **có bất biến do hàm dựng thiết lập** (`From` kiểm BR5) và vòng đời
   gắn với một lần chạy. Nó không phải ảnh chụp của đồ thị: nó có số cung gấp đôi và
   mang đại lượng (sức chứa dư) mà đồ thị gốc không có.
@@ -301,13 +309,16 @@ lời trực tiếp vì sao chúng có tư cách thực thể.
 | `ValidationIssue` | Chi tiết lỗi của một lần đọc tệp; không có vòng đời, không tham gia quy tắc nào |
 | `VertexVisualState` | Ảnh chụp hiển thị của một đỉnh tại một thời điểm |
 | `EdgeVisualState` | Ảnh chụp hiển thị của một cạnh |
-| `LayoutResult` | Đầu ra của một phép tính bố trí; bị bỏ khi đổi bố trí |
 | `TimelineSnapshot` | Kiểu truyền dữ liệu bất biến giữa recorder và observer |
+| `AlgorithmKind` | Enum ba giá trị, chỉ dùng để kiểm tham số (BR6) và chọn cài đặt |
+
+`LayoutResult` không nằm trong năm kiểu này: theo sơ đồ lớp H3 nó thuộc gói **Layout**
+(mục II.2), tức là một trong 48 kiểu cài đặt còn lại.
 
 Tổng: **15 lớp thực thể + 5 kiểu hỗ trợ = 20 kiểu miền**. Báo cáo **không** gọi con số
-20 là "20 lớp thực thể"; mã nguồn có 68 kiểu, trong đó 48 kiểu còn lại là giao diện,
-thuật toán, bố trí, repository, service, ViewModel, control và hình học vẽ — vẽ đủ trong
-sơ đồ lớp ở Phần II.
+20 là "20 lớp thực thể"; 48 kiểu còn lại của cài đặt (giao diện, thuật toán, bố trí,
+repository, service, ViewModel, control và hình học vẽ) được vẽ đủ trong sơ đồ lớp ở
+Phần II và bàn về tiêu chí giữ lớp ở mục II.2.
 
 ## I.5. Mười hai quy tắc nghiệp vụ
 
@@ -390,7 +401,7 @@ MainWindow.OnRun
 ```
 
 Không có mũi tên nào từ `Core` quay lại `App`. Đây là điều kiện để
-`GraphLab.Tests` kiểm được toàn bộ logic mà không dựng giao diện: **105 ca kiểm thử chạy
+`GraphLab.Tests` kiểm được toàn bộ logic mà không dựng giao diện: **108 ca kiểm thử chạy
 mà không khởi tạo Avalonia**.
 
 Hệ quả thực dụng của ranh giới này: chế độ dòng lệnh `--render` gọi đúng

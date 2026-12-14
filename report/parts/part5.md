@@ -1,4 +1,4 @@
-# Phần V — Cài đặt, đóng gói và kiểm thử
+﻿# Phần V — Cài đặt, đóng gói và kiểm thử
 
 > Ứng với mục **"Đóng gói (2 điểm)"** — các dòng 17, 18, 19, 20.
 
@@ -24,7 +24,7 @@ OOP-end-term report/
 │   └── GraphLab.App/               # Avalonia: Views, ViewModels, Controls
 │       ├── ViewModels/             # GraphViewModel, ResultViewModel
 │       └── Controls/               # GraphCanvas, GraphRenderer, PlaybackController
-├── tests/GraphLab.Tests/           # 16 tệp, 105 ca
+├── tests/GraphLab.Tests/           # 17 tệp, 108 ca
 ├── diagrams/                       # nguồn PlantUML (.puml) — sinh hình bằng script
 ├── report/                         # báo cáo Markdown + figures (PNG sinh tự động)
 ├── data/graphs/                    # 5 bộ dữ liệu mẫu
@@ -33,7 +33,7 @@ OOP-end-term report/
 └── dist/                           # sản phẩm đóng gói (không commit)
 ```
 
-**Kích thước:** 69 tệp `.cs` trong `src/` (3 892 dòng), 16 tệp kiểm thử, 105 ca kiểm thử.
+**Kích thước:** 69 tệp `.cs` trong `src/` (3 900 dòng không trống), 16 tệp kiểm thử, 108 ca kiểm thử.
 
 ### Ghim SDK
 
@@ -162,7 +162,7 @@ GraphLab.App.exe --render out.png grid-consistent.csv dijkstra 1 00 04 1 force  
 Tham số phân đoạn được đọc theo **invariant culture** (dấu `.`), nên `0.5` là nửa timeline.
 Trước khi sửa, nó đọc theo culture hiện tại và trên máy đặt dấu `,` thì `0.5` bị hiểu thành
 `5` rồi kẹp về khung cuối — một lỗi chỉ lộ ra khi ảnh H8b của lần chạy đầu **giống hệt**
-H8c. Nguyên nhân và cách sửa nằm ở V.5 ("Năm lỗi thật đã sửa").
+H8c. Nguyên nhân và cách sửa nằm ở V.5 ("Sáu lỗi thật đã sửa").
 
 **Ảnh được sinh bằng lệnh, không chụp màn hình.** Điểm vào `Program` có nhánh:
 
@@ -203,30 +203,30 @@ không cần biết tới khung nhìn.
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 105, Skipped: 0, Total: 105
+# Passed! - Failed: 0, Passed: 108, Skipped: 0, Total: 108
 ```
 
 Cổng 3 của `check_evidence.py` đọc **tệp `.trx`** (không đếm `[Fact]` trong mã) và lấy
 thuộc tính `Owner` từ mỗi ca. Lý do: một `[Theory]` có 4 dòng `InlineData` là **4 ca thực
 thi**, và đếm `[Fact]` sẽ báo sai.
 
-Kết quả hiện tại: **105 ca, 0 thất bại — Minh 58, Hùng 47.**
+Kết quả hiện tại: **108 ca, 0 thất bại — Minh 58, Hùng 47.**
 
 ### Phân bố theo mô-đun
 
 | Người | Tệp | Ca |
 |---|---|---:|
-| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `LayoutQualityTests` (6), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (5), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **58** |
+| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `LayoutQualityTests` (6), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (5), `GraphViewModelTests` (3), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **61** |
 | **Hùng** | `LayoutTests` (11), `FordFulkersonTests` (9), `DijkstraTests` (7), `AStarTests` (7), `RenderingGeometryTests` (5), `AlgorithmFactoryTests` (4), `GraphServiceTests` (4) | **47** |
-| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 109** |
+| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 112** |
 
-Con số trên là **105 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
-`demo/grid-layout`, nên tổng khi áp patch là 109. Cả hai con số đều lấy từ `.trx`, không
+Con số trên là **108 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
+`demo/grid-layout`, nên tổng khi áp patch là 112. Cả hai con số đều lấy từ `.trx`, không
 đếm `[Fact]`.
 
 Hai người đều vượt mục tiêu 14 ca/người.
 
-### Mười ca tiêu biểu (đầu vào → kỳ vọng → kết quả)
+### Mười một ca tiêu biểu (đầu vào → kỳ vọng → kết quả)
 
 | Ca | Đầu vào | Kỳ vọng | Kết quả |
 |---|---|---|---|
@@ -249,7 +249,7 @@ Hai người đều vượt mục tiêu 14 ca/người.
 | "Timeline và trạng thái không lệch nhau" | `SeekTo(0)` rồi kiểm trạng thái rỗng, `SeekTo(Count)` rồi kiểm trạng thái cuối — đi cả hai chiều |
 | "Undo không trôi sau nhiều lần tua" | `Apply`/`Undo` **ghi lại giá trị**, không tính ngược — nên không có sai số tích luỹ để test |
 | "Đổi bố trí không đổi kết quả" | `ChoosingALayoutDoesNotChangeTheAlgorithmResult` so đường đi và chi phí giữa hai lần chạy |
-| "Core không phụ thuộc giao diện" | 105 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
+| "Core không phụ thuộc giao diện" | 108 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
 | "Bố trí này đẹp hơn bố trí kia" | không kiểm bằng mắt: `LayoutQualityTests` đếm **số giao cắt** và **độ dài cạnh trung bình** của `LayoutResult` rồi so hai cách xếp (xem V.2) |
 
 **Điều bộ kiểm thử không chứng minh:** rằng các ca kiểm thử có ý nghĩa. Một ca chỉ gọi
@@ -312,7 +312,7 @@ tính tương đối. Thêm tệp cấu hình cho hằng số không đổi là 
 - Thông điệp: `type(scope): mô tả` — `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
 - Trước khi commit: `dotnet build` xanh và `dotnet test` xanh.
 
-### Năm lỗi thật đã sửa (có ca kiểm thử hồi quy)
+### Sáu lỗi thật đã sửa (có ca kiểm thử hồi quy)
 
 | Lỗi | Triệu chứng | Nguyên nhân | Ca kiểm thử |
 |---|---|---|---|
@@ -320,23 +320,31 @@ tính tương đối. Thêm tệp cấu hình cho hằng số không đổi là 
 | Nhãn luồng thiếu ở cạnh không được đẩy | Canvas vẽ trọng số `0` trên mạng luồng | chỉ cập nhật nhãn cho cạnh nằm trên đường tăng luồng | `FordFulkerson_FlowConservation_HoldsOnEveryEdgeLabel` |
 | Bố trí phân tầng lật ngược | Nguồn (mức 0) vẽ ở đáy | nhầm chiều trục y | `LayeredPutsSourceAboveItsNeighbours` |
 | Nhãn cạnh chỉ cộng, không trừ khi huỷ luồng | Đẩy trên cung ngược làm cạnh gốc hiện `1/1` trong khi luồng thật đã về `0` | nhãn cộng `bottleneck` cho mọi cung trên đường, kể cả cung ngược | `FordFulkerson_CancelsFlowThroughReverseArc_AndLabelFollowsTheDecrease` |
+| Mở đồ thị khác xong, Nguồn/Đích trống trơn | nạp `grid-consistent` xong thì hai combo rỗng, bấm Chạy báo `BR6: đỉnh nguồn '' …` | `SetGraph` chọn nguồn/đích mặc định **trước** khi báo đổi danh sách đỉnh: combo còn giữ danh sách cũ, xoá lựa chọn rồi ghi `null` ngược vào ViewModel | `SetGraph_AnnouncesNewVertexListBeforeNewEndpoints`, `NullFromComboBox_IsCoercedToEmptyString_InsteadOfClearingTheEndpoint` |
 | Ảnh H8b giống hệt H8c | Phân đoạn `0.5` bị hiểu thành `5` rồi kẹp về khung cuối | `double.TryParse` đọc theo culture hiện tại (máy đặt dấu `,`) | kiểm bằng mắt trên cặp ảnh H8b/H8c, sửa bằng cách đọc theo **văn hoá bất biến** (`InvariantCulture`) |
 
 Mỗi lỗi đều có ca kiểm thử **sẽ đỏ nếu lỗi quay lại** — đó là điều kiện để gọi là "đã
-sửa" chứ không phải "đã vá". Lỗi cuối là lỗi duy nhất không có ca kiểm thử tự động: nó
-nằm ở nhánh `--render` của tầng trình bày, nơi bộ kiểm thử cố ý không chạm tới.
+sửa" chứ không phải "đã vá". Lỗi `--render` là ngoại lệ duy nhất: nó nằm ở nhánh dòng lệnh
+của tầng trình bày, nơi bộ kiểm thử cố ý không chạm tới, nên chỉ kiểm được bằng mắt.
+
+Hai lỗi giao diện nữa không có ca kiểm thử tự động (chúng nằm ở `.axaml` và ở hàm dựng cửa
+sổ, ngoài phần logic mà bộ kiểm thử chạm tới): hệ điều hành ở chế độ Tối làm Fluent đổi
+màu chữ thành trắng trên các nền sáng viết cứng, cả thanh công cụ và bảng kết quả không
+đọc được (vá: ghim biến thể **Sáng**); và chạy `dotnet run` thì không thấy dữ liệu mẫu vì
+chỉ tìm cạnh tệp chạy (vá: tìm ngược lên gốc repo như nhánh `--render` vẫn làm). Cả hai
+được kiểm lại bằng cách chụp chính cửa sổ đang chạy và đọc số trên đó.
 
 ### Phân công theo mô-đun
 
 | Mảng | Minh | Hùng |
 |---|---|---|
 | Mã nguồn | `Model`, `Steps`, `Persistence`, `Services`, `Error`, `Util`, `Rendering` | `Algorithms`, `Layout`, `App` (View, ViewModel, Control) |
-| Kiểm thử | 58 ca | 47 ca |
+| Kiểm thử | 61 ca | 47 ca |
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
-Tính đến commit `3d4611e`, `master` có **55 commit**: `minhlol` 46 và `Đoàn Việt Hùng` 10 —
-cổng 7 đạt (Phụ lục E.3).
+Trên `master` tại HEAD (`8d8f431`), lịch sử có **61 commit** (không tính merge): `minhlol` 51
+và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Phụ lục E.3).
 
 ## V.6. Kết luận và hạn chế
 
@@ -344,8 +352,8 @@ cổng 7 đạt (Phụ lục E.3).
 
 | Mục tiêu | Kết quả | Bằng chứng |
 |---|---|---|
-| Cài đặt đúng ba thuật toán | Đạt | 105 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
-| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 105 ca chạy không khởi tạo Avalonia |
+| Cài đặt đúng ba thuật toán | Đạt | 108 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
+| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 108 ca chạy không khởi tạo Avalonia |
 | Timeline tua lui/phát lại được, có giải thích | Đạt | Command + Observer; 10 ca cho `StepRecorder` |
 | Đóng gói chạy được trên máy khác | Đạt | Một tệp exe 47.5 MB, chạy từ thư mục copy, không cần .NET |
 | Tám use case | Đạt | Bảng đặc tả I.3; cổng 1 kiểm điểm vào code |
@@ -369,8 +377,8 @@ cổng 7 đạt (Phụ lục E.3).
    không ném ngoại lệ. `FlowStateStep` có kiểm trạng thái trước/sau nên bắt được trường
    hợp lệch, nhưng các bước chỉ đổi hiển thị thì không. Đây là giá phải trả của thiết kế
    "timeline là bản ghi".
-6. **Số commit theo người.** Cổng 7 cần ≥10 commit mỗi người. Tại commit `3d4611e`, lịch sử
-   có `minhlol` 46 và `Đoàn Việt Hùng` 10 — cổng 7 đạt. Điều kiện thật là mỗi người ≥ 10
+6. **Số commit theo người.** Cổng 7 cần ≥10 commit mỗi người. Tại HEAD (`8d8f431`), lịch sử
+   có `minhlol` 51 và `Đoàn Việt Hùng` 10 — cổng 7 đạt (tại mốc `3d4611e` là 46 và 10). Điều kiện thật là mỗi người ≥ 10
    commit **dưới một tên duy nhất**, nên trước đó nhóm đã gộp hai tên hiển thị của Minh về
    một (Phụ lục E.3): con số phải đúng vì lý do đúng, không phải vì tên bị chia.
 

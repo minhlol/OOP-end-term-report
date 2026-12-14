@@ -1,4 +1,4 @@
-# Phần II — Thiết kế hệ thống
+﻿# Phần II — Thiết kế hệ thống
 
 > Ứng với mục **"Thiết kế & Code (2 điểm)"** — các dòng 5, 6, 7, 8 của bảng chấm.
 
@@ -37,7 +37,7 @@ dụng) sẽ đảo chiều 4 → 2, và khi đó tầng lưu trữ buộc phả
   lỗi nếu thấy `Avalonia`, `GraphLab.App` hay `CommunityToolkit.Mvvm`. Hiện tại **0 vi phạm**.
 - Cổng 6 báo lỗi nếu có đường dẫn tuyệt đối trong `src/`.
 
-Hệ quả thực dụng: **105 ca kiểm thử chạy mà không khởi tạo Avalonia**, nên kiểm thử nhanh
+Hệ quả thực dụng: **108 ca kiểm thử chạy mà không khởi tạo Avalonia**, nên kiểm thử nhanh
 (≈100 ms) và không phụ thuộc môi trường đồ hoạ.
 
 ## II.2. Sơ đồ lớp
@@ -94,6 +94,26 @@ Chỗ nào gộp được thì đã gộp: `AbstractStep` không tồn tại (5 
 `IGraphStep`); `Node` trong hàng đợi là một tuple, không phải lớp (`PriorityEntry` đã
 bị bỏ — lý do ở mục III.1).
 
+**Tiêu chí giữ một lớp.** Một lớp được giữ khi nó làm được ít nhất một trong năm việc
+sau: (1) tách một lý do đổi độc lập; (2) đặt ranh giới kiến trúc giữa hai tầng; (3) gói
+một bất biến có nghĩa; (4) cho phép thay thế hoặc kiểm thử; (5) chặn một phụ thuộc
+không đúng chiều giữa các tầng. Một lớp chỉ bọc lớp khác mà không thêm việc nào trong
+năm việc trên là ứng viên để bỏ — `AbstractStep` và `PriorityEntry` là hai chỗ đã bỏ
+theo đúng tiêu chí này.
+
+**Bỏ một nhóm thì mất gì.** Bảng dưới nói theo nhóm cơ chế, để câu hỏi "sao không ít
+hơn" có câu trả lời cụ thể thay vì "cần thiết":
+
+| Nhóm cơ chế | Trách nhiệm mất đi nếu bỏ nhóm |
+|---|---|
+| **Steps** — `IGraphStep`, 5 lớp bước, `StepRecorder`, `IStepObserver`, `VisualizationState`, `TimelineSnapshot` | Không còn đối tượng nào để tua lui; gộp 5 lớp bước thành một thì `Undo()` phải rẽ nhánh theo loại — đúng thứ Command sinh ra để loại bỏ |
+| **Algorithms** — `IGraphAlgorithm`, `ShortestPathAlgorithmBase` + hai lớp con, `FordFulkersonAlgorithm`, hai heuristic, ba factory, `DistanceLabel`, `ResidualNetwork`, `ResidualArc` | Lời gọi thuật toán rơi về `switch` theo id nằm trong ViewModel; mạng thặng dư mất ranh giới riêng (BR5) |
+| **Persistence & Service** — `IGraphRepository`, `CsvGraphRepository`, `JsonGraphRepository`, `GraphService`, `Fmt` | Tầng trình bày đọc/ghi tệp trực tiếp; đổi định dạng chạm tầng ứng dụng và BR9 (nạp lỗi không thay đồ thị) không còn nơi cài |
+| **Layout** — `ILayoutStrategy`, ba lớp bố trí, `LayoutFactory`, `LayoutResult` | Mỗi lần thêm bố trí phải sửa ViewModel thay vì thêm lớp (III.4, phép đo 2) |
+| **Rendering** — `GraphRenderer`, `EdgeCurve`, `EdgeCurveBuilder`, `LabelLayout`, `GraphCanvas` | Phép vẽ không tách khỏi control nên không kiểm được nếu không dựng Avalonia |
+| **Presentation** — `GraphViewModel`, `ResultViewModel`, `PlaybackController`, `MainWindow`, `ObservableObjectBase` | Mất chỗ duy nhất biết cả service lẫn canvas; hoặc service bị kéo xuống control, phạm ranh giới tầng (cổng 5) |
+| **Error** — `GraphLabException`, hai lớp con, `ValidationIssue` | Mỗi nơi gọi tự `catch`; lỗi hệ thống lọt vào cùng nhánh với lỗi nghiệp vụ |
+
 ## II.3. Quan hệ giữa các lớp
 
 Bảng dưới đây là bảng **ký pháp ↔ cài đặt**: mỗi quan hệ có ít nhất một ví dụ thật
@@ -127,9 +147,12 @@ Ngược lại `GraphPath` ◇── `Vertex` là kết tập: `GraphPath` chỉ
 ### Vì sao `ShortestPathAlgorithmBase` là lớp trừu tượng, không phải giao diện
 
 Có ba thuật toán nhưng chỉ **hai** chia sẻ khung vòng lặp (Dijkstra và A\*);
-Ford–Fulkerson có cấu trúc hoàn toàn khác. Đặt khung chung vào lớp trừu tượng giữa
-`IGraphAlgorithm` và hai lớp con là cách duy nhất **không** phải chép vòng lặp hai lần
-mà cũng không nhét Ford–Fulkerson vào một khung không liên quan:
+Ford–Fulkerson có cấu trúc hoàn toàn khác. Về cơ chế, lớp cơ sở trừu tượng này là
+**Template Method**: `Solve()` cố định khung vòng lặp, hai lớp con chỉ điền hai điểm biến
+thiên (`Priority`, `Prepare`). Đặt khung vào lớp cơ sở để không phải chép vòng lặp hai
+lần và không nhét Ford–Fulkerson vào một khung không liên quan. Một thiết kế chỉ có giao
+diện vẫn làm được, nhưng phải thêm một cơ chế khác (lớp trợ giúp hoặc phương thức dùng
+chung) để chia sẻ phần cài đặt — tức thêm một cộng sự không có lý do đổi riêng:
 
 ``
 IGraphAlgorithm
