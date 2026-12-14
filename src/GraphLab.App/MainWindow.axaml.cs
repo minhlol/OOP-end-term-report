@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using GraphLab.App.Controls;
@@ -17,6 +18,7 @@ public partial class MainWindow : Window
     private readonly PlaybackController _playback = new();
     private GraphViewModel _viewModel = null!;
     private bool _syncingSlider;
+    private Avalonia.Point? _panOrigin;
 
     public MainWindow()
     {
@@ -170,6 +172,53 @@ public partial class MainWindow : Window
     }
 
     private void OnExit(object? sender, RoutedEventArgs e) => Close();
+
+    private void OnFitView(object? sender, RoutedEventArgs e) => GraphSurface.FitToView();
+
+    /// <summary>Cuộn chuột: phóng quanh con trỏ, nên điểm đang xem không bị trôi.</summary>
+    private void OnCanvasWheel(object? sender, PointerWheelEventArgs e)
+    {
+        var factor = e.Delta.Y >= 0 ? 1.15 : 1 / 1.15;
+        GraphSurface.ZoomAt(e.GetPosition(GraphSurface), factor);
+        e.Handled = true;
+    }
+
+    private void OnCanvasPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (e.ClickCount == 2)
+        {
+            GraphSurface.FitToView();
+            return;
+        }
+
+        if (!e.GetCurrentPoint(CanvasHost).Properties.IsLeftButtonPressed)
+        {
+            return;
+        }
+
+        _panOrigin = e.GetPosition(CanvasHost);
+        e.Pointer.Capture(CanvasHost);
+    }
+
+    private void OnCanvasMoved(object? sender, PointerEventArgs e)
+    {
+        if (_panOrigin is not { } origin)
+        {
+            return;
+        }
+
+        var current = e.GetPosition(CanvasHost);
+        GraphSurface.PanBy(current.X - origin.X, current.Y - origin.Y);
+        _panOrigin = current;
+    }
+
+    private void OnCanvasReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        _panOrigin = null;
+        e.Pointer.Capture(null);
+    }
+
+    private void OnCanvasCaptureLost(object? sender, PointerCaptureLostEventArgs e) => _panOrigin = null;
 
     private async void OnAbout(object? sender, RoutedEventArgs e)
     {

@@ -51,11 +51,19 @@
                 <Button Content="◀ Bước trước" Click="OnStepBack" Margin="8,0,0,0" />
                 <Button Content="Bước sau ▶" Click="OnStepForward" Margin="6,0,0,0" />
                 <Button Content="Phát" Click="OnPlay" Margin="6,0,0,0" />
+                <Button Content="Vừa khung" Click="OnFitView" Margin="10,0,0,0"
+                        ToolTip.Tip="Đưa toàn bộ đồ thị về giữa khung (hoặc nháy đúp vào khung vẽ)" />
             </WrapPanel>
         </Border>
 
-        <!-- Canvas -->
-        <Border Grid.Row="2" Grid.Column="0" Margin="8" BorderBrush="#CFD8DC" BorderThickness="1">
+        <!-- Canvas: cuộn chuột để phóng, kéo chuột để di chuyển, nháy đúp để vừa khung -->
+        <Border Grid.Row="2" Grid.Column="0" Margin="8" BorderBrush="#CFD8DC" BorderThickness="1"
+                x:Name="CanvasHost" Background="White" ClipToBounds="True"
+                PointerWheelChanged="OnCanvasWheel"
+                PointerPressed="OnCanvasPressed"
+                PointerMoved="OnCanvasMoved"
+                PointerReleased="OnCanvasReleased"
+                PointerCaptureLost="OnCanvasCaptureLost">
             <controls:GraphCanvas x:Name="GraphSurface" ViewModel="{Binding}" />
         </Border>
 

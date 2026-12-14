@@ -28,7 +28,7 @@ class Program
     /// <summary>
     /// Vẽ canvas ra PNG không cần cửa sổ — dùng để sinh hình cho báo cáo một cách tái lập
     /// được (script hoá), thay vì chụp màn hình bằng tay.
-    /// Cú pháp: --render &lt;out.png&gt; [graph.csv] [algorithm] [phân_đoạn_0..1] [nguồn] [đích]
+    /// Cú pháp: --render &lt;out.png&gt; [graph.csv] [algorithm] [phân_đoạn_0..1] [nguồn] [đích] [hệ_số_phóng]
     /// </summary>
     private static void RenderToPng(string[] args)
     {
@@ -39,7 +39,7 @@ class Program
         var output = args[1];
         var graphFile = args.Length > 2 ? args[2] : "small-weighted.csv";
         var algorithmId = args.Length > 3 ? args[3] : "dijkstra";
-        var fraction = args.Length > 4 && double.TryParse(args[4], out var f) ? f : 1.0;
+        var fraction = args.Length > 4 && double.TryParse(args[4], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f) ? f : 1.0;
 
         var graphPath = FindData(graphFile);
         var graph = graphPath is null
@@ -67,6 +67,13 @@ class Program
         var canvas = new GraphCanvas { Width = width, Height = height, ViewModel = viewModel };
         canvas.Measure(new Size(width, height));
         canvas.Arrange(new Rect(0, 0, width, height));
+
+        if (args.Length > 7
+            && double.TryParse(args[7], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var zoom)
+            && zoom > 0)
+        {
+            canvas.ZoomAt(new Avalonia.Point(width / 2.0, height / 2.0), zoom);
+        }
 
         using var bitmap = new RenderTargetBitmap(new PixelSize(width, height));
         bitmap.Render(canvas);

@@ -1,42 +1,37 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Threading;
 using GraphLab.App.ViewModels;
-using GraphLab.Core.Model;
-using GraphLab.Core.Steps;
-using GraphLab.Core.Util;
+using GraphLab.Core.Rendering;
 
 namespace GraphLab.App.Controls;
 
 /// <summary>
-/// Canvas vẽ đồ thị. Chỉ vẽ: đọc <see cref="Graph"/>, <see cref="Layout"/> và
-/// <see cref="Snapshot"/>, không chạy thuật toán, không sửa đồ thị, không giữ timeline.
-/// Nhờ vậy thay cách vẽ không đụng nghiệp vụ và ngược lại.
+/// Khung vẽ đồ thị. Chỉ giữ <em>trạng thái khung nhìn</em> (hệ toạ độ hiện tại) và chuyển
+/// thao tác chuột thành lời gọi <see cref="ViewportTransform"/>; mọi phép vẽ nằm ở
+/// <see cref="GraphRenderer"/> và mọi phép tính toạ độ nằm ở Core. Nhờ vậy zoom/pan không
+/// đụng tới nghiệp vụ, và bố trí không cần biết tới khung nhìn.
 /// </summary>
 public sealed class GraphCanvas : Control
 {
     public static readonly StyledProperty<GraphViewModel?> ViewModelProperty =
         AvaloniaProperty.Register<GraphCanvas, GraphViewModel?>(nameof(ViewModel));
 
-    private const double CanvasMargin = 32;
-    private const double VertexRadius = 17;
+    private readonly GraphRenderer _renderer = new();
 
-    private static readonly IBrush VertexFill = new SolidColorBrush(Color.FromRgb(0xEE, 0xF2, 0xF7));
-    private static readonly IBrush SettledFill = new SolidColorBrush(Color.FromRgb(0xC8, 0xE6, 0xC9));
-    private static readonly IBrush ActiveFill = new SolidColorBrush(Color.FromRgb(0xFF, 0xF1, 0x76));
-    private static readonly IBrush PathFill = new SolidColorBrush(Color.FromRgb(0xBB, 0xDE, 0xFB));
-    private static readonly IBrush EdgeBrush = new SolidColorBrush(Color.FromRgb(0x90, 0xA4, 0xAE));
-    private static readonly IBrush HotEdgeBrush = new SolidColorBrush(Color.FromRgb(0xE5, 0x39, 0x35));
-    private static readonly IBrush TextBrush = Brushes.Black;
-    private static readonly IBrush HaloBrush = new SolidColorBrush(Color.FromArgb(0x90, 0x21, 0x96, 0xF3));
+    private ViewportTransform _view = ViewportTransform.Identity;
+    private bool _viewInitialised;
+    private string? _viewSignature;
+    private DispatcherTimer? _pulseTimer;
+    private double _pulse;
 
     public GraphCanvas()
     {
         ViewModelProperty.Changed.AddClassHandler<GraphCanvas>((canvas, _) => canvas.OnViewModelChanged());
+        ClipToBounds = true;
     }
 
     public GraphViewModel? ViewModel
@@ -45,154 +40,147 @@ public sealed class GraphCanvas : Control
         set => SetValue(ViewModelProperty, value);
     }
 
+    /// <summary>Hệ số phóng hiện tại.</summary>
+    public double Zoom => _view.Scale;
+
+    /// <summary>Đặt khung nhìn lại để toàn bộ đồ thị nằm trong khung.</summary>
+    public void FitToView()
+    {
+        if (ViewModel is null || Bounds.Width <= 0 || Bounds.Height <= 0)
+        {
+            return;
+        }
+
+        _view = ComputeFit();
+        _viewInitialised = true;
+        MarkManualView();
+        InvalidateVisual();
+    }
+
+    /// <summary>Phóng quanh một điểm trên màn hình (thường là vị trí con trỏ).</summary>
+    public void ZoomAt(Point anchor, double factor)
+    {
+        if (ViewModel is null || Bounds.Width <= 0 || Bounds.Height <= 0)
+        {
+            return;
+        }
+
+        _view = _view.ZoomAt(factor, new Vector2(anchor.X, anchor.Y), Bounds.Width, Bounds.Height);
+        MarkManualView();
+        InvalidateVisual();
+    }
+
+    public void PanBy(double dx, double dy)
+    {
+        if (ViewModel is null)
+        {
+            return;
+        }
+
+        _view = _view.Pan(dx, dy);
+        MarkManualView();
+        InvalidateVisual();
+    }
+
+    /// <summary>
+    /// Ghi nhận khung nhìn do người dùng đặt: đóng dấu chữ ký để lần vẽ sau không tự fit lại
+    /// và xoá mất thao tác zoom/pan vừa thực hiện.
+    /// </summary>
+    private void MarkManualView()
+    {
+        _viewInitialised = true;
+        _viewSignature = ViewModel is { } vm ? SignatureOf(vm) : null;
+    }
+
+    public override void Render(DrawingContext context)
+    {
+        var width = Bounds.Width;
+        var height = Bounds.Height;
+        if (width <= 0 || height <= 0 || ViewModel is not { } vm)
+        {
+            return;
+        }
+
+        var signature = SignatureOf(vm);
+        if (!_viewInitialised || !string.Equals(_viewSignature, signature, StringComparison.Ordinal))
+        {
+            _view = ComputeFit();
+            _viewInitialised = true;
+            _viewSignature = signature;
+        }
+
+        _renderer.Draw(context, vm.Graph, vm.Layout, vm.Snapshot, _view, width, height, _pulse);
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        _pulseTimer?.Stop();
+        _pulseTimer = null;
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    private ViewportTransform ComputeFit()
+    {
+        var positions = new Dictionary<string, (double X, double Y)>(StringComparer.Ordinal);
+        foreach (var vertex in ViewModel!.Graph.Vertices)
+        {
+            positions[vertex.Id] = ViewModel.Layout.PositionOf(vertex.Id);
+        }
+
+        return ViewportTransform.Fit(positions, Bounds.Width, Bounds.Height, 72);
+    }
+
+    private static string SignatureOf(GraphViewModel vm) =>
+        $"{vm.Graph.Name}|{vm.Graph.VertexCount}|{vm.Graph.EdgeCount}|{vm.Layout.StrategyId}";
+
     private void OnViewModelChanged()
     {
         if (ViewModel is { } vm)
         {
             vm.PropertyChanged += (_, e) =>
             {
-                if (e.PropertyName is nameof(GraphViewModel.Snapshot) or nameof(GraphViewModel.Layout)
-                    or nameof(GraphViewModel.Graph))
+                switch (e.PropertyName)
                 {
-                    InvalidateVisual();
+                    case nameof(GraphViewModel.Snapshot):
+                        StartPulse();
+                        break;
+                    case nameof(GraphViewModel.Layout):
+                    case nameof(GraphViewModel.Graph):
+                        InvalidateVisual();
+                        break;
                 }
             };
         }
 
+        _viewInitialised = false;
         InvalidateVisual();
     }
 
-    public override void Render(DrawingContext context)
+    /// <summary>
+    /// Nhịp sáng ngắn sau mỗi bước mới. Đồng hồ nằm ở tầng trình bày vì thời gian là khái
+    /// niệm của giao diện; Core chỉ phát ảnh chụp bất biến và không biết có ai đang phát lại.
+    /// </summary>
+    private void StartPulse()
     {
-        var vm = ViewModel;
-        var w = Bounds.Width;
-        var h = Bounds.Height;
-        if (w <= 0 || h <= 0)
-        {
-            return;
-        }
+        _pulse = 1;
 
-        context.FillRectangle(Brushes.White, new Rect(0, 0, w, h));
-        if (vm is null || vm.Graph.Vertices.Count == 0)
-        {
-            DrawText(context, "Chưa nạp đồ thị — dùng Tệp → Mở (Ctrl+O).", new Point(20, 20), 14, Brushes.Gray);
-            return;
-        }
+        _pulseTimer ??= new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(45) };
+        _pulseTimer.Tick -= OnPulseTick;
+        _pulseTimer.Tick += OnPulseTick;
+        _pulseTimer.Start();
 
-        var snapshot = vm.Snapshot;
-        var points = new Dictionary<string, Point>(StringComparer.Ordinal);
-        foreach (var vertex in vm.Graph.Vertices)
-        {
-            var (nx, ny) = vm.Layout.PositionOf(vertex.Id);
-            points[vertex.Id] = new Point(
-                CanvasMargin + (nx * (w - (2 * CanvasMargin))),
-                CanvasMargin + (ny * (h - (2 * CanvasMargin))));
-        }
-
-        DrawEdges(context, vm.Graph, snapshot, points);
-        DrawHighlightedPath(context, snapshot, points);
-        DrawVertices(context, vm.Graph, snapshot, points);
+        InvalidateVisual();
     }
 
-    private static void DrawEdges(
-        DrawingContext context,
-        Graph graph,
-        TimelineSnapshot snapshot,
-        IReadOnlyDictionary<string, Point> points)
+    private void OnPulseTick(object? sender, EventArgs e)
     {
-        foreach (var edge in graph.Edges)
+        _pulse -= 0.25;
+        if (_pulse <= 0)
         {
-            if (!points.TryGetValue(edge.From.Id, out var a) || !points.TryGetValue(edge.To.Id, out var b))
-            {
-                continue;
-            }
-
-            var state = snapshot.Edges.TryGetValue(edge.Id, out var s) ? s : new EdgeVisualState();
-            var brush = state.IsHighlighted ? HotEdgeBrush : EdgeBrush;
-            var pen = new Pen(brush, state.IsHighlighted ? 3 : 1.5);
-            context.DrawLine(pen, a, b);
-
-            if (graph.IsDirected)
-            {
-                var arrow = b - a;
-                var length = Math.Max(Math.Sqrt((arrow.X * arrow.X) + (arrow.Y * arrow.Y)), 1e-6);
-                var unit = new Point(arrow.X / length, arrow.Y / length);
-                var tip = b - (unit * VertexRadius);
-                var left = new Point(tip.X - (unit.X * 10) + (unit.Y * 5), tip.Y - (unit.Y * 10) - (unit.X * 5));
-                var right = new Point(tip.X - (unit.X * 10) - (unit.Y * 5), tip.Y - (unit.Y * 10) + (unit.X * 5));
-                context.DrawLine(pen, tip, left);
-                context.DrawLine(pen, tip, right);
-            }
-
-            var label = !string.IsNullOrEmpty(state.Label)
-                ? state.Label!
-                : Fmt.Number(edge.Weight);
-
-            if (!string.IsNullOrEmpty(label))
-            {
-                var midpoint = new Point((a.X + b.X) / 2, (a.Y + b.Y) / 2);
-                DrawText(context, label, new Point(midpoint.X + 4, midpoint.Y - 16), 11, brush);
-            }
-        }
-    }
-
-    private static void DrawHighlightedPath(
-        DrawingContext context,
-        TimelineSnapshot snapshot,
-        IReadOnlyDictionary<string, Point> points)
-    {
-        if (snapshot.HighlightedPath.Count < 2)
-        {
-            return;
+            _pulse = 0;
+            _pulseTimer?.Stop();
         }
 
-        var pen = new Pen(HaloBrush, 7, new DashStyle(new double[] { 3, 2 }, 0));
-        for (var i = 0; i < snapshot.HighlightedPath.Count - 1; i++)
-        {
-            if (points.TryGetValue(snapshot.HighlightedPath[i], out var a) &&
-                points.TryGetValue(snapshot.HighlightedPath[i + 1], out var b))
-            {
-                context.DrawLine(pen, a, b);
-            }
-        }
-    }
-
-    private static void DrawVertices(
-        DrawingContext context,
-        Graph graph,
-        TimelineSnapshot snapshot,
-        IReadOnlyDictionary<string, Point> points)
-    {
-        foreach (var vertex in graph.Vertices)
-        {
-            var center = points[vertex.Id];
-            var state = snapshot.Vertices.TryGetValue(vertex.Id, out var s) ? s : new VertexVisualState();
-
-            var fill = state.IsSettled ? SettledFill : state.IsHighlighted ? ActiveFill : VertexFill;
-            if (snapshot.HighlightedPath.Contains(vertex.Id))
-            {
-                fill = PathFill;
-            }
-
-            context.DrawEllipse(fill, new Pen(Brushes.Black, 1.2), center, VertexRadius, VertexRadius);
-            DrawText(context, vertex.Label, new Point(center.X - 5, center.Y - 8), 12, TextBrush);
-
-            if (!string.IsNullOrEmpty(state.Label))
-            {
-                DrawText(context, state.Label!, new Point(center.X - 6, center.Y + VertexRadius + 2), 11, Brushes.DarkSlateBlue);
-            }
-        }
-    }
-
-    private static void DrawText(DrawingContext context, string text, Point origin, double size, IBrush brush)
-    {
-        var formatted = new FormattedText(
-            text,
-            CultureInfo.CurrentCulture,
-            FlowDirection.LeftToRight,
-            Typeface.Default,
-            size,
-            brush);
-        context.DrawText(formatted, origin);
+        InvalidateVisual();
     }
 }
