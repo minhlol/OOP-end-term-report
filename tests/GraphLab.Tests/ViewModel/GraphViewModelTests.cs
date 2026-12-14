@@ -64,4 +64,25 @@ public class GraphViewModelTests
         Assert.Equal(string.Empty, viewModel.SourceId);
         Assert.Equal(string.Empty, viewModel.TargetId);
     }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void HeuristicChoice_OnlyShowsUpForAStar()
+    {
+        // Chỉ A* đọc heuristic (AlgorithmFactory.Create); để ô chọn hiện với Dijkstra và
+        // Ford–Fulkerson là hứa một tham số không có tác dụng.
+        var viewModel = new GraphViewModel(Load("small-weighted.csv"));
+        var events = new List<string>();
+        viewModel.PropertyChanged += (_, e) => events.Add(e.PropertyName ?? string.Empty);
+
+        Assert.False(viewModel.ShowHeuristic);
+
+        viewModel.SelectedAlgorithmId = "astar";
+        Assert.True(viewModel.ShowHeuristic);
+
+        viewModel.SelectedAlgorithmId = "ford-fulkerson";
+        Assert.False(viewModel.ShowHeuristic);
+
+        Assert.Contains(nameof(GraphViewModel.ShowHeuristic), events);
+    }
 }

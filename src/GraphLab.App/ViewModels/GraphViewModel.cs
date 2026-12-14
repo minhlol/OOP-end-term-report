@@ -104,8 +104,21 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
     public string SelectedAlgorithmId
     {
         get => _selectedAlgorithmId;
-        set => SetProperty(ref _selectedAlgorithmId, value);
+        set
+        {
+            if (SetProperty(ref _selectedAlgorithmId, value))
+            {
+                OnPropertyChanged(nameof(ShowHeuristic));
+            }
+        }
     }
+
+    /// <summary>
+    /// Ô chọn heuristic chỉ có nghĩa với A* — <c>AlgorithmFactory</c> bỏ qua tham số này cho
+    /// Dijkstra và Ford–Fulkerson. Hiện nó ở mọi lúc chỉ khiến người dùng tưởng nó có tác dụng.
+    /// </summary>
+    public bool ShowHeuristic =>
+        string.Equals(SelectedAlgorithmId, "astar", StringComparison.OrdinalIgnoreCase);
 
     public string SelectedHeuristicId
     {

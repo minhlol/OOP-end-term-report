@@ -36,7 +36,7 @@ class Program
     /// <summary>
     /// Vẽ <em>cả cửa sổ chính</em> ra PNG mà không hiện cửa sổ nào — dùng để soát bố cục
     /// giao diện và để chụp lại hình minh hoạ mà không làm phiền người đang dùng máy.
-    /// Cú pháp: --render-window &lt;out.png&gt; [rộng] [cao] [số bước] [play]
+    /// Cú pháp: --render-window &lt;out.png&gt; [rộng] [cao] [số bước] [play] [thuật toán]
     /// </summary>
     private static void RenderWindowToPng(string[] args)
     {
@@ -58,19 +58,27 @@ class Program
         content.Measure(new Size(width, height));
         content.Arrange(new Rect(0, 0, width, height));
 
-        // Tuỳ chọn: --render-window out.png w h [số bước] [play] — chạy thuật toán rồi tiến N
-        // bước, để chụp cả trạng thái đang có kết quả chứ không chỉ trạng thái vừa mở. Thêm
-        // chữ "play" thì bấm thật nút Phát rồi để đồng hồ chạy vài nhịp, để soát cả đường
-        // phát lại (thanh tua có chạy theo con trỏ hay không) mà không mở cửa sổ nào.
+        // Tuỳ chọn: --render-window out.png w h [số bước] [play] [thuật toán] — chạy thuật toán
+        // rồi tiến N bước, để chụp cả trạng thái đang có kết quả chứ không chỉ trạng thái vừa
+        // mở. Thêm chữ "play" thì bấm thật nút Phát rồi để đồng hồ chạy vài nhịp, để soát cả
+        // đường phát lại (thanh tua có chạy theo con trỏ hay không); thêm id thuật toán (ví dụ
+        // "astar") để chụp giao diện ứng với lựa chọn đó. Không mở cửa sổ nào.
         if (args.Length > 4 && int.TryParse(args[4], out var steps) && window.DataContext is GraphViewModel viewModel)
         {
+            var extra = args.Skip(5).ToArray();
+            var algorithmId = extra.FirstOrDefault(a => a != "play");
+            if (algorithmId is not null)
+            {
+                viewModel.SelectedAlgorithmId = algorithmId;
+            }
+
             viewModel.Run();
             for (var i = 0; i < steps; i++)
             {
                 viewModel.StepForward();
             }
 
-            if (args.Length > 5 && args[5] == "play")
+            if (extra.Contains("play"))
             {
                 var play = window.GetVisualDescendants()
                     .OfType<Avalonia.Controls.Button>()
