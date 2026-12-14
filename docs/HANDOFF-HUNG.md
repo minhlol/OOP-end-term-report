@@ -388,6 +388,8 @@ dòng của bạn ghi **≥ 11**.
 | `error: No valid patches in input` | tệp bị hỏng khi truyền (UTF-16/CRLF) | tải lại tệp; kiểm kích thước; **không** sửa tay |
 | `SDK version 10.0.4xx was not found` | máy không có SDK nào trong dải 10.0.4xx | cài 10.0.405 rồi chạy lại |
 | `! [rejected] ... non-fast-forward` | trên remote có commit mới (Minh vừa push) | `git pull --rebase` rồi `git push` |
+| `nothing to commit, working tree clean` | chưa sửa tệp nào — chạy `git commit` trước khi edit | sửa tệp trong VS Code, kiểm `git status --short` phải thấy ` M ...`, rồi mới `git add` + `commit`. Đây **không** phải lỗi Git. |
+| `git commit` xong mà cổng 7 vẫn FAIL | commit rỗng/trùng nội dung không được tính là tiến độ | mỗi commit phải mang một thay đổi thật; kiểm bằng `git show --stat` |
 | Test đỏ | môi trường hoặc mã | **không commit**; gửi tên ca thất bại cho Minh |
 | `warning: LF will be replaced by CRLF` | `core.autocrlf` của Windows | bỏ qua, không ảnh hưởng nội dung |
 | Commit xong mới thấy thừa tệp, **chưa push** | `git add -A` gom quá nhiều | `git reset --soft HEAD~1`, stage lại theo đường dẫn, commit lại |
