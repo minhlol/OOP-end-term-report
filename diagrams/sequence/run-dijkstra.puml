@@ -1,0 +1,83 @@
+﻿' GraphLab — H4: chạy Dijkstra từ lúc bấm nút tới lần vẽ lại (nhóm 69)
+' Thứ tự dưới đây khớp mã nguồn đã commit:
+'   src/GraphLab.App/MainWindow.axaml.cs            → OnRun
+'   src/GraphLab.App/ViewModels/GraphViewModel.cs   → Run, OnTimelineChanged
+'   src/GraphLab.Core/Algorithms/AlgorithmFactory.cs → Create
+'   src/GraphLab.Core/Algorithms/ShortestPathAlgorithmBase.cs → Solve, Settle, Relax, Finish
+'   src/GraphLab.Core/Steps/StepRecorder.cs         → Record
+'   src/GraphLab.App/Controls/GraphCanvas.cs        → InvalidateVisual (qua PropertyChanged)
+' Không vẽ lại chi tiết thuật toán: vòng lặp chốt đỉnh chỉ là một khối loop.
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Người dùng" as User
+participant "MainWindow" as MW
+participant "GraphViewModel" as VM
+participant "AlgorithmFactory" as AF
+participant "IGraphAlgorithm\n(DijkstraAlgorithm)" as ALG
+participant "AlgorithmParameters" as P
+participant "Graph" as G
+participant "StepRecorder" as REC
+participant "IGraphStep" as STEP
+participant "GraphCanvas" as CV
+
+User -> MW : bấm nút "Chạy"
+MW -> VM : Run()
+
+VM -> REC : Clear()
+note right of VM
+  UC4: mỗi lần chạy bắt đầu từ timeline rỗng,
+  nên kết quả lần trước không lẫn vào lần này.
+end note
+
+VM -> AF : Create("dijkstra")
+AF --> VM : IGraphAlgorithm
+
+VM -> P : new AlgorithmParameters(SourceId, TargetId, SelectedHeuristicId)
+
+VM -> ALG : Solve(graph, parameters, recorder)
+activate ALG
+
+ALG -> G : Validate()
+note right of G
+  BR1, BR2: bất biến cấu trúc được kiểm
+  trước khi thuật toán chạm vào dữ liệu.
+end note
+
+ALG -> P : ValidateFor(graph, Kind)
+note right of P
+  BR6: nguồn/đích phải tồn tại;
+  tìm đường cho phép nguồn trùng đích.
+end note
+
+loop mỗi đỉnh được chốt (khoá ưu tiên nhỏ nhất)
+  ALG -> REC : Record(new VertexStateStep(...))
+  REC -> STEP : Apply()
+  REC -> VM : OnTimelineChanged(snapshot)
+  note right of REC
+    Observer: cùng một TimelineSnapshot
+    được phát cho mọi observer
+    (GraphViewModel và ResultViewModel).
+  end note
+  VM -> CV : InvalidateVisual()
+  CV --> VM : vẽ lại theo Snapshot
+end
+
+ALG -> REC : Record(new HighlightPathStep(...))
+ALG -> REC : Record(new MetricUpdateStep("Chi phí", ...))
+ALG --> VM : ShortestPathRun
+deactivate ALG
+
+VM -> REC : SeekTo(0)
+note right of VM
+  Kết quả đã có sẵn; con trỏ về 0 để người dùng
+  tự tua hoặc bấm Phát (kịch bản demo).
+end note
+
+VM -> MW : StatusText = run.Summary
+MW -> MW : SyncSlider()
+MW --> User : canvas hiển thị bước 0/N
+
+@enduml
