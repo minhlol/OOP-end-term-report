@@ -357,9 +357,22 @@ Kỳ vọng sau commit thứ 11:
 
 ```
 Tổng: 8 PASS · 0 FAIL · 0 SKIP
-   19  Đinh Thế Minh
-   11  Đoàn Việt Hùng
+KẾT LUẬN: ĐẠT
 ```
+
+> **Các mốc trung gian — một `FAIL` là bình thường, không phải lỗi:**
+>
+> | Sau commit thứ | Cổng 7 | Tổng kết |
+> |---|---|---|
+> | 8 (hết Ngày 2) | FAIL — Hùng 8/10 | 7 PASS · 1 FAIL |
+> | 9 | FAIL — Hùng 9/10 | 7 PASS · 1 FAIL |
+> | 10 | PASS | 8 PASS · 0 FAIL |
+> | 11 | PASS, có dư | 8 PASS · 0 FAIL |
+>
+> Dòng `[FAIL] 7. Git` luôn in lý do ngay bên dưới; đọc dòng
+> `hai tác giả đóng góp nhiều nhất chỉ có [20, 8]` để biết còn thiếu bao nhiêu.
+> Đừng "sửa" bằng commit rỗng hay commit trùng nội dung — cổng đọc `git log`, và
+> người chấm đối chiếu được nội dung với commit.
 
 Số của Minh chỉ tăng (Minh vẫn đang commit), nên điều kiện đúng là: **cổng 7 PASS** và
 dòng của bạn ghi **≥ 11**.
