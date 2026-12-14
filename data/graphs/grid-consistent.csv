@@ -1,4 +1,4 @@
-﻿# Luoi 5x4: moi canh dai 100, toa do cung don vi => w >= d_Euclid (BR7 dung). Cap 00 -> 04 la cap the hien A* cat dinh (Dijkstra chot 14, A* chot 5). Nhan dung ';' vi CSV khong ho tro truong co dau phay
+﻿# Luoi 5x4: moi canh dai 100, toa do cung don vi => w >= d_Euclid (BR7 dung). Cap 00 -> 04 la cap the hien A* cat dinh (Dijkstra chot 11, A* chot 5). Nhan dung ';' vi CSV khong ho tro truong co dau phay
 graph,grid-consistent,UNDIRECTED
 vertex,00,(0;0),0,0
 vertex,01,(0;1),100,0
