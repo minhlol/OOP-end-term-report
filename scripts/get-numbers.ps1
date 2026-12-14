@@ -10,6 +10,19 @@
 param([switch]$Save)
 
 $ErrorActionPreference = 'Stop'
+
+# Mọi tiến trình con (git, dotnet, python) đều in UTF-8. Nếu console đang ở bảng mã
+# khác (máy đặt tiếng Anh dùng 437/850), chữ Việt trong đầu ra bị đọc thành ký tự rác
+# rồi ghi lại vào numbers.txt — đúng lỗi một lần chạy trên máy khác đã gặp. Vì vậy ép
+# bảng mã đầu ra về UTF-8 ngay từ đầu; console không cho đổi thì bỏ qua.
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+try {
+    [Console]::OutputEncoding = $utf8
+} catch {
+}
+$OutputEncoding = $utf8
+$env:PYTHONIOENCODING = 'utf-8'
+
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root
 
