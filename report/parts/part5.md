@@ -87,7 +87,7 @@ sẽ không chạy.
 |---|---|---|
 | `small-weighted.csv` | 5 đỉnh vô hướng | Dijkstra: `A→E = 11` qua `A,C,B,D,E` |
 | `flow-directed.csv` | Mạng CLRS Hình 26.1 | Ford–Fulkerson: luồng cực đại **23**, min-cut **23** |
-| `grid-consistent.csv` | Lưới 5×4, `w ≥ d` | A\* hợp lệ; cặp `00→04`: Dijkstra chốt 14, A\* chốt 5 |
+| `grid-consistent.csv` | Lưới 5×4, `w ≥ d` | A\* hợp lệ; cặp `00→04`: Dijkstra chốt 11, A\* chốt 5 |
 | `grid-inconsistent.csv` | Lưới, `w < d` | BR7 **từ chối**, không tự thay bằng `h = 0` |
 | `malformed.csv` | Dòng 5 sai | BR8 báo **đúng số dòng** |
 
@@ -122,7 +122,7 @@ khác nhau của cùng một timeline — đúng thứ dòng 18 yêu cầu.
 
 ![Hình H8f — Dijkstra trên cùng lưới và cùng cặp đỉnh](../figures/ui-dijkstra-grid.png){width=82%}
 
-*Hình H8f — Dijkstra trên cùng lưới, cùng cặp đỉnh: chốt **14** đỉnh. Cùng chi phí 400,
+*Hình H8f — Dijkstra trên cùng lưới, cùng cặp đỉnh: chốt **11** đỉnh. Cùng chi phí 400,
 khác số đỉnh chốt — đây là phép đo của mục III.4.*
 
 Sáu ảnh đều sinh lại bằng `--render`, không chụp màn hình tay:
@@ -187,7 +187,7 @@ Hai người đều vượt mục tiêu 14 ca/người.
 |---|---|---|---|
 | `Dijkstra_FindsExpectedCostOnSmallWeighted` | `small-weighted`, `A→E` | chi phí 11, đường `A,C,B,D,E` | ĐẠT |
 | `Dijkstra_DiscardsStaleQueueEntry_WhenVertexImprovesAfterInsertion` | đồ thị 4 đỉnh, `a→b=10` và `a→c→b=2` | chốt 4, lấy khỏi hàng đợi 5 (1 mục cũ bị bỏ) | ĐẠT |
-| `AStar_SettlesFewerVerticesThanDijkstra` | `grid-consistent`, `00→04` | A\* chốt ít hơn Dijkstra | ĐẠT (5 so với 14) |
+| `AStar_SettlesFewerVerticesThanDijkstra` | `grid-consistent`, `00→04` | A\* chốt ít hơn Dijkstra | ĐẠT (5 so với 11) |
 | `BR07_EuclideanHeuristicRejectsInconsistentGeometry` | `grid-inconsistent` | ném `ValidationException` mã BR7 | ĐẠT |
 | `BR07_RejectionHappensBeforeAnyStepIsRecorded` | như trên | `recorder.Count == 0` | ĐẠT |
 | `FordFulkerson_ComputesMaxFlow23OnClrsNetwork` | `flow-directed` | luồng 23 **và** min-cut 23 | ĐẠT |

@@ -47,7 +47,7 @@ thật, không phải hình thức.
    hai góc đối diện của lưới 5×4. Nhóm kiểm bằng mô phỏng: mọi đỉnh đều nằm trên một
    đường đơn điệu, nên `f` bằng nhau ở khắp nơi và A\* chốt đúng 20 đỉnh như Dijkstra
    (chênh lệch 0). Phát hiện này khiến kết luận "A\* cắt được đỉnh" suýt thành sai.
-   Nhóm đổi sang cặp `00 → 04`: Dijkstra chốt 14, A\* chốt 5, cùng chi phí 400.
+   Nhóm đổi sang cặp `00 → 04`: Dijkstra chốt 11, A\* chốt 5, cùng chi phí 400.
 2. **Nhãn luồng bị thiếu ở cạnh không được đẩy.** Ca kiểm thử đối chiếu từng cạnh cho
    thấy cạnh chưa từng nằm trên đường tăng luồng không có nhãn, nên canvas vẽ trọng số
    `0` — vô nghĩa trên mạng luồng. Sửa: ghi nhãn `0/sức chứa` cho mọi cạnh ngay khi

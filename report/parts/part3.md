@@ -203,7 +203,7 @@ và là điều dễ bị hiểu sai nhất:
 
 | Bộ dữ liệu | Cặp đỉnh | Dijkstra | A\* + Euclid | Chi phí |
 |---|---|---:|---:|---:|
-| `grid-consistent` | `00 → 04` | chốt **14** | chốt **5** | 400 (cả hai) |
+| `grid-consistent` | `00 → 04` | chốt **11** | chốt **5** | 400 (cả hai) |
 | `grid-consistent` | `00 → 34` | chốt 20 | chốt 20 | 700 (cả hai) |
 | `small-weighted` | `A → E` | chốt 5 | chốt 5 (h = 0) | 11 (cả hai) |
 
@@ -211,7 +211,7 @@ Hàng thứ hai là điều **phải** nói: A\* **không** luôn chốt ít đ�
 ở hai góc đối diện, mọi đỉnh đều nằm trên một đường đơn điệu nên `f` bằng nhau ở khắp
 nơi và A\* không cắt được gì. Đây là phát hiện của chính nhóm khi kiểm bộ dữ liệu đầu
 tiên (xem Phần V, mục AI), và là lý do báo cáo chỉ phát biểu khẳng định **có điều kiện**:
-*"trên lưới, với cặp đỉnh `00 → 04`, A\* chốt ít hơn Dijkstra 9 đỉnh"* — không phải
+*"trên lưới, với cặp đỉnh `00 → 04`, A\* chốt ít hơn Dijkstra 6 đỉnh"* — không phải
 "trên mọi đồ thị".
 
 Nguyên nhân hình học: với chi phí mỗi cạnh bằng nhau và heuristic Euclid, `f(n) = g(n) + h(n)`

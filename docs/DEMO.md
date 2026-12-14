@@ -40,7 +40,7 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 
 | | Chi phí | Số đỉnh chốt |
 |---|---:|---:|
-| Dijkstra | 400 | 14 |
+| Dijkstra | 400 | 11 |
 | A\* + Euclid | 400 | **5** |
 
 4. Nói rõ điều kiện: *"A\* chỉ cắt được đỉnh khi `w(u,v) ≥ d(u,v)` với mọi cạnh.
