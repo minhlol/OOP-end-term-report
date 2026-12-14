@@ -1,0 +1,305 @@
+# Phần V — Cài đặt, đóng gói và kiểm thử
+
+> Ứng với mục **"Đóng gói (2 điểm)"** — các dòng 17, 18, 19, 20.
+
+## V.1. Cấu trúc dự án và đóng gói
+
+### Cây thư mục
+
+```
+OOP-end-term report/
+├── GraphLab.sln                    # 3 project
+├── global.json                     # ghim SDK 10.0.404, rollForward: disable
+├── src/
+│   ├── GraphLab.Core/              # tầng miền + ứng dụng + lưu trữ (không Avalonia)
+│   │   ├── Model/                  # 15 lớp thực thể + 5 kiểu hỗ trợ
+│   │   ├── Algorithms/             # 3 thuật toán, 2 heuristic, 3 factory
+│   │   ├── Steps/                  # Command + Observer
+│   │   ├── Layout/                 # 3 chiến lược bố trí
+│   │   ├── Persistence/            # IGraphRepository + CSV + JSON
+│   │   ├── Services/               # GraphService (BR9)
+│   │   ├── Error/                  # 3 lớp ngoại lệ
+│   │   └── Util/                   # Fmt
+│   └── GraphLab.App/               # Avalonia: Views, ViewModels, Controls
+│       ├── ViewModels/             # GraphViewModel, ResultViewModel
+│       └── Controls/               # GraphCanvas, PlaybackController
+├── tests/GraphLab.Tests/           # 14 tệp, 75 ca
+├── diagrams/                       # nguồn PlantUML (.puml) — sinh hình bằng script
+├── report/                         # báo cáo Markdown + figures (PNG sinh tự động)
+├── data/graphs/                    # 5 bộ dữ liệu mẫu
+├── scripts/check_evidence.py       # 8 cổng minh chứng
+├── docs/                           # DEMO.md, QA-BANK.md, GIT-WORKFLOW.md, demo/
+└── dist/                           # sản phẩm đóng gói (không commit)
+```
+
+**Kích thước:** 60 tệp `.cs` trong `src/` (2 663 dòng), 14 tệp kiểm thử, 104 tệp được
+theo dõi trong Git.
+
+### Ghim SDK
+
+`global.json`:
+
+```json
+{ "sdk": { "version": "10.0.404", "rollForward": "disable", "allowPrerelease": false } }
+```
+
+Lý do: máy phát triển có **ba** SDK (8.0.416, 10.0.101, 10.0.404). Không ghim thì hai
+máy có thể build bằng SDK khác nhau, sinh `obj/` khác nhau, và lỗi "máy tôi chạy được"
+xuất hiện. `rollForward: disable` biến việc thiếu SDK thành lỗi rõ ràng thay vì âm thầm
+dùng bản khác.
+
+Chọn .NET 10 vì **.NET 8 đã hết hỗ trợ ngày 10/11/2026** — không phải lựa chọn thẩm mỹ.
+Avalonia 12.2.1 khai dependency cho cả `net8.0` và `net10.0`.
+
+### Đóng gói — một tệp chạy được
+
+```powershell
+dotnet publish src\GraphLab.App -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:EnableCompressionInSingleFile=true -o dist
+```
+
+Kết quả: **`dist/GraphLab.App.exe`, 47.5 MB, một tệp duy nhất**, kèm `dist/data/graphs/`.
+
+Ba tính chất đã kiểm:
+
+| Tính chất | Cách kiểm |
+|---|---|
+| Chạy trên máy **không có .NET** | `--self-contained` — runtime nằm trong tệp exe |
+| Chạy từ thư mục **đã copy** sang chỗ khác | Đã copy sang `D:/Temp/` và chạy: mở được, nạp được dữ liệu |
+| **Không** có đường dẫn tuyệt đối | Cổng 6 quét `src/` tìm `C:\`, `D:\`, `/home/` — 0 kết quả |
+
+**Đường dẫn dữ liệu tương đối.** Chương trình tìm dữ liệu mẫu bằng cách đi ngược lên từ thư mục của tệp chạy (hàm dựng
+`MainWindow` gọi bước này) tìm `data/graphs/`. Nếu không thấy, nó mở với đồ thị rỗng
+thay vì lỗi. Nhờ vậy chạy được từ bất kỳ thư mục nào.
+
+Đóng gói có **một tệp thực thi** — điều dòng 17 yêu cầu và là thứ bản WinForms trước
+không làm được (bản đó phải kèm `.dll`).
+
+### Ba bộ dữ liệu có vai trò kiểm chứng
+
+| Tệp | Vai trò | Điều nó chứng minh |
+|---|---|---|
+| `small-weighted.csv` | 5 đỉnh vô hướng | Dijkstra: `A→E = 11` qua `A,C,B,D,E` |
+| `flow-directed.csv` | Mạng CLRS Hình 26.1 | Ford–Fulkerson: luồng cực đại **23**, min-cut **23** |
+| `grid-consistent.csv` | Lưới 5×4, `w ≥ d` | A\* hợp lệ; cặp `00→04`: Dijkstra chốt 14, A\* chốt 5 |
+| `grid-inconsistent.csv` | Lưới, `w < d` | BR7 **từ chối**, không tự thay bằng `h = 0` |
+| `malformed.csv` | Dòng 5 sai | BR8 báo **đúng số dòng** |
+
+Bộ `grid-inconsistent` không thừa: nếu thiếu nó, BR7 chỉ tồn tại trong báo cáo mà không
+có bằng chứng chạy được rằng nó **thực thi**.
+
+## V.2. Giao diện và hình ảnh
+
+![Hình H8a — Dijkstra trên small-weighted, kết quả A→E = 11](../figures/ui-dijkstra.png){width=82%}
+
+*Hình H8a — Dijkstra trên `small-weighted`, bước kết quả: A→E = 11.*
+
+Đỉnh đã chốt tô xanh, đường kết quả nối nét đứt.
+
+![Hình H8b — Ford–Fulkerson trên flow-directed, luồng cực đại 23](../figures/ui-ford-fulkerson.png){width=82%}
+
+*Hình H8b — Ford–Fulkerson trên `flow-directed`: luồng cực đại 23.*
+
+Nhãn cạnh dạng `luồng/sức chứa`.
+
+![Hình H8c — A\* + Euclid trên grid-consistent, cặp 00→04](../figures/ui-astar.png){width=82%}
+
+*Hình H8c — A\* + Euclid trên `grid-consistent`, cặp `00 → 04`: chốt 5 đỉnh.*
+
+A\* chốt **5** đỉnh.
+
+![Hình H8d — Dijkstra trên cùng lưới và cùng cặp đỉnh](../figures/ui-dijkstra-grid.png){width=82%}
+
+*Hình H8d — Dijkstra trên cùng lưới và cùng cặp đỉnh: chốt 14 đỉnh.*
+
+Dijkstra chốt **14** đỉnh trên cùng đồ thị: cùng chi phí 400, khác số đỉnh chốt. Bốn ảnh
+được sinh lại bằng `--render`, không chụp màn hình tay.
+
+**Ảnh được sinh bằng lệnh, không chụp màn hình.** Điểm vào `Program` có nhánh:
+
+```
+GraphLab.App.exe --render <out.png> [graph.csv] [algorithm] [phân_đoạn] [nguồn] [đích]
+```
+
+Nhánh này gọi **đúng** `GraphViewModel.Run()` rồi `GraphCanvas.Render()` vào một
+`RenderTargetBitmap` — không có đường tắt riêng cho báo cáo. Nhờ vậy:
+
+- Ảnh trong báo cáo luôn khớp chương trình đang nộp.
+- Sinh lại được sau mỗi lần sửa mã, không phải chụp tay lại.
+- Test được cả phần vẽ mà không cần mở cửa sổ.
+
+Giao diện chính gồm: menu Tệp/Trợ giúp, thanh công cụ (thuật toán, heuristic, nguồn, đích,
+bố trí, Chạy, Bước trước, Bước sau, Phát), canvas, panel kết quả (bước, tóm tắt, số đo,
+thanh tua), thanh trạng thái.
+
+## V.3. Kiểm thử
+
+### Số liệu lấy từ `.trx`, không đếm tay
+
+```powershell
+dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
+# Passed! - Failed: 0, Passed: 75, Skipped: 0, Total: 75
+```
+
+Cổng 3 của `check_evidence.py` đọc **tệp `.trx`** (không đếm `[Fact]` trong mã) và lấy
+thuộc tính `Owner` từ mỗi ca. Lý do: một `[Theory]` có 4 dòng `InlineData` là **4 ca thực
+thi**, và đếm `[Fact]` sẽ báo sai.
+
+Kết quả hiện tại: **75 ca, 0 thất bại — Minh 39, Hùng 36.**
+
+### Phân bố theo mô-đun
+
+| Người | Tệp | Ca |
+|---|---|---:|
+| **Minh** | `GraphInvariantsTests` (6), `EdgeHierarchyTests` (6), `ResidualNetworkTests` (3), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (4), `JsonRepositoryTests` (3), `StepRecorderTests` (11), `GraphServiceTests` (4) | **39** |
+| **Hùng** | `DijkstraTests` (6), `AStarTests` (7), `FordFulkersonTests` (7), `AlgorithmFactoryTests` (4), `LayoutTests` (6), `GridLayoutTests` (4) | **36** |
+
+Hai người đều vượt mục tiêu 14 ca/người.
+
+### Mười ca tiêu biểu (đầu vào → kỳ vọng → kết quả)
+
+| Ca | Đầu vào | Kỳ vọng | Kết quả |
+|---|---|---|---|
+| `Dijkstra_FindsExpectedCostOnSmallWeighted` | `small-weighted`, `A→E` | chi phí 11, đường `A,C,B,D,E` | ĐẠT |
+| `Dijkstra_DiscardsStaleQueueEntry_WhenVertexImprovesAfterInsertion` | đồ thị 4 đỉnh, `a→b=10` và `a→c→b=2` | chốt 4, lấy khỏi hàng đợi 5 (1 mục cũ bị bỏ) | ĐẠT |
+| `AStar_SettlesFewerVerticesThanDijkstra` | `grid-consistent`, `00→04` | A\* chốt ít hơn Dijkstra | ĐẠT (5 so với 14) |
+| `BR07_EuclideanHeuristicRejectsInconsistentGeometry` | `grid-inconsistent` | ném `ValidationException` mã BR7 | ĐẠT |
+| `BR07_RejectionHappensBeforeAnyStepIsRecorded` | như trên | `recorder.Count == 0` | ĐẠT |
+| `FordFulkerson_ComputesMaxFlow23OnClrsNetwork` | `flow-directed` | luồng 23 **và** min-cut 23 | ĐẠT |
+| `FordFulkerson_FlowConservation_HoldsOnEveryEdgeLabel` | `flow-directed` | mọi nhãn `0 ≤ f ≤ c`; `Σf(s→·) = Σf(·→t) = 23` | ĐẠT |
+| `BR08_MalformedWeightReportsLineNumber` | `malformed.csv` | `Issues[0].Line == 5` | ĐẠT |
+| `BR09_FailedLoadKeepsPreviousGraphIntact` | nạp tốt rồi nạp tệp lỗi | `Current` **vẫn là** đồ thị cũ (so sánh tham chiếu) | ĐẠT |
+| `BR10_FlowStep_UndoRestoresResidualCapacity` | đẩy luồng rồi `StepBack` | sức chứa dư trở về giá trị trước | ĐẠT |
+
+### Cách kiểm những thứ khó kiểm
+
+| Thứ khó | Cách làm |
+|---|---|
+| "Timeline và trạng thái không lệch nhau" | `SeekTo(0)` rồi kiểm trạng thái rỗng, `SeekTo(Count)` rồi kiểm trạng thái cuối — đi cả hai chiều |
+| "Undo không trôi sau nhiều lần tua" | `Apply`/`Undo` **ghi lại giá trị**, không tính ngược — nên không có sai số tích luỹ để test |
+| "Đổi bố trí không đổi kết quả" | `ChoosingALayoutDoesNotChangeTheAlgorithmResult` so đường đi và chi phí giữa hai lần chạy |
+| "Core không phụ thuộc giao diện" | 75 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
+
+**Điều bộ kiểm thử không chứng minh:** rằng các ca kiểm thử có ý nghĩa. Một ca chỉ gọi
+thư viện khẳng định với điều kiện luôn đúng cũng "đạt". Nhóm giới hạn rủi ro này bằng cách mỗi ca phải kiểm một
+**giá trị cụ thể** (11, 23, 400, dòng 5) chứ không chỉ kiểm "không ném ngoại lệ".
+
+## V.4. Xử lý ngoại lệ và cấu hình
+
+### Ba lớp ngoại lệ
+
+| Lớp | Khi nào ném | Bắt ở đâu |
+|---|---|---|
+| `GraphLabException` (cơ sở) | — | — |
+| `ValidationException` | Dữ liệu vi phạm BR1–BR7, BR10 | `GraphViewModel.Run` (hiện `StatusText`), `MainWindow.OnOpen` |
+| `GraphFormatException` | Tệp không tồn tại, sai cú pháp JSON, thiếu header CSV | `MainWindow.OnOpen` |
+
+`ValidationException` mang theo `IReadOnlyList<ValidationIssue>`; mỗi issue có `Message`
+và `Line` (nullable). Nhờ vậy tầng giao diện hiển thị được **nhiều** lỗi cùng lúc với số
+dòng, thay vì chỉ lỗi đầu tiên.
+
+### Chiến lược bắt ngoại lệ
+
+| Ranh giới | Chiến lược | Lý do |
+|---|---|---|
+| Repository | **Ném** `ValidationException` / `GraphFormatException` | Tầng này biết chính xác chỗ sai nhưng không biết cách hiển thị |
+| `GraphService.Load` | **Không bắt** — để ngoại lệ đi qua | Bắt ở đây sẽ phải quyết định "đồ thị cũ giữ hay bỏ", mà đó là BR9: không có phép gán thì không cần bắt |
+| `GraphViewModel.Run` | Bắt `GraphLabException` và `ArgumentException`, đặt `StatusText` | Đây là biên giữa nghiệp vụ và giao diện |
+| `MainWindow` | Bắt `Exception` cho I/O, hiện thông điệp | Lỗi hệ điều hành (quyền ghi) không phải lỗi nghiệp vụ |
+
+**Không có `catch` rỗng nào trong mã nguồn.** Kiểm bằng cách đọc: 6 khối `catch`, tất cả
+đều hoặc đặt `StatusText`, hoặc chuyển thành kiểu ngoại lệ khác có thông điệp.
+
+### Cấu hình
+
+Dự án **không** có tệp cấu hình bên ngoài. Lý do và hệ quả:
+
+| Thứ thường nằm trong config | Ở dự án này |
+|---|---|
+| Đường dẫn dữ liệu | Tính tương đối từ thư mục tệp chạy (`MainWindow` đi ngược lên tìm `data/graphs/`), không hard-code |
+| Khoá API, chuỗi kết nối | Không có (không có mạng, không có CSDL) |
+| Tham số thuật toán | Người dùng chọn trên giao diện, không phải hằng số trong file |
+| Nhịp phát lại | Hằng số 350 ms trong `PlaybackController` — đổi thì sửa một chỗ |
+
+**Đây là quyết định có chủ ý, không phải thiếu sót.** Thêm `appsettings.json` cho bốn
+giá trị không ai đổi sẽ tạo thêm một bề mặt lỗi (tệp thiếu, JSON sai) mà không giải
+quyết vấn đề nào. Hoá ra điều dòng 19 thực sự cần là **"không gán cứng đường dẫn"** —
+và điều đó được kiểm bằng cổng 6.
+
+Nếu bị hỏi "sao không có file cấu hình?", câu trả lời: *"Cấu hình dùng để tách thứ thay
+đổi theo môi trường. Ở đây chỉ có một thứ như vậy là đường dẫn dữ liệu, và nó đã được
+tính tương đối. Thêm tệp cấu hình cho hằng số không đổi là tăng bề mặt lỗi."*
+
+## V.5. Quản lý mã nguồn
+
+### Quy ước
+
+- Nhánh chính `master`; nhánh tính năng `feature/<việc>`; hợp nhất bằng `--no-ff` để
+  lịch sử giữ được nhánh.
+- Thông điệp: `type(scope): mô tả` — `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
+- Trước khi commit: `dotnet build` xanh và `dotnet test` xanh.
+
+### Ba lỗi thật đã sửa (có ca kiểm thử hồi quy)
+
+| Lỗi | Triệu chứng | Nguyên nhân | Ca kiểm thử |
+|---|---|---|---|
+| Bộ dữ liệu A\* không chứng minh gì | A\* chốt đúng 20 đỉnh như Dijkstra, chênh lệch 0 | nguồn/đích ở hai góc đối diện ⇒ mọi đỉnh nằm trên đường đơn điệu | `AStar_SettlesFewerVerticesThanDijkstra` |
+| Nhãn luồng thiếu ở cạnh không được đẩy | Canvas vẽ trọng số `0` trên mạng luồng | chỉ cập nhật nhãn cho cạnh nằm trên đường tăng luồng | `FordFulkerson_FlowConservation_HoldsOnEveryEdgeLabel` |
+| Bố trí phân tầng lật ngược | Nguồn (mức 0) vẽ ở đáy | nhầm chiều trục y | `LayeredPutsSourceAboveItsNeighbours` |
+
+Mỗi lỗi đều có ca kiểm thử **sẽ đỏ nếu lỗi quay lại** — đó là điều kiện để gọi là "đã
+sửa" chứ không phải "đã vá".
+
+### Phân công theo mô-đun
+
+| Mảng | Minh | Hùng |
+|---|---|---|
+| Mã nguồn | `Model`, `Steps`, `Persistence`, `Services`, `Error`, `Util` | `Algorithms`, `Layout`, `App` (View, ViewModel, Control) |
+| Kiểm thử | 39 ca | 36 ca |
+| Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
+| Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
+
+Số commit hiện tại chưa phản ánh đúng phân công này (xem V.6) — nhóm ghi nhận trung thực
+và có kế hoạch bổ sung.
+
+## V.6. Kết luận và hạn chế
+
+### Đối chiếu mục tiêu ban đầu
+
+| Mục tiêu | Kết quả | Bằng chứng |
+|---|---|---|
+| Cài đặt đúng ba thuật toán | Đạt | 75 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
+| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 75 ca chạy không khởi tạo Avalonia |
+| Timeline tua lui/phát lại được, có giải thích | Đạt | Command + Observer; 11 ca cho `StepRecorder` |
+| Đóng gói chạy được trên máy khác | Đạt | Một tệp exe 47.5 MB, chạy từ thư mục copy, không cần .NET |
+| Tám use case | Đạt | Bảng đặc tả I.3; cổng 1 kiểm điểm vào code |
+
+### Hạn chế đã biết
+
+1. **Không hỗ trợ cạnh song song giữa cùng một cặp đỉnh có thứ tự.** Id cạnh được sinh
+   tự động dạng `<from>-><to>`, nên hai cạnh cùng cặp sinh id trùng và bị BR2 từ chối.
+   (Id đỉnh vì thế bị cấm chứa `->` và `,` để id cạnh luôn đọc ngược được duy nhất.)
+   Khắc phục sẽ cần id cạnh tường minh trong tệp — thay đổi định dạng dữ liệu, ngoài
+   phạm vi.
+2. **Chỉ ba thuật toán.** Bellman–Ford (có cạnh âm) và Dijkstra có ràng buộc không có.
+   Thêm được mà không sửa gì khác (xem III.4) nhưng ngoài phạm vi đề tài.
+3. **A\* chỉ tối ưu khi BR7 thoả.** Hình học không nhất quán thì hệ thống **từ chối**
+   chứ không tự thay bằng `h = 0`; nếu người dùng chọn tường minh `ZeroHeuristic` thì A\*
+   suy biến thành Dijkstra và **không** cắt được đỉnh.
+4. **Không có đồ thị động.** Thêm/xoá đỉnh khi đang chạy sẽ buộc mỗi bước phải mô tả cả
+   thay đổi cấu trúc, không chỉ thay đổi trạng thái — thay đổi bản chất timeline.
+5. **Lỗi `Undo()` không tự báo.** Nếu một bước hoàn tác sai, chương trình chỉ tua sai chứ
+   không ném ngoại lệ. `FlowStateStep` có kiểm trạng thái trước/sau nên bắt được trường
+   hợp lệch, nhưng các bước chỉ đổi hiển thị thì không. Đây là giá phải trả của thiết kế
+   "timeline là bản ghi".
+6. **Số commit chưa cân.** Lịch sử Git hiện có ít commit hơn phân công thực tế; nhóm ghi
+   rõ để không trình bày sai số liệu.
+
+### Hướng phát triển
+
+1. Bellman–Ford để minh hoạ giới hạn của Dijkstra với cạnh âm.
+2. Bố trí force-directed cho đồ thị không có toạ độ.
+3. Lưu timeline ra JSON để phát lại trên trình duyệt.
+4. So sánh hai thuật toán song song trên cùng canvas.
+5. Ảo hoá canvas cho đồ thị lớn (hiện tại vẽ toàn bộ mỗi khung).
