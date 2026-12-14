@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="undo-seek" name="undo-seek">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p_User" value="Người dùng" style="shape=umlActor;verticalLabelPosition=top;verticalAlign=bottom;html=1;fillColor=#FFFFFF;strokeColor=#4B83B8;fontColor=#1F2A36;" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_MW" value="MainWindow" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_PLAY" value="PlaybackController" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_VM" value="GraphViewModel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="690" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_REC" value="StepRecorder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_STEP" value="IGraphStep" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_OBS" value="IStepObserver" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_CV" value="GraphCanvas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Tua một bước lùi&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3EDF7;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;arcSize=30;" vertex="1" parent="1">
+          <mxGeometry x="30" y="136" width="1690" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" value="BR10: bước tự giữ dữ liệu &amp;quot;before&amp;quot; của đúng&lt;br&gt;phần tử nó đổi; không suy ra phép ngược." style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D9BF6E;fontColor=#1F2A36;fontSize=11;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="372" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v5" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Kéo thanh tua tới chỉ số bất kỳ&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3EDF7;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;arcSize=30;" vertex="1" parent="1">
+          <mxGeometry x="30" y="586" width="1690" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v6" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Phát lại&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3EDF7;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;arcSize=30;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1062" width="1690" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v7" value="Đồng hồ thuộc tầng View; logic timeline vẫn&lt;br&gt;nằm ở StepRecorder trong Core." style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D9BF6E;fontColor=#1F2A36;fontSize=11;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="585" y="1656" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b_User" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="134" y="1758" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_User" target="b_User">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_MW" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="344" y="1758" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_MW" target="b_MW">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_PLAY" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="554" y="1758" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_PLAY" target="b_PLAY">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_VM" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="764" y="1758" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_VM" target="b_VM">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_REC" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="974" y="1758" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_REC" target="b_REC">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_STEP" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="1184" y="1758" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_STEP" target="b_STEP">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_OBS" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="1394" y="1758" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_OBS" target="b_OBS">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_CV" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="1604" y="1758" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_CV" target="b_CV">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="v16" value="Cursor &amp;gt; index" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="760" width="1690" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="v17" value="Cursor &amp;lt; index" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="854" width="1690" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="v18" value="mỗi nhịp đồng hồ (≈350 ms) cho tới khi hết bước" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1236" width="1690" height="308" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="1. bấm &amp;quot;◀ Bước trước&amp;quot;" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_User" target="p_MW">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="135" y="228" /><mxPoint x="345" y="228" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="2. StepBack()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_MW" target="p_VM">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="345" y="272" /><mxPoint x="765" y="272" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e21" value="3. StepBack()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_VM" target="p_REC">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="765" y="316" /><mxPoint x="975" y="316" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e22" value="4. Undo()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_REC" target="p_STEP">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="975" y="360" /><mxPoint x="1185" y="360" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e23" value="5. OnTimelineChanged(Snapshot())" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_REC" target="p_OBS">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="975" y="478" /><mxPoint x="1395" y="478" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e24" value="6. InvalidateVisual()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_OBS" target="p_CV">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1395" y="522" /><mxPoint x="1605" y="522" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e25" value="7. SyncSlider()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="345" y="566" as="sourcePoint" /><mxPoint x="345" y="592" as="targetPoint" /><Array as="points"><mxPoint x="445" y="566" /><mxPoint x="445" y="592" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e26" value="8. kéo TimelineSlider" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_User" target="p_MW">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="135" y="678" /><mxPoint x="345" y="678" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e27" value="9. Seek(index)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_MW" target="p_VM">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="345" y="722" /><mxPoint x="765" y="722" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e28" value="10. SeekTo(index)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_VM" target="p_REC">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="765" y="766" /><mxPoint x="975" y="766" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e29" value="11. Undo()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_REC" target="p_STEP">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="975" y="844" /><mxPoint x="1185" y="844" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e30" value="12. Apply()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_REC" target="p_STEP">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="975" y="938" /><mxPoint x="1185" y="938" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e31" value="13. OnTimelineChanged(Snapshot())" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_REC" target="p_OBS">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="975" y="998" /><mxPoint x="1395" y="998" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e32" value="14. InvalidateVisual()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_OBS" target="p_CV">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1395" y="1042" /><mxPoint x="1605" y="1042" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e33" value="15. bấm &amp;quot;Phát&amp;quot;" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_User" target="p_MW">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="135" y="1154" /><mxPoint x="345" y="1154" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e34" value="16. TogglePlay()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_MW" target="p_VM">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="345" y="1198" /><mxPoint x="765" y="1198" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e35" value="17. Start(VM.Advance)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_MW" target="p_PLAY">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="345" y="1242" /><mxPoint x="555" y="1242" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e36" value="18. Advance()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_PLAY" target="p_VM">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="555" y="1320" /><mxPoint x="765" y="1320" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e37" value="19. StepForward()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_VM" target="p_REC">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="765" y="1364" /><mxPoint x="975" y="1364" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e38" value="20. Apply()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_REC" target="p_STEP">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="975" y="1408" /><mxPoint x="1185" y="1408" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e39" value="21. OnTimelineChanged(Snapshot())" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_REC" target="p_OBS">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="975" y="1452" /><mxPoint x="1395" y="1452" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e40" value="22. InvalidateVisual()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_OBS" target="p_CV">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1395" y="1496" /><mxPoint x="1605" y="1496" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e41" value="23. true / false" style="html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_VM" target="p_PLAY">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="765" y="1540" /><mxPoint x="555" y="1540" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e42" value="24. Finished" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_PLAY" target="p_MW">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="555" y="1600" /><mxPoint x="345" y="1600" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e43" value="25. TogglePlay()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_MW" target="p_VM">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="345" y="1644" /><mxPoint x="765" y="1644" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

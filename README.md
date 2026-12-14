@@ -48,6 +48,15 @@ powershell -ExecutionPolicy Bypass -File scripts\render-figures.ps1 -PlantUmlJar
 Ảnh giao diện do chính chương trình render ở tỉ lệ 2 (`--scale 2`, ra 1800×1200) để in A4
 không bị mờ; sơ đồ PlantUML dùng chung bảng màu trong `diagrams/graphlab-style.iuml`.
 
+Muốn sửa sơ đồ bằng chuột thay vì bằng mã thì mở bản chép trong `diagrams/drawio/` bằng
+diagrams.net (hoặc `draw.io.exe`). Bản chép sinh lại từ `.puml`:
+
+```powershell
+python scripts\puml-to-drawio.py
+```
+
+Tệp `.puml` vẫn là nguồn gốc; sửa trong `.drawio` thì báo cáo không tự đổi theo.
+
 ## Cấu trúc
 
 | Thư mục | Nội dung |
@@ -57,9 +66,11 @@ không bị mờ; sơ đồ PlantUML dùng chung bảng màu trong `diagrams/gra
 | `tests/GraphLab.Tests/` | 112 ca kiểm thử, chia 65 (Minh) / 47 (Hùng) |
 | `data/graphs/` | 11 bộ dữ liệu mẫu (đường đi, luồng, lưới nhất quán/không, tệp lỗi, cạnh âm, cạnh song song, thiếu toạ độ, không liên thông, lưới 6×6) |
 | `diagrams/` | Nguồn PlantUML của mọi hình trong báo cáo; `graphlab-style.iuml` là bảng màu dùng chung |
+| `diagrams/drawio/` | Bản chép `.drawio` của 7 sơ đồ, mở và sửa tay bằng diagrams.net |
 | `report/` | Báo cáo Markdown, `figures/`, và script ghép/xuất `.docx` |
 | `scripts/check_evidence.py` | Tám cổng kiểm minh chứng (điểm vào code, BR, `.trx`, sơ đồ lớp, ranh giới tầng, đường dẫn, Git, hình) |
 | `scripts/render-figures.ps1` | Sinh lại 7 sơ đồ và 7 ảnh giao diện trong `report/figures/` từ nguồn |
+| `scripts/puml-to-drawio.py` | Chép 7 sơ đồ `.puml` sang `diagrams/drawio/*.drawio` để sửa tay |
 | `docs/` | `DEMO.md` (kịch bản 10 phút), `QA-BANK.md` (40 câu vấn đáp), `GIT-WORKFLOW.md` |
 
 ## Định dạng dữ liệu (CSV)

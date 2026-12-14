@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="ford-fulkerson" name="ford-fulkerson">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p_VM" value="GraphViewModel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_AF" value="AlgorithmFactory" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_FF" value="FordFulkersonAlgorithm" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_P" value="AlgorithmParameters" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="690" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_G" value="Graph" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_RN" value="ResidualNetwork" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="p_REC" value="StepRecorder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE9F6;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="40" width="150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" value="BR5: một vị từ duy nhất — đồ thị có hướng&lt;br&gt;và mọi cạnh đều là FlowEdge. Kiểm sớm ở tham số,&lt;br&gt;kiểm lại ở hàm dựng mạng thặng dư." style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D9BF6E;fontColor=#1F2A36;fontSize=11;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="392" width="240" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" value="Mạng thặng dư dựng mới cho mỗi lần chạy:&lt;br&gt;đồ thị đã nạp không bị sửa, nên chạy lại&lt;br&gt;Dijkstra/A* trên cùng đồ thị vẫn đúng." style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D9BF6E;fontColor=#1F2A36;fontSize=11;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="528" width="240" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="v5" value="Bước khởi tạo để cạnh luôn có nhãn &amp;quot;luồng/sức chứa&amp;quot;;&lt;br&gt;thiếu bước này cạnh chưa đẩy luồng sẽ hiện trọng số." style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D9BF6E;fontColor=#1F2A36;fontSize=11;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="585" y="664" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v6" value="DFS trên các cung còn sức chứa dư dương." style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D9BF6E;fontColor=#1F2A36;fontSize=11;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="585" y="816" width="240" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v7" value="Xét cả cung ngược: đẩy trên cung ngược là huỷ luồng&lt;br&gt;của cạnh gốc, nên nhãn cạnh đó cũng phải cập nhật." style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D9BF6E;fontColor=#1F2A36;fontSize=11;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="585" y="1048" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v8" value="Lát cắt cực tiểu = các cạnh gốc đi từ phía còn&lt;br&gt;tới được nguồn trên mạng thặng dư cuối sang phía kia." style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#D9BF6E;fontColor=#1F2A36;fontSize=11;align=left;spacingLeft=6;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="585" y="1270" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b_VM" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="134" y="1460" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_VM" target="b_VM">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_AF" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="344" y="1460" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_AF" target="b_AF">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_FF" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="554" y="1460" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_FF" target="b_FF">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_P" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="764" y="1460" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_P" target="b_P">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_G" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="974" y="1460" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_G" target="b_G">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_RN" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="1184" y="1460" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_RN" target="b_RN">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="b_REC" value="" style="text;html=1;opacity=0;" vertex="1" parent="1">
+          <mxGeometry x="1394" y="1460" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#8FA6BD;" edge="1" parent="1" source="p_REC" target="b_REC">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="v16" value="tới khi không còn đường tăng luồng" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#4B83B8;fontColor=#1F2A36;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="720" width="1480" height="438" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="1. Create(&amp;quot;ford-fulkerson&amp;quot;)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_VM" target="p_AF">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="135" y="160" /><mxPoint x="345" y="160" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="2. IGraphAlgorithm" style="html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_AF" target="p_VM">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="345" y="204" /><mxPoint x="135" y="204" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e19" value="3. Solve(graph, parameters, recorder)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_VM" target="p_FF">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="135" y="248" /><mxPoint x="555" y="248" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="4. Validate()" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_FF" target="p_G">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="555" y="292" /><mxPoint x="975" y="292" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e21" value="5. ValidateFor(graph, FordFulkerson)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_FF" target="p_P">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="555" y="336" /><mxPoint x="765" y="336" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e22" value="6. EnsureFlowCapable(graph)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_P" target="p_RN">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="765" y="380" /><mxPoint x="1185" y="380" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e23" value="7. From(graph)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_FF" target="p_RN">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="555" y="516" /><mxPoint x="1185" y="516" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e24" value="8. Record(EdgeStateStep(&amp;quot;0/capacity&amp;quot;, ...)) cho mọi cạnh" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_FF" target="p_REC">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="555" y="652" /><mxPoint x="1395" y="652" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e25" value="9. FindAugmentingPath(outgoing, source, sink)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="555" y="804" as="sourcePoint" /><mxPoint x="555" y="830" as="targetPoint" /><Array as="points"><mxPoint x="655" y="804" /><mxPoint x="655" y="830" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e26" value="10. BuildChanges(path, bottleneck)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="555" y="904" as="sourcePoint" /><mxPoint x="555" y="930" as="targetPoint" /><Array as="points"><mxPoint x="655" y="904" /><mxPoint x="655" y="930" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e27" value="11. Record(new FlowStateStep(changes))" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_FF" target="p_REC">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="555" y="948" /><mxPoint x="1395" y="948" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e28" value="12. Record(new MetricUpdateStep(&amp;quot;Luồng&amp;quot;, before, after))" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_FF" target="p_REC">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="555" y="992" /><mxPoint x="1395" y="992" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e29" value="13. ShowFlowOnEdges(graph, network, path, recorder)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="555" y="1036" as="sourcePoint" /><mxPoint x="555" y="1062" as="targetPoint" /><Array as="points"><mxPoint x="655" y="1036" /><mxPoint x="655" y="1062" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e30" value="14. Record(EdgeStateStep(&amp;quot;used/capacity&amp;quot;, ...))" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_FF" target="p_REC">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="555" y="1154" /><mxPoint x="1395" y="1154" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e31" value="15. ComputeMinCut(graph, outgoing, source)" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="555" y="1214" as="sourcePoint" /><mxPoint x="555" y="1240" as="targetPoint" /><Array as="points"><mxPoint x="655" y="1214" /><mxPoint x="655" y="1240" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e32" value="16. Record(new MetricUpdateStep(&amp;quot;Min-cut&amp;quot;, ..., cut.Capacity))" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_FF" target="p_REC">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="555" y="1258" /><mxPoint x="1395" y="1258" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e33" value="17. MaxFlowRun(totalFlow, augmentations, cut)" style="html=1;endArrow=open;endFill=0;dashed=1;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" edge="1" parent="1" source="p_FF" target="p_VM">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="555" y="1376" /><mxPoint x="135" y="1376" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e34" value="18. StatusText = run.Summary" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#45566A;fontColor=#1F2A36;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="135" y="1420" as="sourcePoint" /><mxPoint x="135" y="1446" as="targetPoint" /><Array as="points"><mxPoint x="235" y="1420" /><mxPoint x="235" y="1446" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
