@@ -374,8 +374,8 @@ cả `CurrentIndex`. Cùng chỗ đó lộ thêm lỗi thứ hai: phát hết b�
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
-Trên `master` tại HEAD, lịch sử có **68 commit** (không tính merge): `minhlol` 58 và
-`Đoàn Việt Hùng` 10 — cổng 7 đạt (Phụ lục E.3).
+Trên `master`, tính đến commit sửa lỗi thanh tua (`60a34b4`), lịch sử có **68 commit** (không
+tính merge): `minhlol` 58 và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Phụ lục E.3).
 
 ## V.6. Kết luận và hạn chế
 
