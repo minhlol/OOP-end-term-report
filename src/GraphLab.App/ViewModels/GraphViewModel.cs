@@ -125,16 +125,21 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
         }
     }
 
+    /// <summary>
+    /// Nguồn và đích. Không cho nhận <c>null</c>: combo box ghi null ngược lại mỗi khi danh
+    /// sách đỉnh đổi và lựa chọn cũ không còn trong danh sách — nếu để lọt thì BR6 báo
+    /// "đỉnh nguồn '' không có trong đồ thị" ngay sau khi vừa nạp đồ thị mới.
+    /// </summary>
     public string SourceId
     {
         get => _sourceId;
-        set => SetProperty(ref _sourceId, value);
+        set => SetProperty(ref _sourceId, value ?? string.Empty);
     }
 
     public string TargetId
     {
         get => _targetId;
-        set => SetProperty(ref _targetId, value);
+        set => SetProperty(ref _targetId, value ?? string.Empty);
     }
 
     /// <summary>UC4: chạy thuật toán đang chọn trên đồ thị đang mở.</summary>
@@ -192,9 +197,13 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
         _graph = graph ?? throw new ArgumentNullException(nameof(graph));
         Recorder.Clear();
         ApplyLayout();
-        PickDefaultEndpoints();
+
+        // Thứ tự quan trọng: phải báo đổi danh sách đỉnh TRƯỚC khi chọn nguồn/đích mặc định.
+        // Nếu không, lúc chọn thì combo vẫn giữ danh sách đỉnh cũ, không có id mới ⇒ combo
+        // xoá lựa chọn và ghi null ngược vào SourceId/TargetId, rồi Chạy báo BR6.
         OnPropertyChanged(nameof(VertexIds));
         OnPropertyChanged(nameof(Graph));
+        PickDefaultEndpoints();
     }
 
     /// <summary>UC7: đổi kiểu bố trí — không được đổi kết quả thuật toán.</summary>
