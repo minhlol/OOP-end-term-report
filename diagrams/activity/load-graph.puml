@@ -2,8 +2,7 @@
 ' Khớp mã nguồn: CsvGraphRepository.Load gom ValidationIssue rồi ném một lần;
 '                GraphService.Load chỉ gán Current sau khi phân tích xong.
 @startuml
-skinparam shadowing false
-skinparam activityDiamondBackgroundColor #F7F7F7
+!include ../graphlab-style.iuml
 
 start
 :Người dùng chọn tệp;

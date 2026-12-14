@@ -1,4 +1,4 @@
-﻿' GraphLab — H6: Ford–Fulkerson trên mạng thặng dư (nhóm 69)
+' GraphLab — H6: Ford–Fulkerson trên mạng thặng dư (nhóm 69)
 ' Thứ tự dưới đây khớp mã nguồn đã commit:
 '   src/GraphLab.App/ViewModels/GraphViewModel.cs      → Run
 '   src/GraphLab.Core/Algorithms/AlgorithmFactory.cs   → Create
@@ -8,7 +8,7 @@
 '   src/GraphLab.Core/Model/AlgorithmParameters.cs     → ValidateFor (gọi EnsureFlowCapable, BR5)
 '   src/GraphLab.Core/Steps/StepRecorder.cs            → Record
 @startuml
-skinparam shadowing false
+!include ../graphlab-style.iuml
 skinparam sequenceMessageAlign center
 autonumber
 

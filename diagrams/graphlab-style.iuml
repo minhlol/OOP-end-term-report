@@ -1,0 +1,64 @@
+' Bảng màu và cỡ chữ dùng chung cho mọi sơ đồ PlantUML của báo cáo.
+' Tông lấy từ chính giao diện ứng dụng (viền #DCE3EA, nền #F7F9FB, màu nhấn #1F6FB2)
+' để hình vẽ và ảnh giao diện cùng một bộ màu.
+' Chèn vào mỗi tệp .puml bằng: !include graphlab-style.iuml
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam ArrowColor #45566A
+skinparam ArrowFontColor #1F2A36
+skinparam ArrowFontSize 12
+skinparam NoteBackgroundColor #FFF8E1
+skinparam NoteBorderColor #D9BF6E
+skinparam NoteFontColor #3D3200
+skinparam NoteFontSize 12
+
+' Sơ đồ lớp
+skinparam ClassBackgroundColor #F7F9FB
+skinparam ClassBorderColor #8FA6BD
+skinparam ClassFontColor #1F2A36
+skinparam ClassFontSize 13
+skinparam ClassAttributeFontColor #24303D
+skinparam ClassAttributeFontSize 12
+skinparam ClassStereotypeFontColor #45566A
+skinparam ClassStereotypeFontSize 11
+skinparam PackageBackgroundColor #FFFFFF
+skinparam PackageBorderColor #B4C4D4
+skinparam PackageFontColor #1F2A36
+skinparam PackageFontSize 15
+
+' Sơ đồ tuần tự
+skinparam SequenceLifeLineBackgroundColor #F7F9FB
+skinparam SequenceLifeLineBorderColor #8FA6BD
+skinparam SequenceParticipantBackgroundColor #DCE9F6
+skinparam SequenceParticipantBorderColor #6E93B8
+skinparam SequenceParticipantFontColor #1F2A36
+skinparam SequenceParticipantFontSize 13
+skinparam SequenceGroupBackgroundColor #F1F6FB
+skinparam SequenceGroupBorderColor #8FA6BD
+skinparam SequenceGroupFontColor #1F2A36
+skinparam SequenceGroupBodyBackgroundColor #F1F6FB
+skinparam SequenceArrowColor #45566A
+skinparam SequenceArrowFontColor #1F2A36
+
+' Use case, hoạt động, thành phần
+skinparam UsecaseBackgroundColor #E3EDF7
+skinparam UsecaseBorderColor #4B83B8
+skinparam UsecaseFontColor #1F2A36
+skinparam UsecaseFontSize 13
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorBorderColor #4B83B8
+skinparam ActorFontColor #1F2A36
+skinparam RectangleBackgroundColor #FFFFFF
+skinparam RectangleBorderColor #8FA6BD
+skinparam ActivityBackgroundColor #E3EDF7
+skinparam ActivityBorderColor #4B83B8
+skinparam ActivityFontColor #1F2A36
+skinparam ActivityDiamondBackgroundColor #F7F9FB
+skinparam ActivityDiamondBorderColor #4B83B8
+skinparam ActivityStartColor #1F6FB2
+skinparam ActivityEndColor #1F6FB2
+skinparam ComponentBackgroundColor #E3EDF7
+skinparam ComponentBorderColor #4B83B8
+skinparam ComponentFontColor #1F2A36

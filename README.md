@@ -39,11 +39,14 @@ dotnet publish src\GraphLab.App -c Release -r win-x64 --self-contained true `
   -p:EnableCompressionInSingleFile=true -o dist
 ```
 
-Sinh hình cho báo cáo bằng dòng lệnh (không chụp màn hình tay):
+Sinh toàn bộ hình cho báo cáo bằng một lệnh (không chụp màn hình tay):
 
 ```powershell
-.\dist\GraphLab.App.exe --render out.png small-weighted.csv dijkstra 0.5 A E
+powershell -ExecutionPolicy Bypass -File scripts\render-figures.ps1 -PlantUmlJar D:\path\to\plantuml.jar
 ```
+
+Ảnh giao diện do chính chương trình render ở tỉ lệ 2 (`--scale 2`, ra 1800×1200) để in A4
+không bị mờ; sơ đồ PlantUML dùng chung bảng màu trong `diagrams/graphlab-style.iuml`.
 
 ## Cấu trúc
 
@@ -53,9 +56,10 @@ Sinh hình cho báo cáo bằng dòng lệnh (không chụp màn hình tay):
 | `src/GraphLab.App/` | Giao diện Avalonia: Views, ViewModels, Controls |
 | `tests/GraphLab.Tests/` | 112 ca kiểm thử, chia 65 (Minh) / 47 (Hùng) |
 | `data/graphs/` | 11 bộ dữ liệu mẫu (đường đi, luồng, lưới nhất quán/không, tệp lỗi, cạnh âm, cạnh song song, thiếu toạ độ, không liên thông, lưới 6×6) |
-| `diagrams/` | Nguồn PlantUML của mọi hình trong báo cáo |
+| `diagrams/` | Nguồn PlantUML của mọi hình trong báo cáo; `graphlab-style.iuml` là bảng màu dùng chung |
 | `report/` | Báo cáo Markdown, `figures/`, và script ghép/xuất `.docx` |
 | `scripts/check_evidence.py` | Tám cổng kiểm minh chứng (điểm vào code, BR, `.trx`, sơ đồ lớp, ranh giới tầng, đường dẫn, Git, hình) |
+| `scripts/render-figures.ps1` | Sinh lại 7 sơ đồ và 7 ảnh giao diện trong `report/figures/` từ nguồn |
 | `docs/` | `DEMO.md` (kịch bản 10 phút), `QA-BANK.md` (40 câu vấn đáp), `GIT-WORKFLOW.md` |
 
 ## Định dạng dữ liệu (CSV)

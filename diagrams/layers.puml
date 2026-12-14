@@ -1,27 +1,27 @@
 ' Kiến trúc bốn tầng và chiều phụ thuộc — nhóm 69
 ' Chiều: 1 -> 2 -> 3; 2 -> 4; 4 -> 3. Không có chiều ngược.
 @startuml
-skinparam shadowing false
+!include graphlab-style.iuml
 skinparam componentStyle rectangle
 
-package "1. Presentation — GraphLab.App" as p1 {
+package "1. Presentation — GraphLab.App" as p1 #E8F1FA {
   [Views / MainWindow]
   [ViewModels\nGraphViewModel, ResultViewModel]
   [Controls\nGraphCanvas, PlaybackController]
 }
 
-package "2. Application — Core/Services" as p2 {
+package "2. Application — Core/Services" as p2 #EAF6EE {
   [GraphService]
 }
 
-package "3. Domain — Core/{Model, Algorithms, Steps, Layout}" as p3 {
+package "3. Domain — Core/{Model, Algorithms, Steps, Layout}" as p3 #FDF4E3 {
   [Model\n15 lớp thực thể]
   [Algorithms\nIGraphAlgorithm + 3 cài đặt]
   [Steps\nCommand + Observer]
   [Layout\nILayoutStrategy + 3 bố trí]
 }
 
-package "4. Persistence — Core/Persistence" as p4 {
+package "4. Persistence — Core/Persistence" as p4 #F1ECF7 {
   [IGraphRepository]
   [CsvGraphRepository]
   [JsonGraphRepository]

@@ -8,14 +8,14 @@
 '   -->   liên kết có tham chiếu        ..>   phụ thuộc (dependency)
 '   Chỉ rõ bội số ở hai đầu khi nó là bất biến của thiết kế.
 @startuml
+!include graphlab-style.iuml
 skinparam classAttributeIconSize 0
-skinparam shadowing false
 hide empty members
 
 ' ============================================================
 ' 15 LỚP THỰC THỂ (miền nghiệp vụ)
 ' ============================================================
-package "Domain — thực thể (15)" as domain {
+package "Domain — thực thể (15)" as domain #FDF4E3 {
 
   class Graph {
     + Name : string
@@ -130,7 +130,7 @@ package "Domain — thực thể (15)" as domain {
 ' ============================================================
 ' 5 KIỂU HỖ TRỢ (không tính vào 15 lớp thực thể)
 ' ============================================================
-package "Support — kiểu hỗ trợ (5)" as support {
+package "Support — kiểu hỗ trợ (5)" as support #F3F3F3 {
 
   class ValidationIssue {
     + Message : string
@@ -149,7 +149,7 @@ package "Support — kiểu hỗ trợ (5)" as support {
 ' ============================================================
 ' Thuật toán (Strategy + Template Method)
 ' ============================================================
-package "Algorithms" as algorithms {
+package "Algorithms" as algorithms #EAF6EE {
 
   interface IGraphAlgorithm {
     + Kind : AlgorithmKind
@@ -200,7 +200,7 @@ package "Algorithms" as algorithms {
 ' ============================================================
 ' Command + Observer
 ' ============================================================
-package "Steps" as steps {
+package "Steps" as steps #E6F1F6 {
 
   interface IGraphStep {
     + Description : string
@@ -258,7 +258,7 @@ package "Steps" as steps {
 ' ============================================================
 ' Lưu trữ + dịch vụ
 ' ============================================================
-package "Persistence & Service" as io {
+package "Persistence & Service" as io #F1ECF7 {
 
   interface IGraphRepository {
     + Load(path) : Graph
@@ -314,7 +314,7 @@ package "Persistence & Service" as io {
 ' ============================================================
 ' Ngoại lệ
 ' ============================================================
-package "Error" as error {
+package "Error" as error #FCEBEA {
 
   class GraphLabException {
   }
@@ -330,7 +330,7 @@ package "Error" as error {
 ' ============================================================
 ' Tầng hình học vẽ (Core.Rendering) — tính bằng số thuần, không kiểu Avalonia
 ' ============================================================
-package "Rendering" as render {
+package "Rendering" as render #E8F1FA {
 
   struct Vector2 {
     + Zero : Vector2
@@ -396,7 +396,7 @@ package "Rendering" as render {
 ' ============================================================
 ' Tầng trình bày (Avalonia + MVVM)
 ' ============================================================
-package "Presentation" as ui {
+package "Presentation" as ui #DDE9F6 {
 
   abstract class ObservableObjectBase {
   }

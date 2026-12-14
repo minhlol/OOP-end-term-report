@@ -1,4 +1,4 @@
-﻿' GraphLab — H4: chạy Dijkstra từ lúc bấm nút tới lần vẽ lại (nhóm 69)
+' GraphLab — H4: chạy Dijkstra từ lúc bấm nút tới lần vẽ lại (nhóm 69)
 ' Thứ tự dưới đây khớp mã nguồn đã commit:
 '   src/GraphLab.App/MainWindow.axaml.cs            → OnRun
 '   src/GraphLab.App/ViewModels/GraphViewModel.cs   → Run, OnTimelineChanged
@@ -8,7 +8,7 @@
 '   src/GraphLab.App/Controls/GraphCanvas.cs        → InvalidateVisual (qua PropertyChanged)
 ' Không vẽ lại chi tiết thuật toán: vòng lặp chốt đỉnh chỉ là một khối loop.
 @startuml
-skinparam shadowing false
+!include ../graphlab-style.iuml
 skinparam sequenceMessageAlign center
 autonumber
 

@@ -120,10 +120,11 @@ class Program
 
         const int width = 900;
         const int height = 600;
-        var output = args[1];
-        var graphFile = args.Length > 2 ? args[2] : "small-weighted.csv";
-        var algorithmId = args.Length > 3 ? args[3] : "dijkstra";
-        var fraction = args.Length > 4 && double.TryParse(args[4], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f) ? f : 1.0;
+        var rest = StripScale(args, out var scale);
+        var output = rest[1];
+        var graphFile = rest.Length > 2 ? rest[2] : "small-weighted.csv";
+        var algorithmId = rest.Length > 3 ? rest[3] : "dijkstra";
+        var fraction = rest.Length > 4 && double.TryParse(rest[4], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f) ? f : 1.0;
 
         var graphPath = FindData(graphFile);
         var graph = graphPath is null
@@ -135,19 +136,19 @@ class Program
             SelectedAlgorithmId = algorithmId,
         };
 
-        if (args.Length > 5)
+        if (rest.Length > 5)
         {
-            viewModel.SourceId = args[5];
+            viewModel.SourceId = rest[5];
         }
 
-        if (args.Length > 6)
+        if (rest.Length > 6)
         {
-            viewModel.TargetId = args[6];
+            viewModel.TargetId = rest[6];
         }
 
-        if (args.Length > 8)
+        if (rest.Length > 8)
         {
-            viewModel.SelectedLayoutId = args[8];
+            viewModel.SelectedLayoutId = rest[8];
         }
 
         viewModel.Run();
@@ -157,24 +158,94 @@ class Program
         canvas.Measure(new Size(width, height));
         canvas.Arrange(new Rect(0, 0, width, height));
 
-        if (args.Length > 7
-            && double.TryParse(args[7], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var zoom)
+        if (rest.Length > 7
+            && double.TryParse(rest[7], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var zoom)
             && zoom > 0)
         {
             canvas.ZoomAt(new Avalonia.Point(width / 2.0, height / 2.0), zoom);
         }
 
-        using var bitmap = new RenderTargetBitmap(new PixelSize(width, height));
-        bitmap.Render(canvas);
+        SavePng(canvas, width, height, scale, output);
+        Console.WriteLine($"{graph.Name} | {algorithmId} | bước {viewModel.CurrentIndex}/{viewModel.TotalSteps} | {viewModel.StatusText} | {width}x{height} @ {scale}x");
+    }
+
+    /// <summary>
+    /// Tách tham số tuỳ chọn <c>--scale N</c> (hoặc <c>--scale=N</c>) ra khỏi dòng lệnh ở
+    /// bất kỳ vị trí nào, trả về phần còn lại đúng thứ tự để các tham số theo vị trí không
+    /// bị lệch. Dùng cho ảnh trong báo cáo: in ở khổ A4 thì ảnh 900 px bị giãn ra, nét chữ
+    /// mờ; vẽ ở tỉ lệ 2 cho ra 1800 px mà bố cục và vị trí đỉnh không đổi.
+    /// </summary>
+    private static string[] StripScale(string[] args, out double scale)
+    {
+        scale = 1;
+        var rest = new System.Collections.Generic.List<string>(args.Length);
+        for (var i = 0; i < args.Length; i++)
+        {
+            var token = args[i];
+            string? raw = null;
+            var consumeNext = false;
+
+            if (token == "--scale" && i + 1 < args.Length)
+            {
+                raw = args[i + 1];
+                consumeNext = true;
+            }
+            else if (token.StartsWith("--scale=", StringComparison.Ordinal))
+            {
+                raw = token["--scale=".Length..];
+            }
+
+            if (raw is not null)
+            {
+                if (double.TryParse(raw, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var parsed) && parsed >= 1)
+                {
+                    scale = parsed;
+                }
+
+                if (consumeNext)
+                {
+                    i++;
+                }
+
+                continue;
+            }
+
+            rest.Add(token);
+        }
+
+        return rest.ToArray();
+    }
+
+    /// <summary>
+    /// Vẽ một control ra PNG, phóng to theo <paramref name="scale"/>. Control được đo và xếp
+    /// ở kích thước logic cũ (900×600) rồi vẽ qua phép co giãn, nên phép tính bố trí, cỡ chữ
+    /// theo điểm ảnh và vùng nhìn không đổi — chỉ số điểm ảnh tăng.
+    /// </summary>
+    private static void SavePng(Avalonia.Controls.Control control, int width, int height, double scale, string output)
+    {
+        var pixelWidth = (int)Math.Round(width * scale);
+        var pixelHeight = (int)Math.Round(height * scale);
+
+        using var bitmap = new RenderTargetBitmap(new PixelSize(pixelWidth, pixelHeight));
+        using (var context = bitmap.CreateDrawingContext())
+        {
+            context.FillRectangle(Avalonia.Media.Brushes.White, new Rect(0, 0, pixelWidth, pixelHeight));
+            using (context.PushTransform(Matrix.CreateScale(scale, scale)))
+            using (context.PushClip(new Rect(0, 0, width, height)))
+            {
+                control.Render(context);
+            }
+        }
+
 #pragma warning disable CS0618
         bitmap.Save(output);
 #pragma warning restore CS0618
-        Console.WriteLine($"{graph.Name} | {algorithmId} | bước {viewModel.CurrentIndex}/{viewModel.TotalSteps} | {viewModel.StatusText}");
     }
 
     /// <summary>
     /// Tìm tệp dữ liệu mẫu: đi ngược từ thư mục của tệp chạy lên trên, tìm
-    /// <c>data/graphs/&lt;tên&gt;</c>. Dùng chung cho cả <c>--render</c> và cửa sổ chính, nên
+    /// <c>data/graphs/&lt;tên&gt;</c> hoặc một cấp thư mục con bên dưới nó
+    /// (<c>data/graphs/&lt;ca-demo&gt;/&lt;tên&gt;</c>). Dùng chung cho cả <c>--render</c> và cửa sổ chính, nên
     /// chạy từ <c>dist/</c> (dữ liệu nằm ngay cạnh) hay từ <c>bin/Debug/net10.0/</c> khi
     /// <c>dotnet run</c> (dữ liệu ở gốc repo, cách vài cấp) đều tìm thấy — không hard-code
     /// đường dẫn tuyệt đối.
@@ -184,10 +255,27 @@ class Program
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null)
         {
-            var candidate = Path.Combine(dir.FullName, "data", "graphs", fileName);
-            if (File.Exists(candidate))
+            var graphs = Path.Combine(dir.FullName, "data", "graphs");
+            var direct = Path.Combine(graphs, fileName);
+            if (File.Exists(direct))
             {
-                return candidate;
+                return direct;
+            }
+
+            // Trong bản đóng gói, dữ liệu mẫu được xếp theo ca demo thành thư mục con một
+            // cấp (1-dijkstra/, 2-astar/, ...), nên tên tệp phải tra được ở đó nữa; không
+            // có tìm này thì cách mở mặc định lẫn --render đều mất dữ liệu khi thư mục
+            // dist được copy sang máy khác.
+            if (Directory.Exists(graphs))
+            {
+                foreach (var sub in Directory.EnumerateDirectories(graphs))
+                {
+                    var nested = Path.Combine(sub, fileName);
+                    if (File.Exists(nested))
+                    {
+                        return nested;
+                    }
+                }
             }
 
             dir = dir.Parent;

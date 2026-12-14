@@ -1,8 +1,8 @@
 ' Sơ đồ use case — nhóm 69
 ' Tám use case độc lập; KHÔNG dùng include/extend (lý do: mục I.2 của báo cáo).
 @startuml
+!include graphlab-style.iuml
 left to right direction
-skinparam shadowing false
 
 actor "Người dùng" as User
 actor "Hệ thống tệp" as FS

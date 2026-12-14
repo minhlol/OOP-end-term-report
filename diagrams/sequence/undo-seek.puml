@@ -1,4 +1,4 @@
-﻿' GraphLab — H5: tua lui (undo) và kéo thanh tua (seek) (nhóm 69)
+' GraphLab — H5: tua lui (undo) và kéo thanh tua (seek) (nhóm 69)
 ' Thứ tự dưới đây khớp mã nguồn đã commit:
 '   src/GraphLab.App/MainWindow.axaml.cs            → OnStepBack, OnPlay, OnTimelineSliderChanged
 '   src/GraphLab.App/ViewModels/GraphViewModel.cs   → StepBack, Seek, Advance, OnTimelineChanged
@@ -6,7 +6,7 @@
 '   src/GraphLab.Core/Steps/IGraphStep.cs           → Undo
 '   src/GraphLab.App/Controls/PlaybackController.cs → timer gọi Advance mỗi nhịp
 @startuml
-skinparam shadowing false
+!include ../graphlab-style.iuml
 skinparam sequenceMessageAlign center
 autonumber
 
