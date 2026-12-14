@@ -6,36 +6,36 @@ Hai máy, hai danh tính. Đây là điều kiện để lịch sử Git phản 
 
 ```powershell
 # Máy của Minh
-git config --global user.name  "Đinh Thế Minh"
-git config --global user.email "2418942minh.dt@sis.hust.edu.vn"
+git config --global user.name  "minhlol"
+git config --global user.email "51770829+minhlol@users.noreply.github.com"
 
 # Máy của Hùng
 git config --global user.name  "Đoàn Việt Hùng"
-git config --global user.email "241891hung.dv0@sis.hust.edu.vn"
+git config --global user.email "204541120+AkkiraVH@users.noreply.github.com"
 ```
 
 Kiểm tra: `git config user.name` và `git config user.email` phải khác nhau trên hai máy.
 
 ### Điều kiện để commit được gán cho tài khoản GitHub
 
-GitHub gán commit theo **email**, không theo `user.name`. Vì vậy địa chỉ ở trên phải
-được thêm vào **chính tài khoản GitHub của người đó**: Settings → Emails → *Add email
-address* → xác nhận thư. Nếu không, commit vẫn nằm trong repo nhưng GitHub hiển thị nó
-dưới một tác giả không có tài khoản, và danh sách contributor thiếu người đó.
+GitHub gán commit theo **email**, không theo `user.name`. Địa chỉ noreply ở trên đã chứa
+sẵn `<id>+<username>`, nên nó **luôn** thuộc về tài khoản tương ứng — dùng nó là cách
+chắc chắn nhất. Nếu dùng email thật (email trường, Gmail), địa chỉ đó phải được thêm vào
+**chính tài khoản GitHub của người đó** (Settings → Emails → *Add email address* → xác
+nhận thư). Không làm vậy thì commit vẫn nằm trong repo nhưng GitHub hiển thị nó dưới một
+tác giả không có tài khoản, và danh sách contributor thiếu người đó.
 
-Hai cách hợp lệ:
-
-| Cách | `user.email` | Khi nào dùng |
+| Cách | `user.email` | Ghi chú |
 |---|---|---|
-| Email trường đã liên kết | `241891hung.dv0@sis.hust.edu.vn` | Mặc định — đúng cho bài nộp học phần |
-| Địa chỉ noreply của GitHub | `<id>+<username>@users.noreply.github.com` | Khi không muốn công khai email trường; `<id>` là số trong URL hồ sơ |
+| Noreply của GitHub | `204541120+AkkiraVH@users.noreply.github.com` | Không công khai email thật; `<id>` là số trong URL hồ sơ |
+| Email trường đã liên kết | `241891hung.dv0@sis.hust.edu.vn` | Chỉ dùng khi đã thêm vào tài khoản GitHub |
 
-Kiểm sau khi commit và push: mở commit trên GitHub, ảnh đại diện cạnh tên tác giả phải
-trỏ về tài khoản của người đó (bấm vào tên sẽ ra hồ sơ). Hoặc kiểm ngay trên máy:
+Kiểm sau khi commit và push: mở commit trên GitHub, bấm vào tên tác giả — phải ra đúng hồ
+sơ của người đó. Hoặc kiểm ngay trên máy:
 
 ```powershell
 git --no-pager log --format="%an <%ae>" -n 5
-git --no-pager shortlog -sn --no-merges HEAD     # đếm theo tên hiển thị
+git --no-pager log --format="%ae" | Sort-Object -Unique     # phải chỉ có 2 địa chỉ
 ```
 
 > Lưu ý: đừng dùng cờ `--author` để gán tên người khác cho một commit mình tạo. Lịch sử

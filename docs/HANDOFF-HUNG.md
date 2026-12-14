@@ -22,32 +22,35 @@ nhận phần việc từ Minh, xác minh, rồi commit thành **11 commit** đ�
 
 ```powershell
 git config --global user.name  "Đoàn Việt Hùng"
-git config --global user.email "241891hung.dv0@sis.hust.edu.vn"
+git config --global user.email "204541120+AkkiraVH@users.noreply.github.com"
 git config --global user.name        # phải in ra: Đoàn Việt Hùng
-git config --global user.email       # phải in ra email của Hùng
+git config --global user.email       # phải in ra địa chỉ noreply ở trên
 ```
 
 ### 1.1b. Email phải gắn với tài khoản GitHub của bạn
 
-GitHub gán commit theo **email**, không theo tên hiển thị. Trước khi commit, thêm địa
-chỉ trên vào tài khoản của bạn: **Settings → Emails → Add email address → xác nhận thư**.
+GitHub gán commit theo **email**, không theo tên hiển thị. Địa chỉ
+`204541120+AkkiraVH@users.noreply.github.com` đã chứa `<id>+<username>` của tài khoản
+`AkkiraVH`, nên nó luôn thuộc về bạn — không cần thêm gì trong Settings.
 
-Không làm bước này thì commit vẫn vào repo, nhưng GitHub hiển thị nó dưới một tác giả
-không có tài khoản: hồ sơ của bạn không tăng đóng góp, và danh sách contributor của repo
-thiếu bạn.
+Trước khi đổi sang địa chỉ này, tám commit đã đẩy lên mang email trường
+(`241891hung.dv0@sis.hust.edu.vn`) và **đã được viết lại** sang địa chỉ noreply, nên toàn
+bộ lịch sử hiện gắn với tài khoản `AkkiraVH`. Việc bạn cần làm chỉ là cấu hình lại máy,
+để các commit **tiếp theo** cũng vậy.
 
-Kiểm nhanh sau khi push commit đầu tiên: mở commit trên GitHub, bấm vào tên tác giả —
-phải ra đúng hồ sơ của bạn. Nếu bấm không ra gì, email chưa được liên kết.
+Kiểm sau khi push commit đầu tiên: mở commit trên GitHub, bấm vào tên tác giả — phải ra hồ
+sơ `AkkiraVH`. Nếu bấm không ra gì thì `user.email` trên máy vẫn là địa chỉ cũ.
 
-Nếu bạn không muốn công khai email trường, dùng địa chỉ noreply của GitHub thay thế:
+Kiểm ngay trên máy, trước khi commit:
 
 ```powershell
-# <id> lấy từ chính hồ sơ: github.com/settings/emails liệt kê sẵn địa chỉ noreply
-git config --global user.email "<id>+<username>@users.noreply.github.com"
+git config user.email                          # phải ra 204541120+AkkiraVH@...
+git --no-pager log --format="%ae" | Sort-Object -Unique   # lịch sử chỉ nên có 2 địa chỉ
 ```
 
-Đã có ba commit của bạn trong lịch sử (H4, H5, H6) mang địa chỉ trường; liên kết email
-trường là đủ, không phải viết lại lịch sử.
+Nếu muốn dùng email trường thay vì noreply thì phải thêm địa chỉ đó vào
+**Settings → Emails** của tài khoản `AkkiraVH` trước, nếu không GitHub sẽ không gán commit
+cho bạn.
 
 Nếu hai lệnh kiểm tra in ra tên của Minh, dừng lại và sửa — commit sai tác giả không sửa
 được sau khi đã push mà không viết lại lịch sử công khai.
