@@ -60,10 +60,11 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 | B6 | Bảng 28 test: tệp, số ca, người phụ trách, kết quả `.trx` | V.3 | V.3 | PL C |
 | H8 | Ảnh giao diện: 3 khung của cùng một lần chạy | `report/figures/ui-*.png` | V.2 | PL D |
 
-> H8 hiện có: `ui-dijkstra.png` (Dijkstra trên `small-weighted`), `ui-ford-fulkerson.png`
-> (luồng 23/… trên `flow-directed`), `ui-astar.png` và `ui-dijkstra-grid.png` (cùng cặp
-> `00→04` trên `grid-consistent`, để so sánh số đỉnh chốt). Sinh lại bằng lệnh trong
-> `Program.cs` (`--render`), không chụp màn hình tay.
+> H8 hiện có sáu ảnh: `ui-dijkstra-start.png`, `ui-dijkstra-mid.png`, `ui-dijkstra.png` là
+> **ba mốc của cùng một lần chạy** Dijkstra trên `small-weighted` (bước 0, bước 9/18, kết
+> quả A→E = 11); `ui-ford-fulkerson.png` (luồng 23 trên `flow-directed`); `ui-astar.png`
+> và `ui-dijkstra-grid.png` (cùng cặp `00→04` trên `grid-consistent`, để so sánh số đỉnh
+> chốt). Sinh lại bằng `--render`, không chụp màn hình tay.
 
 ---
 

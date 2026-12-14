@@ -21,12 +21,16 @@ nhận **20 câu về phần của người kia**.
 
 ## E.3. Trạng thái Git — ghi trung thực
 
-Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Tại thời điểm nộp, `master` có **5 commit,
-toàn bộ của Minh**; công việc của Hùng chưa được commit từ máy của Hùng. Hệ quả:
+Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Trạng thái tại bản xuất này: `master` có
+**31 commit** — **23 của Minh** (`minhlol`) và **8 của Hùng** (`AkkiraVH`) — nên **một
+nửa điều kiện đã đạt, nửa còn lại chưa**: tổng vượt 20, nhưng Hùng còn thiếu 2 commit.
 
-- Cổng 7 **chưa đạt**, và nhóm ghi đúng như vậy ở Phụ lục A (dòng 19, 20: "một phần").
-- Nhóm **không** dùng `--author` để gán tên Hùng cho commit do Minh tạo: lịch sử sai tác
-  giả là lỗi nghiêm trọng hơn một con số commit thấp, và dễ bị phát hiện qua thời điểm
-  commit và người push.
-- Việc còn lại: Hùng commit phần của mình từ máy Hùng theo `docs/GIT-WORKFLOW.md`, mỗi
-  phiên làm việc ≥1 commit, không gộp một tuần vào một commit.
+Hệ quả và cách nhóm xử lý:
+
+- Cổng 7 hiện **chưa đạt**, nhóm ghi đúng như vậy ở Phụ lục A (dòng 19, 20: "một phần").
+- Ba commit còn lại của Hùng (V.7, `DEMO.md`, `QA-BANK.md`) đưa anh ấy lên 11 → cổng 7 đạt.
+- Nhóm **không** dùng `--author` để gán tên Hùng cho commit do Minh tạo, và **không** lùi
+  ngày commit. Lịch sử sai tác giả là lỗi nghiêm trọng hơn một con số commit thấp, và dễ
+  bị phát hiện qua thời điểm commit và người push.
+- Mỗi người commit từ máy của mình theo `docs/GIT-WORKFLOW.md`; email commit đã cấu hình
+  đúng để GitHub gán cho tài khoản tương ứng.

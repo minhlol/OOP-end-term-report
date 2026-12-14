@@ -28,11 +28,11 @@ OOP-end-term report/
 ├── report/                         # báo cáo Markdown + figures (PNG sinh tự động)
 ├── data/graphs/                    # 5 bộ dữ liệu mẫu
 ├── scripts/check_evidence.py       # 8 cổng minh chứng
-├── docs/                           # DEMO.md, QA-BANK.md, GIT-WORKFLOW.md, demo/
+├── docs/                           # DEMO, QA-BANK, GIT-WORKFLOW, HANDOFF-HUNG, evidence/, demo/
 └── dist/                           # sản phẩm đóng gói (không commit)
 ```
 
-**Kích thước:** 60 tệp `.cs` trong `src/` (2 663 dòng), 14 tệp kiểm thử, 104 tệp được
+**Kích thước:** 60 tệp `.cs` trong `src/` (2 789 dòng), 14 tệp kiểm thử, 137 tệp được
 theo dõi trong Git.
 
 ### Ghim SDK
@@ -76,10 +76,12 @@ Ba tính chất đã kiểm:
 `MainWindow` gọi bước này) tìm `data/graphs/`. Nếu không thấy, nó mở với đồ thị rỗng
 thay vì lỗi. Nhờ vậy chạy được từ bất kỳ thư mục nào.
 
-Đóng gói có **một tệp thực thi** — điều dòng 17 yêu cầu và là thứ bản WinForms trước
-không làm được (bản đó phải kèm `.dll`).
+Đóng gói có **một tệp thực thi** — điều dòng 17 yêu cầu. `PublishSingleFile` gom
+`GraphLab.App.dll` cùng các native library của Avalonia vào một tệp; thiếu
+`IncludeNativeLibrariesForSelfExtract` thì phần native vẫn nằm rời và exe copy một mình
+sẽ không chạy.
 
-### Ba bộ dữ liệu có vai trò kiểm chứng
+### Năm bộ dữ liệu có vai trò kiểm chứng
 
 | Tệp | Vai trò | Điều nó chứng minh |
 |---|---|---|
@@ -94,30 +96,44 @@ có bằng chứng chạy được rằng nó **thực thi**.
 
 ## V.2. Giao diện và hình ảnh
 
-![Hình H8a — Dijkstra trên small-weighted, kết quả A→E = 11](../figures/ui-dijkstra.png){width=82%}
+![Hình H8a — Dijkstra trên small-weighted, bước 0/18](../figures/ui-dijkstra-start.png){width=82%}
 
-*Hình H8a — Dijkstra trên `small-weighted`, bước kết quả: A→E = 11.*
+*Hình H8a — cùng một lần chạy, bước đầu: chưa đỉnh nào được chốt, chưa có nhãn.*
 
-Đỉnh đã chốt tô xanh, đường kết quả nối nét đứt.
+![Hình H8b — cùng lần chạy, bước 9/18](../figures/ui-dijkstra-mid.png){width=82%}
 
-![Hình H8b — Ford–Fulkerson trên flow-directed, luồng cực đại 23](../figures/ui-ford-fulkerson.png){width=82%}
+*Hình H8b — bước giữa: `A=0, C=1, B=3, D=9` đã chốt (tô xanh), `E` chưa.*
 
-*Hình H8b — Ford–Fulkerson trên `flow-directed`: luồng cực đại 23.*
+![Hình H8c — cùng lần chạy, bước 18/18: A→E = 11](../figures/ui-dijkstra.png){width=82%}
 
-Nhãn cạnh dạng `luồng/sức chứa`.
+*Hình H8c — bước kết quả: đường `A → C → B → D → E` nối nét đứt, chi phí 11.*
 
-![Hình H8c — A\* + Euclid trên grid-consistent, cặp 00→04](../figures/ui-astar.png){width=82%}
+Ba ảnh H8a–H8c là **cùng một lần chạy** Dijkstra trên `small-weighted`, ba mốc thời gian
+khác nhau của cùng một timeline — đúng thứ dòng 18 yêu cầu.
 
-*Hình H8c — A\* + Euclid trên `grid-consistent`, cặp `00 → 04`: chốt 5 đỉnh.*
+![Hình H8d — Ford–Fulkerson trên flow-directed, luồng cực đại 23](../figures/ui-ford-fulkerson.png){width=82%}
 
-A\* chốt **5** đỉnh.
+*Hình H8d — Ford–Fulkerson trên `flow-directed`: luồng cực đại 23. Nhãn cạnh dạng
+`luồng/sức chứa`.*
 
-![Hình H8d — Dijkstra trên cùng lưới và cùng cặp đỉnh](../figures/ui-dijkstra-grid.png){width=82%}
+![Hình H8e — A\* + Euclid trên grid-consistent, cặp 00→04](../figures/ui-astar.png){width=82%}
 
-*Hình H8d — Dijkstra trên cùng lưới và cùng cặp đỉnh: chốt 14 đỉnh.*
+*Hình H8e — A\* + Euclid trên `grid-consistent`, cặp `00 → 04`: chốt **5** đỉnh.*
 
-Dijkstra chốt **14** đỉnh trên cùng đồ thị: cùng chi phí 400, khác số đỉnh chốt. Bốn ảnh
-được sinh lại bằng `--render`, không chụp màn hình tay.
+![Hình H8f — Dijkstra trên cùng lưới và cùng cặp đỉnh](../figures/ui-dijkstra-grid.png){width=82%}
+
+*Hình H8f — Dijkstra trên cùng lưới, cùng cặp đỉnh: chốt **14** đỉnh. Cùng chi phí 400,
+khác số đỉnh chốt — đây là phép đo của mục III.4.*
+
+Sáu ảnh đều sinh lại bằng `--render`, không chụp màn hình tay:
+
+```powershell
+GraphLab.App.exe --render out.png small-weighted.csv dijkstra 0 A E      # H8a
+GraphLab.App.exe --render out.png small-weighted.csv dijkstra "0,5" A E  # H8b
+```
+
+Tham số phân đoạn đọc theo **culture hiện tại**, nên trên máy đặt dấu `,` phải truyền
+`"0,5"`; truyền `0.5` sẽ bị hiểu thành `5` và bị kẹp về khung cuối.
 
 **Ảnh được sinh bằng lệnh, không chụp màn hình.** Điểm vào `Program` có nhánh:
 
@@ -155,8 +171,13 @@ Kết quả hiện tại: **75 ca, 0 thất bại — Minh 39, Hùng 36.**
 
 | Người | Tệp | Ca |
 |---|---|---:|
-| **Minh** | `GraphInvariantsTests` (6), `EdgeHierarchyTests` (6), `ResidualNetworkTests` (3), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (4), `JsonRepositoryTests` (3), `StepRecorderTests` (11), `GraphServiceTests` (4) | **39** |
-| **Hùng** | `DijkstraTests` (6), `AStarTests` (7), `FordFulkersonTests` (7), `AlgorithmFactoryTests` (4), `LayoutTests` (6), `GridLayoutTests` (4) | **36** |
+| **Minh** | `GraphInvariantsTests` (6), `EdgeHierarchyTests` (8), `ResidualNetworkTests` (3), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (4), `JsonRepositoryTests` (3), `StepRecorderTests` (10) | **39** |
+| **Hùng** | `DijkstraTests` (6), `AStarTests` (7), `FordFulkersonTests` (7), `AlgorithmFactoryTests` (4), `LayoutTests` (8), `GraphServiceTests` (4) | **36** |
+| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 79** |
+
+Con số trên là **75 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
+`demo/grid-layout`, nên tổng khi áp patch là 79. Cả hai con số đều lấy từ `.trx`, không
+đếm `[Fact]`.
 
 Hai người đều vượt mục tiêu 14 ca/người.
 
@@ -211,7 +232,7 @@ dòng, thay vì chỉ lỗi đầu tiên.
 | `GraphViewModel.Run` | Bắt `GraphLabException` và `ArgumentException`, đặt `StatusText` | Đây là biên giữa nghiệp vụ và giao diện |
 | `MainWindow` | Bắt `Exception` cho I/O, hiện thông điệp | Lỗi hệ điều hành (quyền ghi) không phải lỗi nghiệp vụ |
 
-**Không có `catch` rỗng nào trong mã nguồn.** Kiểm bằng cách đọc: 6 khối `catch`, tất cả
+**Không có `catch` rỗng nào trong mã nguồn.** Kiểm bằng cách đọc: 8 khối `catch`, tất cả
 đều hoặc đặt `StatusText`, hoặc chuyển thành kiểu ngoại lệ khác có thông điệp.
 
 ### Cấu hình
@@ -238,8 +259,9 @@ tính tương đối. Thêm tệp cấu hình cho hằng số không đổi là 
 
 ### Quy ước
 
-- Nhánh chính `master`; nhánh tính năng `feature/<việc>`; hợp nhất bằng `--no-ff` để
-  lịch sử giữ được nhánh.
+- Nhánh chính `master`; nhánh tính năng `feature/<việc>` khi một việc kéo dài nhiều ngày,
+  hợp nhất bằng `--no-ff`. Trong đợt này phần lớn commit là một tệp báo cáo độc lập nên
+  đi thẳng `master`; chỉ nhánh mở rộng `demo/grid-layout` được giữ riêng làm bằng chứng.
 - Thông điệp: `type(scope): mô tả` — `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
 - Trước khi commit: `dotnet build` xanh và `dotnet test` xanh.
 
@@ -263,8 +285,8 @@ sửa" chứ không phải "đã vá".
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
-Số commit hiện tại chưa phản ánh đúng phân công này (xem V.6) — nhóm ghi nhận trung thực
-và có kế hoạch bổ sung.
+Tính đến bản xuất này, `master` có **31 commit**: 23 của Minh, 8 của Hùng. Hùng còn ba
+commit nữa (V.7, `DEMO.md`, `QA-BANK.md`) mới đạt sàn 10 của cổng 7 — xem V.6 mục 6.
 
 ## V.6. Kết luận và hạn chế
 
@@ -296,8 +318,9 @@ và có kế hoạch bổ sung.
    không ném ngoại lệ. `FlowStateStep` có kiểm trạng thái trước/sau nên bắt được trường
    hợp lệch, nhưng các bước chỉ đổi hiển thị thì không. Đây là giá phải trả của thiết kế
    "timeline là bản ghi".
-6. **Số commit chưa cân.** Lịch sử Git hiện có ít commit hơn phân công thực tế; nhóm ghi
-   rõ để không trình bày sai số liệu.
+6. **Số commit theo người.** Cổng 7 cần ≥10 commit mỗi người; hiện Hùng có 8, Minh 23.
+   Nhóm ghi đúng con số (và đang bổ sung ba commit còn lại của Hùng) thay vì gộp phần báo
+   cáo của Hùng vào commit của Minh.
 
 ### Hướng phát triển
 

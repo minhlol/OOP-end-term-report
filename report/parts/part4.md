@@ -149,7 +149,7 @@ kiểm thử dựng đúng lớp đó mà không cần các lớp khác (trừ l
 | Không dùng `var` cho kiểu nguyên thuỷ; dùng cho kiểu hiển nhiên từ vế phải | `var label = new DistanceLabel(v)` |
 
 Quy ước này do nhóm tự đặt (giáo trình không quy định bộ quy ước cụ thể) và được giữ
-nhất quán trên **59 tệp nguồn** — đó là điều dòng 15 yêu cầu.
+nhất quán trên **59 kiểu trong 60 tệp nguồn** — đó là điều dòng 15 yêu cầu.
 
 **Mã quy tắc trong thông điệp ngoại lệ** là quyết định có chủ ý: nó làm cho việc kiểm
 "BR nào được cài ở đâu" trở thành việc **grep được**, và cổng 2 dựa vào chính nó.
@@ -215,11 +215,12 @@ hoá một thứ chỉ có một cài đặt là quyết định đúng, không 
 
 ### Ranh giới tích hợp giữa hai thành viên
 
-Ba giao diện là **hợp đồng** giữa hai người; không ai đổi mà không báo người kia:
+Bốn giao diện (gom thành ba nhóm hợp đồng) là **hợp đồng** giữa hai người; không ai đổi
+mà không báo người kia:
 
 | Giao diện | Minh cài | Hùng cài |
 |---|---|---|
-| `IGraphAlgorithm` | (Minh dùng trong `GraphService`, `AlgorithmParameters`) | 3 thuật toán |
+| `IGraphAlgorithm` | — (Minh không cài lớp nào; chỉ dùng qua `AlgorithmFactory`) | 3 thuật toán |
 | `IGraphRepository` | 2 repository | (Hùng không cài) |
 | `IGraphStep` / `IStepObserver` | 5 lớp bước, `StepRecorder` | 2 ViewModel |
 
