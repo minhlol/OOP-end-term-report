@@ -77,3 +77,17 @@ dùng: như công cụ soạn thảo, không phải nguồn chân lý.
 Cả hai thành viên đọc lại và chịu trách nhiệm về toàn bộ mã nguồn trong kho, kể cả
 những tệp do AI soạn nháp. Trong buổi vấn đáp, nhóm chấp nhận bị yêu cầu giải thích
 bất kỳ đoạn mã nào, và sẽ không dùng câu "phần đó do AI viết" như một lời biện hộ.
+
+## 6. Lần kiểm chứng độc lập của Hùng
+
+Chạy lại toàn bộ trên máy thứ hai (Windows, .NET SDK 10.0.4xx) ngày ...
+Kết quả: `dotnet build` 0 lỗi; `dotnet test` <số> ca, 0 thất bại; `check_evidence.py`
+<tổng> PASS, trong đó cổng 7 chưa đạt vì phần báo cáo chưa commit.
+
+Đối chiếu tay ba khẳng định dễ sai nhất trong báo cáo:
+
+| Khẳng định | Kiểm bằng | Kết quả |
+|---|---|---|
+| A\* chốt ít đỉnh hơn Dijkstra trên `grid-consistent` `00 → 04` | chạy cả hai, đọc `ShortestPathRun.SettledCount` | <số> so với <số> |
+| BR7 từ chối trước khi ghi bước nào | mở `grid-inconsistent` + A\* + Euclid, xem `recorder.Count` | 0 bước |
+| BR9 nạp lỗi không thay đồ thị đang mở | nạp `small-weighted`, rồi nạp `malformed.csv` | đồ thị cũ còn nguyên |
