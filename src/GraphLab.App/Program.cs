@@ -28,7 +28,7 @@ class Program
     /// <summary>
     /// Vẽ canvas ra PNG không cần cửa sổ — dùng để sinh hình cho báo cáo một cách tái lập
     /// được (script hoá), thay vì chụp màn hình bằng tay.
-    /// Cú pháp: --render &lt;out.png&gt; [graph.csv] [algorithm] [phân_đoạn_0..1] [nguồn] [đích] [hệ_số_phóng]
+    /// Cú pháp: --render &lt;out.png&gt; [graph.csv] [algorithm] [phân_đoạn_0..1] [nguồn] [đích] [hệ_số_phóng] [bố_trí]
     /// </summary>
     private static void RenderToPng(string[] args)
     {
@@ -59,6 +59,11 @@ class Program
         if (args.Length > 6)
         {
             viewModel.TargetId = args[6];
+        }
+
+        if (args.Length > 8)
+        {
+            viewModel.SelectedLayoutId = args[8];
         }
 
         viewModel.Run();

@@ -15,7 +15,7 @@ public class LayoutTests
 
     private static StepRecorder NewRecorder() => new(new VisualizationState());
 
-    public static TheoryData<string> Strategies => new() { "radial", "layered" };
+    public static TheoryData<string> Strategies => new() { "radial", "layered", "force" };
 
     [Theory]
     [Trait("Owner", "Hùng")]

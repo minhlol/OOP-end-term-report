@@ -9,6 +9,11 @@ namespace GraphLab.Core.Layout;
 /// Xếp đỉnh theo mức BFS: nguồn ở trên, mỗi mức một hàng. Đồ thị không liên thông được
 /// xử lý bằng cách duyệt thành phần liên thông theo thứ tự id và xếp nối tiếp thành các
 /// dải riêng, nên không đỉnh nào bị bỏ lại mà không có vị trí.
+/// <para>
+/// Thứ tự <em>trong</em> mỗi hàng không theo id mà theo trọng tâm (barycentre): trung bình
+/// vị trí của các đỉnh cha ở hàng trên. Nhờ vậy con của hai đỉnh cha đứng cạnh nhau cũng
+/// đứng cạnh nhau, và số cạnh cắt nhau giữa hai hàng giảm so với xếp theo id.
+/// </para>
 /// </summary>
 public sealed class LayeredLayout : ILayoutStrategy
 {
@@ -75,6 +80,7 @@ public sealed class LayeredLayout : ILayoutStrategy
         for (var b = 0; b < bands.Count; b++)
         {
             var levels = bands[b];
+            OrderByBarycentre(graph, levels);
             var maxLevels = Math.Max(levels.Count, 1);
 
             for (var l = 0; l < levels.Count; l++)
@@ -95,5 +101,53 @@ public sealed class LayeredLayout : ILayoutStrategy
         }
 
         return new LayoutResult(Id, positions);
+    }
+
+    /// <summary>
+    /// Sắp lại thứ tự trong từng hàng theo trọng tâm: trung bình vị trí của các đỉnh cha ở
+    /// hàng trên. Hàng 0 không đổi. Đỉnh không có cha nào ở hàng trên xuống cuối hàng và
+    /// giữ thứ tự hiện có, nên thứ tự vẫn tất định.
+    /// <para>
+    /// Đỉnh cha được tìm bằng cách duyệt <em>xuôi</em> từ hàng trên: với đồ thị có hướng,
+    /// quan hệ cha–con là cung đi ra, nên phải hỏi đỉnh cha chứ không hỏi đỉnh con.
+    /// </para>
+    /// </summary>
+    private static void OrderByBarycentre(Graph graph, List<List<string>> levels)
+    {
+        for (var l = 1; l < levels.Count; l++)
+        {
+            var above = levels[l - 1];
+            var row = levels[l];
+            var inRow = new HashSet<string>(row, StringComparer.Ordinal);
+            var sum = new Dictionary<string, double>(StringComparer.Ordinal);
+            var count = new Dictionary<string, int>(StringComparer.Ordinal);
+
+            for (var i = 0; i < above.Count; i++)
+            {
+                foreach (var (_, child) in graph.Neighbours(graph.GetVertex(above[i])))
+                {
+                    if (!inRow.Contains(child.Id))
+                    {
+                        continue;
+                    }
+
+                    sum[child.Id] = sum.GetValueOrDefault(child.Id) + i;
+                    count[child.Id] = count.GetValueOrDefault(child.Id) + 1;
+                }
+            }
+
+            var ordered = row
+                .Select((id, ordinal) => (
+                    Id: id,
+                    Centre: count.TryGetValue(id, out var n) ? (double?)sum[id] / n : null,
+                    Ordinal: ordinal))
+                .OrderBy(entry => entry.Centre.HasValue ? 0 : 1)
+                .ThenBy(entry => entry.Centre ?? 0)
+                .ThenBy(entry => entry.Ordinal)
+                .Select(entry => entry.Id)
+                .ToList();
+
+            levels[l] = ordered;
+        }
     }
 }

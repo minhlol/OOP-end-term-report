@@ -56,7 +56,7 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
 
     public IReadOnlyList<string> AlgorithmIds => AlgorithmFactory.SupportedIds;
 
-    public IReadOnlyList<string> LayoutIds { get; } = new[] { "radial", "layered" };
+    public IReadOnlyList<string> LayoutIds { get; } = LayoutFactory.SupportedIds;
 
     public IReadOnlyList<string> HeuristicIds => HeuristicFactory.SupportedIds;
 
