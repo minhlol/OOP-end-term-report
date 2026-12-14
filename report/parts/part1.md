@@ -1,4 +1,4 @@
-﻿# Phần I — Phân tích và xây dựng lớp
+# Phần I — Phân tích và xây dựng lớp
 
 > Ứng với mục **"Phân tích & Code (2 điểm)"** của bảng chấm, tương ứng các dòng 1–4.
 > Báo cáo: *GraphLab — trực quan hoá thuật toán tìm đường và luồng trên đồ thị*.
@@ -401,7 +401,7 @@ MainWindow.OnRun
 ```
 
 Không có mũi tên nào từ `Core` quay lại `App`. Đây là điều kiện để
-`GraphLab.Tests` kiểm được toàn bộ logic mà không dựng giao diện: **111 ca kiểm thử chạy
+`GraphLab.Tests` kiểm được toàn bộ logic mà không dựng giao diện: **112 ca kiểm thử chạy
 mà không khởi tạo Avalonia**.
 
 Hệ quả thực dụng của ranh giới này: chế độ dòng lệnh `--render` gọi đúng

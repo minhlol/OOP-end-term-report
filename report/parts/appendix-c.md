@@ -1,4 +1,4 @@
-﻿Số liệu dưới đây **chép từ `.trx`**, không đếm `[Fact]` trong mã nguồn. Tệp sinh bằng:
+Số liệu dưới đây **chép từ `.trx`**, không đếm `[Fact]` trong mã nguồn. Tệp sinh bằng:
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
@@ -8,13 +8,13 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 
 | Chỉ số | Giá trị |
 |---|---|
-| Tổng số ca | **111** |
-| Chạy được | 111 |
-| Đạt | **111** |
+| Tổng số ca | **112** |
+| Chạy được | 112 |
+| Đạt | **112** |
 | Thất bại | **0** |
 | Bỏ qua | 0 |
 | Thời gian | ≈ 150 ms (không khởi tạo Avalonia) |
-| Phân chia theo Owner | Minh **64/64**, Hùng **47/47** |
+| Phân chia theo Owner | Minh **65/65**, Hùng **47/47** |
 
 ## C.2. Phân bố theo tệp kiểm thử
 
@@ -39,7 +39,7 @@ Số ca là số **lần thực thi**, nên một `[Theory]` có nhiều dòng d
 | `Persistence/CsvRepositoryTests.cs` | 8 | Minh | BR8 (hai ca, kèm số dòng), hình dạng tệp mẫu, BR11 vòng đọc-ghi, **cạnh song song sinh id `A->B#2`**, **mọi tệp mẫu trong `data/graphs/` đều nạp được** (trừ tệp cố tình sai), **mẫu không toạ độ** |
 | `Persistence/JsonRepositoryTests.cs` | 3 | Minh | nạp `flow-directed` ra `FlowEdge`, BR11 JSON, BR11 CSV→JSON→CSV |
 | `ViewModel/GraphViewModelTests.cs` | 3 | Minh | nạp đồ thị mới thì danh sách đỉnh được báo **trước** nguồn/đích mặc định (thứ tự mà combo box dựa vào), nguồn/đích mặc định là đỉnh đầu/cuối của đồ thị mới, combo ghi `null` về thì ép thành chuỗi rỗng |
-| **Tổng** | **111** | 64 Minh / 47 Hùng | |
+| **Tổng** | **112** | 65 Minh / 47 Hùng | |
 
 ## C.3. Phủ quy tắc nghiệp vụ
 
@@ -68,7 +68,7 @@ Chạy `python scripts/check_evidence.py` tại HEAD (`c0ca388`):
 ```
 [PASS] 1. Điểm vào code của use case là thành viên thật  (93 tham chiếu)
 [PASS] 2. BR01–BR12 mỗi quy tắc có ít nhất một ca kiểm thử  (12/12)
-[PASS] 3. Số ca kiểm thử và phân chia, lấy từ .trx  (111 ca; 64/47)
+[PASS] 3. Số ca kiểm thử và phân chia, lấy từ .trx  (112 ca; 65/47)
 [PASS] 4. Sơ đồ lớp khớp mã nguồn  (68 kiểu / 206 thành viên / 90 quan hệ)
 [PASS] 5. GraphLab.Core không phụ thuộc Avalonia  (0 vi phạm)
 [PASS] 6. Không có đường dẫn tuyệt đối trong src/  (0 vi phạm)

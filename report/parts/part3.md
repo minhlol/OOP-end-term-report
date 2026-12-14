@@ -1,4 +1,4 @@
-﻿# Phần III — Mẫu thiết kế
+# Phần III — Mẫu thiết kế
 
 > Ứng với mục **"Design Pattern & Code (2 điểm)"** — các dòng 9, 10, 11, 12.
 
@@ -178,7 +178,7 @@ mục V.2). Bản mở rộng nằm ở `docs/demo/` và trên nhánh `demo/grid
 | `src/GraphLab.Core/Layout/LayoutFactory.cs` | sửa — thêm một nhánh `case` và một id trong `SupportedIds` | +3 −2 |
 | `tests/GraphLab.Tests/Layout/GridLayoutTests.cs` | **mới** — 4 ca | +74 |
 
-**Tổng: 3 tệp, +119 −2. Không có ca kiểm thử cũ nào phải sửa** (111 → 115 ca, tất cả
+**Tổng: 3 tệp, +119 −2. Không có ca kiểm thử cũ nào phải sửa** (112 → 116 ca, tất cả
 xanh) — kể cả ca kiểm "factory liệt kê đúng những gì nó tạo được", vì ca đó đối chiếu hai
 chiều chứ không ghim số lượng.
 

@@ -1,4 +1,4 @@
-﻿# Kịch bản demo (10 phút) — nhóm 69
+# Kịch bản demo (10 phút) — nhóm 69
 
 Dùng cho buổi báo cáo/vấn đáp. Mọi con số dưới đây là số **thật** của chương trình;
 nếu chạy lại mà thấy khác, sửa kịch bản chứ không sửa lời nói.
@@ -40,7 +40,8 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 
 1. Mở `data/graphs/grid-consistent.csv` (Tệp → Mở đồ thị…).
 2. Chạy **dijkstra** với `00 → 04`: ghi lại số đỉnh đã chốt.
-3. Đổi sang **astar**, heuristic **euclid**, cùng cặp `00 → 04`.
+3. Đổi sang **astar** (ô **Heuristic** chỉ hiện ra từ lúc này, vì chỉ A\* dùng nó),
+   heuristic **euclid**, cùng cặp `00 → 04`.
    Nhãn dưới đỉnh đổi thành bộ ba `g… h… f…`: với A\*, chính `f = g + h` mới quyết
    định thứ tự chốt đỉnh, nên báo cáo hiển thị đủ ba giá trị chứ không chỉ `g`.
 
@@ -112,7 +113,7 @@ Trên lưới này đúng, nên heuristic nhất quán."*
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 111
+# Passed! - Failed: 0, Passed: 112
 python scripts\check_evidence.py
 # 8 cổng: BR 12/12, sơ đồ 68 kiểu khớp mã, Core không phụ thuộc Avalonia
 ```

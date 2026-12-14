@@ -1,4 +1,4 @@
-﻿# Minh chứng kiểm thử — nhóm 69
+# Minh chứng kiểm thử — nhóm 69
 
 Thư mục này chứa kết quả máy sinh, không sửa tay. Sinh lại bằng:
 
@@ -9,7 +9,7 @@ python scripts\check_evidence.py
 
 | Tệp | Nội dung | Sinh bởi |
 |---|---|---|
-| `team69.trx` | Kết quả 111 ca kiểm thử (mã TRX của `dotnet test`) | `dotnet test --logger trx` |
+| `team69.trx` | Kết quả 112 ca kiểm thử (mã TRX của `dotnet test`) | `dotnet test --logger trx` |
 | `gates-run.txt` | Đầu ra tám cổng kiểm minh chứng | `python scripts\check_evidence.py` |
 | `numbers.txt` | Toàn bộ số liệu báo cáo dùng, đo trên máy chạy | `scripts\get-numbers.ps1 -Save` |
 
@@ -17,12 +17,12 @@ python scripts\check_evidence.py
 
 | Chỉ số | Giá trị |
 |---|---|
-| Tổng ca | 111 |
-| Đạt / Thất bại | **111 / 0** |
-| Phân chia theo Owner | Minh 64/64, Hùng 47/47 |
+| Tổng ca | 112 |
+| Đạt / Thất bại | **112 / 0** |
+| Phân chia theo Owner | Minh 65/65, Hùng 47/47 |
 | Quy tắc nghiệp vụ có ca kiểm thử | 12/12 (BR1–BR12) |
 | Sơ đồ lớp khớp mã | 68 kiểu · 206 thành viên · 90 quan hệ |
-| Nhánh `demo/grid-layout` | 115 ca, 0 thất bại (111 trên `master` + 4 ca `GridLayoutTests`) |
+| Nhánh `demo/grid-layout` | 116 ca, 0 thất bại (112 trên `master` + 4 ca `GridLayoutTests`) |
 | Cổng đạt | **8/8** |
 
 Cổng **7 (Git)** đạt tại HEAD `c0ca388`: lịch sử có `minhlol` 53 và `Đoàn Việt Hùng` 10 —

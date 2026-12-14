@@ -1,4 +1,4 @@
-﻿# Phần II — Thiết kế hệ thống
+# Phần II — Thiết kế hệ thống
 
 > Ứng với mục **"Thiết kế & Code (2 điểm)"** — các dòng 5, 6, 7, 8 của bảng chấm.
 
@@ -37,7 +37,7 @@ dụng) sẽ đảo chiều 4 → 2, và khi đó tầng lưu trữ buộc phả
   lỗi nếu thấy `Avalonia`, `GraphLab.App` hay `CommunityToolkit.Mvvm`. Hiện tại **0 vi phạm**.
 - Cổng 6 báo lỗi nếu có đường dẫn tuyệt đối trong `src/`.
 
-Hệ quả thực dụng: **111 ca kiểm thử chạy mà không khởi tạo Avalonia**, nên kiểm thử nhanh
+Hệ quả thực dụng: **112 ca kiểm thử chạy mà không khởi tạo Avalonia**, nên kiểm thử nhanh
 (≈100 ms) và không phụ thuộc môi trường đồ hoạ.
 
 ## II.2. Sơ đồ lớp

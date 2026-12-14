@@ -1,4 +1,4 @@
-﻿# Phần V — Cài đặt, đóng gói và kiểm thử
+# Phần V — Cài đặt, đóng gói và kiểm thử
 
 > Ứng với mục **"Đóng gói (2 điểm)"** — các dòng 17, 18, 19, 20.
 
@@ -24,7 +24,7 @@ OOP-end-term report/
 │   └── GraphLab.App/               # Avalonia: Views, ViewModels, Controls
 │       ├── ViewModels/             # GraphViewModel, ResultViewModel
 │       └── Controls/               # GraphCanvas, GraphRenderer, PlaybackController
-├── tests/GraphLab.Tests/           # 17 tệp kiểm thử, 111 ca
+├── tests/GraphLab.Tests/           # 17 tệp kiểm thử, 112 ca
 ├── diagrams/                       # nguồn PlantUML (.puml) — sinh hình bằng script
 ├── report/                         # báo cáo Markdown + figures (PNG sinh tự động)
 ├── data/graphs/                    # 11 bộ dữ liệu mẫu
@@ -33,7 +33,7 @@ OOP-end-term report/
 └── dist/                           # sản phẩm đóng gói (không commit)
 ```
 
-**Kích thước:** 69 tệp `.cs` trong `src/` (3 900 dòng không trống), 16 tệp kiểm thử, 111 ca kiểm thử.
+**Kích thước:** 69 tệp `.cs` trong `src/` (3 900 dòng không trống), 17 tệp kiểm thử, 112 ca kiểm thử.
 
 ### Ghim SDK
 
@@ -187,19 +187,24 @@ Nhánh này gọi **đúng** `GraphViewModel.Run()` rồi `GraphCanvas.Render()`
 - Sinh lại được sau mỗi lần sửa mã, không phải chụp tay lại.
 - Test được cả phần vẽ mà không cần mở cửa sổ.
 
-Thêm một nhánh `--render-window <out.png> [rộng] [cao] [số_bước]` vẽ **cả cửa sổ** chứ
-không riêng canvas: cửa sổ được tạo, đặt ngoài màn hình (`ShowInTaskbar = false`,
-`Position = (-32000, -32000)`), cho hiện một lần để Fluent dựng xong mẫu điều khiển, rồi
-chụp `window.Content` vào `RenderTargetBitmap` và đóng lại — không có cửa sổ nào bật lên màn
-hình. Ảnh dùng để soát bố cục sau khi xếp lại giao diện mà không cần mở cửa sổ trên máy.
+Thêm một nhánh `--render-window <out.png> [rộng] [cao] [số_bước] [play] [thuật_toán]` vẽ
+**cả cửa sổ** chứ không riêng canvas: cửa sổ được tạo, đặt ngoài màn hình
+(`ShowInTaskbar = false`, `Position = (-32000, -32000)`), cho hiện một lần để Fluent dựng
+xong mẫu điều khiển, rồi chụp `window.Content` vào `RenderTargetBitmap` và đóng lại — không
+có cửa sổ nào bật lên màn hình. Hai tham số cuối dùng để soát hai đường hay hỏng: `play`
+bấm thật nút **Phát** rồi để đồng hồ chạy vài nhịp (xem thanh tua có đi theo con trỏ không),
+và `astar` chọn sẵn thuật toán đó (xem ô heuristic có hiện ra không). Ảnh dùng để soát bố
+cục mà không cần mở cửa sổ trên máy.
 
 Giao diện chính xếp theo ba dải ngang. Trên cùng là menu Tệp/Trợ giúp, rồi **thanh thiết
 lập** có nhãn nhỏ đặt trên từng ô chọn: nhóm *bài toán* (thuật toán, heuristic, nguồn, đích),
-nhóm *cách nhìn* (bố trí), và nút chính **Chạy** ở cuối thanh. Giữa là **khung vẽ** cùng
-**thanh vận chuyển** nằm ngay dưới nó (◀ Bước trước, Bước sau ▶, Phát, thanh tua, chỉ số
-bước `i/n`, **Vừa khung**) để điều khiển timeline ở sát nơi kết quả hiện ra; bên phải là
-panel **Kết quả** (số đo lớn ở trên, tóm tắt bước đang xem ở dưới). Dưới cùng là thanh
-trạng thái, xuống tối đa hai dòng cho thông điệp lỗi dài.
+nhóm *cách nhìn* (bố trí), và nút chính **Chạy** ở cuối thanh. Ô **Heuristic** chỉ hiện khi
+thuật toán là A\* (`GraphViewModel.ShowHeuristic`), vì `AlgorithmFactory` bỏ qua tham số này
+với Dijkstra và Ford–Fulkerson — để nó hiện mãi là hứa một tham số không có tác dụng. Giữa
+là **khung vẽ** cùng **thanh vận chuyển** nằm ngay dưới nó (◀ Bước trước, Bước sau ▶, Phát,
+thanh tua, chỉ số bước `i/n`, **Vừa khung**) để điều khiển timeline ở sát nơi kết quả hiện
+ra; bên phải là panel **Kết quả** (số đo lớn ở trên, tóm tắt bước đang xem ở dưới). Dưới
+cùng là thanh trạng thái, xuống tối đa hai dòng cho thông điệp lỗi dài.
 
 Phím tắt của vòng làm việc chính: `Ctrl+O` mở, `Ctrl+S` lưu, `Ctrl+0` vừa khung, `Space`
 phát/tạm dừng, `←`/`→` lùi/tiến một bước (bỏ qua khi tiêu điểm ở ô chọn hoặc thanh tua, vì
@@ -228,25 +233,25 @@ không cần biết tới khung nhìn.
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 111, Skipped: 0, Total: 111
+# Passed! - Failed: 0, Passed: 112, Skipped: 0, Total: 112
 ```
 
 Cổng 3 của `check_evidence.py` đọc **tệp `.trx`** (không đếm `[Fact]` trong mã) và lấy
 thuộc tính `Owner` từ mỗi ca. Lý do: một `[Theory]` có 4 dòng `InlineData` là **4 ca thực
 thi**, và đếm `[Fact]` sẽ báo sai.
 
-Kết quả hiện tại: **111 ca, 0 thất bại — Minh 64, Hùng 47.**
+Kết quả hiện tại: **112 ca, 0 thất bại — Minh 65, Hùng 47.**
 
 ### Phân bố theo mô-đun
 
 | Người | Tệp | Ca |
 |---|---|---:|
-| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `LayoutQualityTests` (6), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (8), `GraphViewModelTests` (3), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **64** |
+| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `LayoutQualityTests` (6), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (8), `GraphViewModelTests` (4), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **65** |
 | **Hùng** | `LayoutTests` (11), `FordFulkersonTests` (9), `DijkstraTests` (7), `AStarTests` (7), `RenderingGeometryTests` (5), `AlgorithmFactoryTests` (4), `GraphServiceTests` (4) | **47** |
-| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 115** |
+| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 116** |
 
-Con số trên là **111 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
-`demo/grid-layout`, nên tổng khi áp patch là 115. Cả hai con số đều lấy từ `.trx`, không
+Con số trên là **112 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
+`demo/grid-layout`, nên tổng khi áp patch là 116. Cả hai con số đều lấy từ `.trx`, không
 đếm `[Fact]`.
 
 Hai người đều vượt mục tiêu 14 ca/người.
@@ -274,7 +279,7 @@ Hai người đều vượt mục tiêu 14 ca/người.
 | "Timeline và trạng thái không lệch nhau" | `SeekTo(0)` rồi kiểm trạng thái rỗng, `SeekTo(Count)` rồi kiểm trạng thái cuối — đi cả hai chiều |
 | "Undo không trôi sau nhiều lần tua" | `Apply`/`Undo` **ghi lại giá trị**, không tính ngược — nên không có sai số tích luỹ để test |
 | "Đổi bố trí không đổi kết quả" | `ChoosingALayoutDoesNotChangeTheAlgorithmResult` so đường đi và chi phí giữa hai lần chạy |
-| "Core không phụ thuộc giao diện" | 111 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
+| "Core không phụ thuộc giao diện" | 112 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
 | "Bố trí này đẹp hơn bố trí kia" | không kiểm bằng mắt: `LayoutQualityTests` đếm **số giao cắt** và **độ dài cạnh trung bình** của `LayoutResult` rồi so hai cách xếp (xem V.2) |
 
 **Điều bộ kiểm thử không chứng minh:** rằng các ca kiểm thử có ý nghĩa. Một ca chỉ gọi
@@ -370,7 +375,7 @@ cả `CurrentIndex`. Cùng chỗ đó lộ thêm lỗi thứ hai: phát hết b�
 | Mảng | Minh | Hùng |
 |---|---|---|
 | Mã nguồn | `Model`, `Steps`, `Persistence`, `Services`, `Error`, `Util`, `Rendering` | `Algorithms`, `Layout`, `App` (View, ViewModel, Control) |
-| Kiểm thử | 64 ca | 47 ca |
+| Kiểm thử | 65 ca | 47 ca |
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
@@ -383,8 +388,8 @@ tính merge): `minhlol` 58 và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Ph�
 
 | Mục tiêu | Kết quả | Bằng chứng |
 |---|---|---|
-| Cài đặt đúng ba thuật toán | Đạt | 111 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
-| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 111 ca chạy không khởi tạo Avalonia |
+| Cài đặt đúng ba thuật toán | Đạt | 112 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
+| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 112 ca chạy không khởi tạo Avalonia |
 | Timeline tua lui/phát lại được, có giải thích | Đạt | Command + Observer; 10 ca cho `StepRecorder` |
 | Đóng gói chạy được trên máy khác | Đạt | Một tệp exe 47.5 MB, chạy từ thư mục copy, không cần .NET |
 | Tám use case | Đạt | Bảng đặc tả I.3; cổng 1 kiểm điểm vào code |
