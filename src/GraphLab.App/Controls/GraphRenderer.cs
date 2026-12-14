@@ -269,7 +269,14 @@ internal sealed class GraphRenderer
                 .Select(anchor => anchor.Point + (anchor.Normal * (size.Height / 2 + 6)))
                 .ToArray();
 
-            var chosen = LabelLayout.Place(candidates, size.Width, size.Height, occupied);
+            var chosen = LabelLayout.TryPlace(candidates, size.Width, size.Height, occupied);
+            if (chosen < 0)
+            {
+                // Hết chỗ cho nhãn trọng số ở mức phóng hiện tại: bỏ nhãn thay vì đè chồng.
+                // Phóng to làm các ứng viên xa nhau ra nên nhãn xuất hiện lại.
+                continue;
+            }
+
             var ink = state.IsHighlighted ? HotEdgeInk : LabelInk;
             DrawChip(context, text, candidates[chosen], EdgeLabelFontSize, ink, occupied[^1]);
 
@@ -278,8 +285,11 @@ internal sealed class GraphRenderer
                 var noteAnchor = new Vector2(candidates[chosen].X, occupied[^1].Bottom + 9);
                 var note = string.Join("  ", notes);
                 var noteSize = ChipSize(note, AnnotationFontSize);
-                LabelLayout.Place(new[] { noteAnchor }, noteSize.Width, noteSize.Height, occupied);
-                DrawChip(context, note, noteAnchor, AnnotationFontSize, HotEdgeInk, occupied[^1]);
+                var noteChosen = LabelLayout.TryPlace(new[] { noteAnchor }, noteSize.Width, noteSize.Height, occupied);
+                if (noteChosen >= 0)
+                {
+                    DrawChip(context, note, noteAnchor, AnnotationFontSize, HotEdgeInk, occupied[^1]);
+                }
             }
         }
     }

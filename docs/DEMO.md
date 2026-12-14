@@ -116,7 +116,7 @@ Trên lưới này đúng, nên heuristic nhất quán."*
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 # Passed! - Failed: 0, Passed: 116
 python scripts\check_evidence.py
-# 8 cổng: BR 12/12, sơ đồ 68 kiểu khớp mã, Core không phụ thuộc Avalonia
+# 8 cổng: BR 12/12, sơ đồ 69 kiểu khớp mã, Core không phụ thuộc Avalonia
 ```
 
 - Mở `dist\GraphLab.App.exe` từ thư mục đã copy sang chỗ khác → chạy được, không

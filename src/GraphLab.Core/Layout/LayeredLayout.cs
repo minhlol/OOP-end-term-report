@@ -20,6 +20,16 @@ public sealed class LayeredLayout : ILayoutStrategy
     private const double RowHeight = 0.18;
     private const double Margin = 0.08;
 
+    /// <summary>
+    /// Khoảng cách tối thiểu giữa hai hàng (đơn vị world). Số hàng tối đa trong một cột được
+    /// suy ra từ hằng này: một đồ thị chuỗi 30 tầng mà nhồi hết vào một cột thì các hình tròn
+    /// sẽ chồng lên nhau, nên các tầng được chia thành nhiều cột và đi kiểu con rắn.
+    /// </summary>
+    private const double MinRowSpacing = 0.09;
+
+    /// <summary>Khoảng hở giữa hai cột khi phải chia tầng thành nhiều cột, để đỉnh sát biên không chồng nhau.</summary>
+    private const double ColumnGutter = 0.045;
+
     public string Id => "layered";
 
     public string DisplayName => "Phân tầng (layered)";
@@ -32,7 +42,6 @@ public sealed class LayeredLayout : ILayoutStrategy
         var visited = new HashSet<string>(StringComparer.Ordinal);
         var ids = graph.Vertices.Select(v => v.Id).OrderBy(id => id, StringComparer.Ordinal).ToArray();
 
-        var band = 0;
         var bands = new List<List<List<string>>>();
 
         foreach (var rootId in ids)
@@ -71,28 +80,45 @@ public sealed class LayeredLayout : ILayoutStrategy
             }
 
             bands.Add(levels);
-            band++;
         }
 
-        var bandCount = Math.Max(bands.Count, 1);
-        var bandWidth = 1.0 / bandCount;
+        var maxRowsPerColumn = Math.Max(1, (int)Math.Floor((1.0 - (2 * Margin)) / MinRowSpacing) + 1);
+        var columnsPerBand = bands
+            .Select(levels => Math.Max(1, (int)Math.Ceiling(levels.Count / (double)maxRowsPerColumn)))
+            .ToArray();
+        var totalColumns = Math.Max(columnsPerBand.Sum(), 1);
+        var columnWidth = 1.0 / totalColumns;
 
+        var columnIndex = 0;
         for (var b = 0; b < bands.Count; b++)
         {
             var levels = bands[b];
             OrderByBarycentre(graph, levels);
-            var maxLevels = Math.Max(levels.Count, 1);
+
+            var columns = columnsPerBand[b];
+            var rowsPerColumn = (int)Math.Ceiling(levels.Count / (double)columns);
+            var firstColumn = columnIndex;
+            columnIndex += columns;
 
             for (var l = 0; l < levels.Count; l++)
             {
-                var row = levels[l];
-                var y = levels.Count == 1
-                    ? 0.5
-                    : Margin + ((1.0 - (2 * Margin)) * l / Math.Max(maxLevels - 1, 1));
+                var columnLocal = l / rowsPerColumn;
+                var rowInColumn = l % rowsPerColumn;
+                var columnGlobal = firstColumn + columnLocal;
+                var levelsInColumn = Math.Min(rowsPerColumn, levels.Count - (columnLocal * rowsPerColumn));
 
+                // Con rắn: cột chẵn đi từ trên xuống, cột lẻ đi từ dưới lên, nên cạnh nối hai
+                // cột tiếp theo nằm cùng độ cao thay vì phải nhảy chéo qua cả hình.
+                var downwards = columnLocal % 2 == 0;
+                var fraction = levelsInColumn <= 1 ? 0.5 : rowInColumn / (double)(levelsInColumn - 1);
+                var y = Margin + ((1.0 - (2 * Margin)) * (downwards ? fraction : 1 - fraction));
+
+                var row = levels[l];
+                var gutter = totalColumns > 1 ? ColumnGutter : 0;
+                var innerWidth = Math.Max(columnWidth - gutter, columnWidth / 2);
                 for (var i = 0; i < row.Count; i++)
                 {
-                    var x = (b * bandWidth) + (bandWidth * (i + 0.5) / row.Count);
+                    var x = (columnGlobal * columnWidth) + (gutter / 2) + (innerWidth * (i + 0.5) / row.Count);
 
                     // Trục y hướng xuống khi vẽ, nên mức 0 (nguồn) phải có y nhỏ nhất.
                     positions[row[i]] = (x, y);
@@ -100,7 +126,7 @@ public sealed class LayeredLayout : ILayoutStrategy
             }
         }
 
-        return new LayoutResult(Id, positions);
+        return new LayoutResult(Id, LayoutRefinement.SpaceOut(positions, LayoutRefinement.DefaultMinDistance, Margin, passes: 200));
     }
 
     /// <summary>

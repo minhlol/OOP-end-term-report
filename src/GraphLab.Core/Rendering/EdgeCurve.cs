@@ -71,15 +71,19 @@ public sealed class EdgeCurve
     }
 
     /// <summary>
-    /// Các vị trí ưu tiên cho nhãn, kèm pháp tuyến để đẩy nhãn ra khỏi nét vẽ. Trả nhiều
-    /// ứng viên để <see cref="LabelLayout"/> chọn được vị trí không chồng lấn.
+    /// Các vị trí ưu tiên cho nhãn, kèm pháp tuyến để đẩy nhãn ra khỏi nét vẽ. Mỗi mốc trên
+    /// đường sinh hai ứng viên ở hai phía đối diện của nét, nên nhãn có chỗ tránh khi một
+    /// phía đã bị nhãn khác hoặc đỉnh chiếm mất.
     /// </summary>
     public IReadOnlyList<(Vector2 Point, Vector2 Normal)> LabelAnchors()
     {
-        var anchors = new List<(Vector2, Vector2)>(LabelPositions.Length);
+        var anchors = new List<(Vector2, Vector2)>(LabelPositions.Length * 2);
         foreach (var t in LabelPositions)
         {
-            anchors.Add((PointAt(t), TangentAt(t).Perpendicular));
+            var point = PointAt(t);
+            var normal = TangentAt(t).Perpendicular;
+            anchors.Add((point, normal));
+            anchors.Add((point, normal * -1));
         }
 
         return anchors;

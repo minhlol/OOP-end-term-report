@@ -119,8 +119,8 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 - **Năm kiểu hỗ trợ** — `ValidationIssue`, `VertexVisualState`, `EdgeVisualState`,
   `TimelineSnapshot`, `AlgorithmKind` — trình bày ở **bảng riêng**, ghi rõ "kiểu hỗ trợ,
   không tính vào 15 lớp thực thể". Tổng 20 kiểu miền/hỗ trợ; báo cáo **không** được gọi
-  20 là "20 lớp thực thể". Mã nguồn hiện khai **68 kiểu** (gồm giao diện, thuật toán, bố
-  trí, repository, service, ViewModel, control, hình học vẽ) — sơ đồ lớp H3 vẽ đủ 68 kiểu.
+  20 là "20 lớp thực thể". Mã nguồn hiện khai **69 kiểu** (gồm giao diện, thuật toán, bố
+  trí, repository, service, ViewModel, control, hình học vẽ) — sơ đồ lớp H3 vẽ đủ 69 kiểu.
 - Các lớp **không** nằm trong 15 nhưng có mặt trong sơ đồ lớp (Command 6 lớp, giao diện,
   repository, service, ViewModel) trình bày ở Phần II, không trộn vào bảng B2.
 - Câu bắt buộc: nêu tiêu chí "thực thể" đã dùng (khái niệm miền dùng chung, có ngữ nghĩa

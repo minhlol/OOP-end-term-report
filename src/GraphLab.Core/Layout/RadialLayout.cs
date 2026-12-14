@@ -35,7 +35,7 @@ public sealed class RadialLayout : ILayoutStrategy
                 0.5 + (Radius * Math.Sin(angle)));
         }
 
-        return new LayoutResult(Id, positions);
+        return new LayoutResult(Id, LayoutRefinement.SpaceOut(positions, LayoutRefinement.DefaultMinDistance, 0.06));
     }
 
     /// <summary>

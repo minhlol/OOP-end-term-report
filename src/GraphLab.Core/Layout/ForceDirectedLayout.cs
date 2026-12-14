@@ -23,6 +23,13 @@ public sealed class ForceDirectedLayout : ILayoutStrategy
     private const double InitialTemperature = 0.10;
     private const double Cooling = 0.96;
 
+    /// <summary>
+    /// Khoảng cách tối thiểu giữa hai đỉnh sau hậu xử lý. Rộng hơn mặc định một chút vì bố
+    /// trí lực có xu hướng dồn các cụm kề nhau (như khu vực Hà Nội trong mạng đường bộ) vào
+    /// một chỗ, khiến nhãn trọng số không còn chỗ đặt.
+    /// </summary>
+    private const double MinDistance = 0.105;
+
     public string Id => "force";
 
     public string DisplayName => "Lực đẩy (force-directed)";
@@ -121,13 +128,8 @@ public sealed class ForceDirectedLayout : ILayoutStrategy
             temperature *= Cooling;
         }
 
-        var (minX, maxX) = (xs.Min(), xs.Max());
-        var (minY, maxY) = (ys.Min(), ys.Max());
-
-        for (var i = 0; i < n; i++)
-        {
-            positions[ids[i]] = (Normalize(xs[i], minX, maxX), Normalize(ys[i], minY, maxY));
-        }
+        var normalized = LayoutRefinement.NormalizeUniform(ids, xs, ys, Margin);
+        positions = LayoutRefinement.SpaceOut(normalized, MinDistance, Margin, passes: 200);
 
         return new LayoutResult(Id, positions);
     }
@@ -154,17 +156,5 @@ public sealed class ForceDirectedLayout : ILayoutStrategy
         }
 
         return (vx / distance, vy / distance, distance);
-    }
-
-    /// <summary>Co một trục về [Margin, 1 − Margin]; trục suy biến (mọi đỉnh bằng nhau) về giữa.</summary>
-    private static double Normalize(double value, double min, double max)
-    {
-        var span = max - min;
-        if (span < 1e-9)
-        {
-            return 0.5;
-        }
-
-        return Margin + ((1 - (2 * Margin)) * (value - min) / span);
     }
 }

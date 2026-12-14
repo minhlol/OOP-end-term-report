@@ -220,7 +220,7 @@ quả. Các kiểu không có vòng đời và không mang hành vi nghiệp v�
 `AlgorithmKind`) xếp vào nhóm kiểu hỗ trợ và không tính vào 15.
 
 Báo cáo dùng ba con số tách biệt nhau: 15 lớp thực thể (ba bảng dưới), 5 kiểu hỗ trợ
-(bảng cuối mục này), tức 20 kiểu miền, và 68 kiểu trong sơ đồ lớp H3 — gồm cả giao diện,
+(bảng cuối mục này), tức 20 kiểu miền, và 69 kiểu trong sơ đồ lớp H3 — gồm cả giao diện,
 thuật toán, bố trí, lưu trữ, service, ViewModel, control và hình học vẽ. Con số 68 là số
 kiểu của phần cài đặt, không phải số lớp thực thể, và không dùng để trả lời dòng 2 của
 bảng chấm.

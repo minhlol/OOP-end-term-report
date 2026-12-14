@@ -12,7 +12,7 @@ thị duy nhất, `GraphEdge → WeightedEdge → FlowEdge`; Ford–Fulkerson d�
 riêng cho mỗi lần chạy thay vì sửa đồ thị đã nạp.
 
 Kết quả gồm 116 ca kiểm thử (0 thất bại, chia 69/47 giữa hai thành viên), 12 quy tắc
-nghiệp vụ có ca kiểm thử riêng, sơ đồ lớp 68 kiểu đồng bộ với mã theo ba chiều (kiểu,
+nghiệp vụ có ca kiểm thử riêng, sơ đồ lớp 69 kiểu đồng bộ với mã theo ba chiều (kiểu,
 thành viên, hai đầu quan hệ), và một tệp thực thi duy nhất chạy được trên máy không cài
 .NET.
 
@@ -63,7 +63,7 @@ do.
 | 2 | ≥15 lớp thực thể + ý nghĩa thuộc tính | I.4: 15 lớp + 5 kiểu hỗ trợ, bảng thuộc tính từng lớp; tiêu chí "thực thể" và phân biệt 15 / 5 / 68 ở đầu I.4 | Đầy đủ |
 | 3 | ≥8 quy tắc nghiệp vụ cài trong phương thức | I.5: BR1–BR12, mỗi quy tắc có nơi cài + ca kiểm thử; cổng 2 | Đầy đủ |
 | 4 | Tách giao diện khỏi nghiệp vụ | I.6; cổng 5 (0 vi phạm); 116 ca chạy không khởi tạo Avalonia | Đầy đủ |
-| 5 | Sơ đồ lớp ≥16 lớp đồng bộ code | II.2: Hình H3 (68 kiểu) + tiêu chí giữ lớp + bảng "bỏ nhóm thì mất gì"; cổng 4 kiểm kiểu + thành viên + quan hệ | Đầy đủ |
+| 5 | Sơ đồ lớp ≥16 lớp đồng bộ code | II.2: Hình H3 (69 kiểu) + tiêu chí giữ lớp + bảng "bỏ nhóm thì mất gì"; cổng 4 kiểm kiểu + thành viên + quan hệ | Đầy đủ |
 | 6 | Cài đúng các quan hệ | II.3: bảng 6 loại quan hệ, mỗi loại có ví dụ thật | Đầy đủ |
 | 7 | ≥4 sơ đồ tuần tự/hoạt động khớp thứ tự gọi | II.4: H4, H5, H6, H7 — thứ tự khớp tên phương thức thật | Đầy đủ |
 | 8 | Kiến trúc ≥3 tầng khớp package | II.1: bảng 4 tầng + chiều phụ thuộc; cổng 5 | Đầy đủ |

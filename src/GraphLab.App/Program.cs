@@ -162,6 +162,9 @@ class Program
             && double.TryParse(rest[7], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var zoom)
             && zoom > 0)
         {
+            // Fit trước rồi mới phóng: nếu phóng ngay trên phép đổi toạ độ mặc định (scale 1,
+            // gốc ở góc trên-trái) thì đồ thị bị cắt mất phần bên phải và không còn căn giữa.
+            canvas.FitToView();
             canvas.ZoomAt(new Avalonia.Point(width / 2.0, height / 2.0), zoom);
         }
 

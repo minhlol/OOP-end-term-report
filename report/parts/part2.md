@@ -35,15 +35,15 @@ Avalonia, và 116 ca kiểm thử chạy mà không khởi tạo Avalonia.
 
 ## II.2. Sơ đồ lớp
 
-![Hình H3 — sơ đồ lớp tổng thể, 68 kiểu](../figures/class-diagram.png){width=100%}
+![Hình H3 — sơ đồ lớp tổng thể, 69 kiểu](../figures/class-diagram.png){width=100%}
 
-*Hình H3 — sơ đồ lớp tổng thể: 68 kiểu, 206 thành viên, 90 quan hệ. Nguồn `diagrams/class-diagram.puml`.*
+*Hình H3 — sơ đồ lớp tổng thể: 69 kiểu, 209 thành viên, 90 quan hệ. Nguồn `diagrams/class-diagram.puml`.*
 
 Sơ đồ lớp chuẩn của báo cáo. Các mục sau đây trích "Hình H3", không vẽ lại.
 
-Sơ đồ vẽ đủ 68 kiểu trong mã nguồn, chia 9 gói: Domain (15 thực thể), Support (5 kiểu hỗ
-trợ), Algorithms (10), Steps (9), Layout (6), Rendering (7), Persistence & Service (5),
-Error (3), Presentation (8). Tổng cộng 206 thành viên và 90 quan hệ.
+Sơ đồ vẽ đủ 69 kiểu trong mã nguồn, chia 9 gói: Domain (15 thực thể), Support (5 kiểu hỗ
+trợ), Algorithms (10), Steps (9), Layout (7), Rendering (7), Persistence & Service (5),
+Error (3), Presentation (8). Tổng cộng 209 thành viên và 90 quan hệ.
 
 Sơ đồ đồng bộ với mã theo ba chiều, và cả ba đều được cổng 4 kiểm tự động:
 
@@ -65,7 +65,7 @@ bản nháp đầu:
 | `GraphService *-- Graph` | `GraphService --> Graph` | service không tạo ra đồ thị (repository tạo) |
 | (thiếu) | `VisualizationState ..> VertexVisualState` | bổ sung |
 
-### Vì sao 68 kiểu, không phải ít hơn
+### Vì sao 69 kiểu, không phải ít hơn
 
 Một lớp chỉ đáng giữ khi nó có lý do thay đổi riêng. Nhóm dùng năm tiêu chí: lớp phải
 làm được ít nhất một việc — tách một lý do đổi độc lập; đặt ranh giới kiến trúc giữa
@@ -85,7 +85,7 @@ Bảng dưới đây cho biết mỗi nhóm cơ chế giữ trách nhiệm gì.
 | **Algorithms** — `IGraphAlgorithm`, `ShortestPathAlgorithmBase` + hai lớp con, `FordFulkersonAlgorithm`, hai heuristic, ba factory, `DistanceLabel`, `ResidualNetwork`, `ResidualArc` | Lời gọi thuật toán rơi về `switch` theo id trong ViewModel. Ba thuật toán khác cấu trúc dữ liệu và điều kiện dừng (hàng đợi ưu tiên so với DFS trên mạng thặng dư), nên gộp thì `Solve()` thành một khối `switch`; mạng thặng dư cũng mất ranh giới riêng (BR5) |
 | **AlgorithmRun** — `ShortestPathRun`, `MaxFlowRun` | Hai lớp con không có trường chung (`GraphPath` + số đỉnh chốt so với `Augmentations` + `MinimumCut`); gộp thì một nửa số trường luôn `null` |
 | **Persistence & Service** — `IGraphRepository`, `CsvGraphRepository`, `JsonGraphRepository`, `GraphService`, `Fmt` | Tầng trình bày đọc/ghi tệp trực tiếp; phép chọn theo đuôi tệp tràn vào tầng ứng dụng thay vì nằm ở biên; đổi định dạng chạm tầng ứng dụng và BR9 không còn nơi cài |
-| **Layout** — `ILayoutStrategy`, ba lớp bố trí, `LayoutFactory`, `LayoutResult` | Mỗi lần thêm bố trí phải sửa ViewModel thay vì thêm lớp (III.4, phép đo 2) |
+| **Layout** — `ILayoutStrategy`, ba lớp bố trí, `LayoutFactory`, `LayoutResult`, `LayoutRefinement` | Mỗi lần thêm bố trí phải sửa ViewModel thay vì thêm lớp (III.4, phép đo 2) |
 | **Rendering** — `GraphRenderer`, `EdgeCurve`, `EdgeCurveBuilder`, `LabelLayout`, `GraphCanvas` | Phép vẽ không tách khỏi control nên không kiểm được nếu không dựng Avalonia |
 | **Presentation** — `GraphViewModel`, `ResultViewModel`, `PlaybackController`, `MainWindow`, `ObservableObjectBase` | Mất chỗ duy nhất biết cả service lẫn canvas; hoặc service bị kéo xuống control, phạm ranh giới tầng (cổng 5) |
 | **Error** — `GraphLabException`, hai lớp con, `ValidationIssue` | Mỗi nơi gọi tự `catch`; lỗi hệ thống lọt vào cùng nhánh với lỗi nghiệp vụ |

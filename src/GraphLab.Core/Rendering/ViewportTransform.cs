@@ -11,6 +11,11 @@ namespace GraphLab.Core.Rendering;
 /// <para>
 /// Quy ước: chỉ <em>vị trí</em> đi qua transform. Cỡ chữ, bán kính đỉnh và độ cong cạnh là
 /// hằng số pixel, nên zoom không làm nhãn trọng số to nhỏ bất thường.
+/// <para>
+/// Hệ toạ độ world là một <b>hình vuông đơn vị</b>: cả hai trục dùng chung một hệ số
+/// <c>BaseSize = min(width, height)</c> rồi căn giữa khung. Nếu nhân riêng trục x với width
+/// và trục y với height thì mọi bố trí bị kéo giãn theo tỉ lệ khung — vòng tròn thành elip
+/// và khoảng cách giữa các đỉnh không còn đều.
 /// </para>
 /// </summary>
 public readonly struct ViewportTransform
@@ -34,20 +39,25 @@ public readonly struct ViewportTransform
 
     public double OffsetY { get; }
 
-    public Vector2 ToScreen(double nx, double ny, double width, double height) =>
-        new(OffsetX + (nx * width * Scale), OffsetY + (ny * height * Scale));
+    /// <summary>Cạnh của hình vuông world trên màn hình — dùng chung cho cả hai trục.</summary>
+    private static double BaseSize(double width, double height) => Math.Min(width, height);
+
+    public Vector2 ToScreen(double nx, double ny, double width, double height)
+    {
+        var span = BaseSize(width, height) * Scale;
+        return new Vector2(OffsetX + (nx * span), OffsetY + (ny * span));
+    }
 
     public Vector2 ToScreen(Vector2 normalized, double width, double height) =>
         ToScreen(normalized.X, normalized.Y, width, height);
 
     public Vector2 ToWorld(Vector2 screen, double width, double height)
     {
-        var scaleX = width * Scale;
-        var scaleY = height * Scale;
+        var span = BaseSize(width, height) * Scale;
 
         return new Vector2(
-            scaleX <= 0 ? 0 : (screen.X - OffsetX) / scaleX,
-            scaleY <= 0 ? 0 : (screen.Y - OffsetY) / scaleY);
+            span <= 0 ? 0 : (screen.X - OffsetX) / span,
+            span <= 0 ? 0 : (screen.Y - OffsetY) / span);
     }
 
     public ViewportTransform Pan(double dx, double dy) => new(Scale, OffsetX + dx, OffsetY + dy);
@@ -71,16 +81,18 @@ public readonly struct ViewportTransform
 
         var anchor = ToWorld(screenAnchor, width, height);
         var scale = Math.Clamp(Scale * factor, minScale, maxScale);
+        var span = BaseSize(width, height) * scale;
 
         return new ViewportTransform(
             scale,
-            screenAnchor.X - (anchor.X * width * scale),
-            screenAnchor.Y - (anchor.Y * height * scale));
+            screenAnchor.X - (anchor.X * span),
+            screenAnchor.Y - (anchor.Y * span));
     }
 
     /// <summary>
     /// Vừa khung: đặt hộp bao của mọi đỉnh vào giữa khung vẽ, chừa lề <paramref name="margin"/>
-    /// pixel để nhãn ngoài cùng không bị cắt.
+    /// pixel để nhãn ngoài cùng không bị cắt. Giữ nguyên tỉ lệ: hộp bao được co đều theo
+    /// cạnh lớn hơn nên bố trí không bị bóp méo.
     /// </summary>
     public static ViewportTransform Fit(
         IReadOnlyDictionary<string, (double X, double Y)> positions,
@@ -110,17 +122,19 @@ public readonly struct ViewportTransform
 
         var spanX = Math.Max(maxX - minX, 1e-6);
         var spanY = Math.Max(maxY - minY, 1e-6);
-        var usableWidth = Math.Max(width - (2 * margin), 1);
-        var usableHeight = Math.Max(height - (2 * margin), 1);
+        var baseSize = BaseSize(width, height);
+        var usable = Math.Max(baseSize - (2 * margin), 1);
+        var scale = usable / (Math.Max(spanX, spanY) * baseSize);
 
-        var scale = Math.Min(usableWidth / (spanX * width), usableHeight / (spanY * height));
         if (double.IsNaN(scale) || double.IsInfinity(scale) || scale <= 0)
         {
             return Identity;
         }
 
-        var offsetX = ((width - (spanX * width * scale)) / 2) - (minX * width * scale);
-        var offsetY = ((height - (spanY * height * scale)) / 2) - (minY * height * scale);
+        var contentWidth = spanX * baseSize * scale;
+        var contentHeight = spanY * baseSize * scale;
+        var offsetX = ((width - contentWidth) / 2) - (minX * baseSize * scale);
+        var offsetY = ((height - contentHeight) / 2) - (minY * baseSize * scale);
 
         return new ViewportTransform(scale, offsetX, offsetY);
     }

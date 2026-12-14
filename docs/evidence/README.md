@@ -21,7 +21,7 @@ python scripts\check_evidence.py
 | Đạt / Thất bại | **116 / 0** |
 | Phân chia theo Owner | Minh 69/69, Hùng 47/47 |
 | Quy tắc nghiệp vụ có ca kiểm thử | 12/12 (BR1–BR12) |
-| Sơ đồ lớp khớp mã | 68 kiểu · 206 thành viên · 90 quan hệ |
+| Sơ đồ lớp khớp mã | 69 kiểu · 209 thành viên · 90 quan hệ |
 | Nhánh `demo/grid-layout` | 120 ca, 0 thất bại (116 trên `master` + 4 ca `GridLayoutTests`) |
 | Cổng đạt | **8/8** |
 

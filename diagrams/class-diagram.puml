@@ -308,6 +308,12 @@ package "Persistence & Service" as io #F1ECF7 {
       + SupportedIds : IReadOnlyList<string>
       + Create(id) : ILayoutStrategy
     }
+
+    class LayoutRefinement {
+      + DefaultMinDistance : double
+      + NormalizeUniform(ids, xs, ys, margin) : Dictionary<string, (double, double)>
+      + SpaceOut(input, minDistance, margin, passes) : Dictionary<string, (double, double)>
+    }
   }
 }
 

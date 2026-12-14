@@ -95,7 +95,7 @@ Chạy `python scripts/check_evidence.py` tại HEAD (`21018f2`):
 [PASS] 1. Điểm vào code của use case là thành viên thật  (97 tham chiếu)
 [PASS] 2. BR01–BR12 mỗi quy tắc có ít nhất một ca kiểm thử  (12/12)
 [PASS] 3. Số ca kiểm thử và phân chia, lấy từ .trx  (116 ca; 69/47)
-[PASS] 4. Sơ đồ lớp khớp mã nguồn (68 kiểu / 206 thành viên / 90 quan hệ)
+[PASS] 4. Sơ đồ lớp khớp mã nguồn (69 kiểu / 209 thành viên / 90 quan hệ)
 [PASS] 5. GraphLab.Core không phụ thuộc Avalonia  (0 vi phạm)
 [PASS] 6. Không có đường dẫn tuyệt đối trong src/  (0 vi phạm)
 [PASS] 7. Git: ≥10 commit/người, ≥20 tổng (minhlol=66, Đoàn Việt Hùng=10)

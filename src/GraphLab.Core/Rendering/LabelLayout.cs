@@ -32,6 +32,32 @@ public static class LabelLayout
             throw new ArgumentException("Cần ít nhất một vị trí ứng viên.", nameof(candidates));
         }
 
+        var chosen = TryPlace(candidates, width, height, occupied, padding);
+        if (chosen >= 0)
+        {
+            return chosen;
+        }
+
+        occupied.Add(Centered(candidates[0], width, height));
+        return 0;
+    }
+
+    /// <summary>
+    /// Như <see cref="Place"/> nhưng <b>không</b> đặt nhãn khi mọi ứng viên đều vướng: trả
+    /// <c>-1</c> và không thêm hộp nào. Dùng cho nhãn trọng số — trên đồ thị dày, bỏ một
+    /// nhãn đọc không nổi thì hình còn sạch hơn là đè chồng; phóng to sẽ làm nó xuất hiện lại
+    /// vì vị trí nhãn được tính lại theo toạ độ màn hình.
+    /// </summary>
+    public static int TryPlace(
+        IReadOnlyList<Vector2> candidates,
+        double width,
+        double height,
+        IList<LabelBox> occupied,
+        double padding = DefaultPadding)
+    {
+        ArgumentNullException.ThrowIfNull(candidates);
+        ArgumentNullException.ThrowIfNull(occupied);
+
         for (var i = 0; i < candidates.Count; i++)
         {
             var box = Centered(candidates[i], width, height);
@@ -42,8 +68,7 @@ public static class LabelLayout
             }
         }
 
-        occupied.Add(Centered(candidates[0], width, height));
-        return 0;
+        return -1;
     }
 
     public static LabelBox Centered(Vector2 center, double width, double height) =>
