@@ -21,11 +21,15 @@ python scripts\check_evidence.py
 | Phân chia theo Owner | Minh 39/39, Hùng 36/36 |
 | Quy tắc nghiệp vụ có ca kiểm thử | 11/11 (BR1–BR11) |
 | Sơ đồ lớp khớp mã | 59 kiểu · 161 thành viên · 77 quan hệ |
-| Ảnh được tham chiếu và tồn tại | 11 |
-| Cổng đạt | **7/8** |
+| Nhánh `demo/grid-layout` | 79 ca, 0 thất bại (75 trên `master` + 4 ca `GridLayoutTests`) |
+| Cổng đạt | **7/8** — cổng 7 là cổng duy nhất còn thiếu |
 
-Cổng **7 (Git)** chưa đạt: `master` có 5 commit, toàn bộ của Minh. Cần Hùng commit phần
-của mình từ máy Hùng (≥10 commit/người, ≥20 tổng). Nhóm **không** dùng `--author` để gán
-tên cho commit do người khác tạo.
+Cổng **7 (Git)** chưa đạt vì số commit theo người: `master` có 36 commit, trong đó Hùng
+**9** — còn thiếu **1** so với sàn 10/người (tổng đã vượt 20). Không có cách nào hợp lệ
+để bù bằng commit của người khác: cổng đọc `git log --format=%an`, nên commit phải do
+chính Hùng tạo từ máy Hùng. Nhóm **không** dùng `--author` và không lùi ngày commit.
+
+Khi Hùng có commit thứ 10, `check_evidence.py` báo `8 PASS · 0 FAIL` và `--strict` cũng
+đạt; khi đó sinh lại hai tệp trong thư mục này.
 
 > `*.trx` bị `.gitignore` chặn. Nếu cần đính kèm vào Git: `git add -f docs/evidence/team69.trx`.
