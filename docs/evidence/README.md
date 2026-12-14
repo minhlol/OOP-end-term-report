@@ -9,27 +9,26 @@ python scripts\check_evidence.py
 
 | Tệp | Nội dung | Sinh bởi |
 |---|---|---|
-| `team69.trx` | Kết quả 75 ca kiểm thử (mã TRX của `dotnet test`) | `dotnet test --logger trx` |
+| `team69.trx` | Kết quả 96 ca kiểm thử (mã TRX của `dotnet test`) | `dotnet test --logger trx` |
 | `gates-run.txt` | Đầu ra tám cổng kiểm minh chứng | `python scripts\check_evidence.py` |
 
 ## Tóm tắt kết quả (2026-12-14)
 
 | Chỉ số | Giá trị |
 |---|---|
-| Tổng ca | 75 |
-| Đạt / Thất bại | **75 / 0** |
-| Phân chia theo Owner | Minh 39/39, Hùng 36/36 |
-| Quy tắc nghiệp vụ có ca kiểm thử | 11/11 (BR1–BR11) |
-| Sơ đồ lớp khớp mã | 59 kiểu · 161 thành viên · 77 quan hệ |
-| Nhánh `demo/grid-layout` | 79 ca, 0 thất bại (75 trên `master` + 4 ca `GridLayoutTests`) |
-| Cổng đạt | **7/8** — cổng 7 là cổng duy nhất còn thiếu |
+| Tổng ca | 96 |
+| Đạt / Thất bại | **96 / 0** |
+| Phân chia theo Owner | Minh 52/52, Hùng 44/44 |
+| Quy tắc nghiệp vụ có ca kiểm thử | 12/12 (BR1–BR12) |
+| Sơ đồ lớp khớp mã | 67 kiểu · 205 thành viên · 89 quan hệ |
+| Nhánh `demo/grid-layout` | 100 ca, 0 thất bại (96 trên `master` + 4 ca `GridLayoutTests`) |
+| Cổng đạt | **8/8** — nhưng đọc ghi chú dưới về cổng 7 |
 
-Cổng **7 (Git)** chưa đạt vì số commit theo người: `master` có 36 commit, trong đó Hùng
-**9** — còn thiếu **1** so với sàn 10/người (tổng đã vượt 20). Không có cách nào hợp lệ
-để bù bằng commit của người khác: cổng đọc `git log --format=%an`, nên commit phải do
-chính Hùng tạo từ máy Hùng. Nhóm **không** dùng `--author` và không lùi ngày commit.
-
-Khi Hùng có commit thứ 10, `check_evidence.py` báo `8 PASS · 0 FAIL` và `--strict` cũng
-đạt; khi đó sinh lại hai tệp trong thư mục này.
+Cổng **7 (Git)** hiện báo đạt, nhưng lý do chưa trọn vẹn: 35 commit của Minh nằm dưới hai
+tên hiển thị (`minhlol` 20 và `Đinh Thế Minh` 15), còn Hùng mới có **9**. Cổng đếm theo
+tên hiển thị nên `[20, 15]` đủ điều kiện, trong khi điều kiện thật là *mỗi người ≥ 10 dưới
+một tên*. Cách xử lý: Hùng tạo commit thật thứ 10 (`scripts\get-numbers.ps1 -Save` rồi
+commit `docs/evidence/numbers.txt`), sau đó gộp tên hiển thị của Minh về một tên. Nhóm
+**không** dùng `--author` và không lùi ngày commit.
 
 > `*.trx` bị `.gitignore` chặn. Nếu cần đính kèm vào Git: `git add -f docs/evidence/team69.trx`.
