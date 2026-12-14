@@ -33,7 +33,7 @@ PASS, FAIL, SKIP = "PASS", "FAIL", "SKIP"
 # ngưỡng nộp (rubric) và ngưỡng mục tiêu (nhóm tự đặt)
 MIN_TESTS, MIN_TESTS_PER_OWNER = 20, 10
 TARGET_TESTS, TARGET_PER_OWNER = 28, 14
-BR_COUNT = 11
+BR_COUNT = 12
 MIN_COMMITS_PER_OWNER, MIN_COMMITS_TOTAL = 10, 20
 OWNERS = ("Minh", "Hùng")
 
@@ -61,7 +61,13 @@ def norm(text: str) -> str:
 
 
 def is_build_artifact(path: Path) -> bool:
-    return bool({p.lower() for p in path.parts} & {"bin", "obj", ".git", "node_modules"})
+    parts = {p.lower() for p in path.parts}
+    if parts & {"bin", "obj", ".git", "node_modules"}:
+        return True
+
+    # `report/build/` là bản ghép do build_report.py sinh ra từ report/parts/*.md — đó là
+    # bản sao, không phải nguồn. Đếm nó sẽ nhân đôi mọi tham chiếu và mọi ảnh.
+    return "report" in parts and "build" in parts
 
 
 def iter_files(base: Path, patterns: tuple[str, ...]) -> list[Path]:
