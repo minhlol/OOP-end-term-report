@@ -80,14 +80,15 @@ bất kỳ đoạn mã nào, và sẽ không dùng câu "phần đó do AI viế
 
 ## 6. Lần kiểm chứng độc lập của Hùng
 
-Chạy lại toàn bộ trên máy thứ hai (Windows, .NET SDK 10.0.4xx) ngày ...
-Kết quả: `dotnet build` 0 lỗi; `dotnet test` <số> ca, 0 thất bại; `check_evidence.py`
-<tổng> PASS, trong đó cổng 7 chưa đạt vì phần báo cáo chưa commit.
+Chạy lại toàn bộ trên máy thứ hai (Windows 11, .NET SDK 10.0.404) ngày 14/12/2026.
+Kết quả: `dotnet build` 0 lỗi; `dotnet test` **75 ca, 0 thất bại**;
+`check_evidence.py` báo **7 PASS · 1 FAIL**, trong đó cổng 7 là cổng duy nhất chưa đạt —
+không phải vì thiếu việc, mà vì số commit của tôi lúc đó mới là 9/10.
 
 Đối chiếu tay ba khẳng định dễ sai nhất trong báo cáo:
 
 | Khẳng định | Kiểm bằng | Kết quả |
 |---|---|---|
-| A\* chốt ít đỉnh hơn Dijkstra trên `grid-consistent` `00 → 04` | chạy cả hai, đọc `ShortestPathRun.SettledCount` | <số> so với <số> |
+| A\* chốt ít đỉnh hơn Dijkstra trên `grid-consistent` `00 → 04` | chạy cả hai, đọc `ShortestPathRun.SettledCount` | **5** so với **11** |
 | BR7 từ chối trước khi ghi bước nào | mở `grid-inconsistent` + A\* + Euclid, xem `recorder.Count` | 0 bước |
 | BR9 nạp lỗi không thay đồ thị đang mở | nạp `small-weighted`, rồi nạp `malformed.csv` | đồ thị cũ còn nguyên |
