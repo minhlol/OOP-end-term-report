@@ -24,16 +24,16 @@ OOP-end-term report/
 │   └── GraphLab.App/               # Avalonia: Views, ViewModels, Controls
 │       ├── ViewModels/             # GraphViewModel, ResultViewModel
 │       └── Controls/               # GraphCanvas, GraphRenderer, PlaybackController
-├── tests/GraphLab.Tests/           # 16 tệp kiểm thử, 108 ca
+├── tests/GraphLab.Tests/           # 17 tệp kiểm thử, 111 ca
 ├── diagrams/                       # nguồn PlantUML (.puml) — sinh hình bằng script
 ├── report/                         # báo cáo Markdown + figures (PNG sinh tự động)
-├── data/graphs/                    # 5 bộ dữ liệu mẫu
+├── data/graphs/                    # 11 bộ dữ liệu mẫu
 ├── scripts/check_evidence.py       # 8 cổng minh chứng
 ├── docs/                           # DEMO, QA-BANK, GIT-WORKFLOW, HANDOFF-HUNG, evidence/, demo/
 └── dist/                           # sản phẩm đóng gói (không commit)
 ```
 
-**Kích thước:** 69 tệp `.cs` trong `src/` (3 900 dòng không trống), 16 tệp kiểm thử, 108 ca kiểm thử.
+**Kích thước:** 69 tệp `.cs` trong `src/` (3 900 dòng không trống), 16 tệp kiểm thử, 111 ca kiểm thử.
 
 ### Ghim SDK
 
@@ -81,7 +81,7 @@ thay vì lỗi. Nhờ vậy chạy được từ bất kỳ thư mục nào.
 `IncludeNativeLibrariesForSelfExtract` thì phần native vẫn nằm rời và exe copy một mình
 sẽ không chạy.
 
-### Năm bộ dữ liệu có vai trò kiểm chứng
+### Mười một bộ dữ liệu có vai trò kiểm chứng
 
 | Tệp | Vai trò | Điều nó chứng minh |
 |---|---|---|
@@ -90,9 +90,19 @@ sẽ không chạy.
 | `grid-consistent.csv` | Lưới 5×4, `w ≥ d` | A\* hợp lệ; cặp `00→04`: Dijkstra chốt 11, A\* chốt 5 |
 | `grid-inconsistent.csv` | Lưới, `w < d` | BR7 **từ chối**, không tự thay bằng `h = 0` |
 | `malformed.csv` | Dòng 5 sai | BR8 báo **đúng số dòng** |
+| `directed-weighted.csv` | 6 đỉnh có hướng, **không** sức chứa | Dijkstra `s→t = 11`; Ford–Fulkerson → **BR5** (thiếu sức chứa từng cạnh) |
+| `negative-edge.csv` | Một cạnh `w = −1.5` | BR3 **cho nạp**; Dijkstra/A\* → **BR12**, 0 bước |
+| `parallel-loop.csv` | Cạnh song song + cạnh tự thân | id `A->B`, `A->B#2`, `C->C`; Dijkstra `A→C = 6`; vẽ chùm cung hai phía và vòng phía trên đỉnh |
+| `no-coords.csv` | Toạ độ thuật toán để trống | A\* + Euclid → **BR7** (thiếu toạ độ); Dijkstra `A→D = 6` |
+| `disconnected.csv` | Tam giác, cặp rời, đỉnh cô lập | `A→F` → "không có đường đi"; `D→E = 1` |
+| `mesh-6x6.csv` | Lưới 6×6, 36 đỉnh 60 cạnh, `w = d` | A\* hợp lệ trên đồ thị lớn hơn: `00→05` Dijkstra chốt 16, A\* chốt 6; `00→55 = 1000` |
 
 Bộ `grid-inconsistent` không thừa: nếu thiếu nó, BR7 chỉ tồn tại trong báo cáo mà không
-có bằng chứng chạy được rằng nó **thực thi**.
+có bằng chứng chạy được rằng nó **thực thi**. Sáu bộ thêm sau (`directed-weighted` trở đi)
+mỗi bộ nhắm đúng một nhánh mà năm bộ đầu chưa chạm tới: BR5 theo *từng cạnh*, BR12, cạnh
+song song/cạnh tự thân, BR7 *thiếu toạ độ*, đồ thị không liên thông, và một đồ thị đủ lớn
+để thử zoom/pan. Chúng cũng là dữ liệu để ca `AllSampleDatasetsLoad_ExceptTheDeliberatelyBrokenOne`
+quét qua — thêm tệp mẫu mà quên kiểm thì ca đó vẫn nạp thử.
 
 ## V.2. Giao diện và hình ảnh
 
@@ -203,25 +213,25 @@ không cần biết tới khung nhìn.
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 108, Skipped: 0, Total: 108
+# Passed! - Failed: 0, Passed: 111, Skipped: 0, Total: 111
 ```
 
 Cổng 3 của `check_evidence.py` đọc **tệp `.trx`** (không đếm `[Fact]` trong mã) và lấy
 thuộc tính `Owner` từ mỗi ca. Lý do: một `[Theory]` có 4 dòng `InlineData` là **4 ca thực
 thi**, và đếm `[Fact]` sẽ báo sai.
 
-Kết quả hiện tại: **108 ca, 0 thất bại — Minh 61, Hùng 47.**
+Kết quả hiện tại: **111 ca, 0 thất bại — Minh 64, Hùng 47.**
 
 ### Phân bố theo mô-đun
 
 | Người | Tệp | Ca |
 |---|---|---:|
-| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `LayoutQualityTests` (6), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (5), `GraphViewModelTests` (3), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **61** |
+| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `LayoutQualityTests` (6), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (8), `GraphViewModelTests` (3), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **64** |
 | **Hùng** | `LayoutTests` (11), `FordFulkersonTests` (9), `DijkstraTests` (7), `AStarTests` (7), `RenderingGeometryTests` (5), `AlgorithmFactoryTests` (4), `GraphServiceTests` (4) | **47** |
-| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 112** |
+| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 115** |
 
-Con số trên là **108 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
-`demo/grid-layout`, nên tổng khi áp patch là 112. Cả hai con số đều lấy từ `.trx`, không
+Con số trên là **111 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
+`demo/grid-layout`, nên tổng khi áp patch là 115. Cả hai con số đều lấy từ `.trx`, không
 đếm `[Fact]`.
 
 Hai người đều vượt mục tiêu 14 ca/người.
@@ -249,7 +259,7 @@ Hai người đều vượt mục tiêu 14 ca/người.
 | "Timeline và trạng thái không lệch nhau" | `SeekTo(0)` rồi kiểm trạng thái rỗng, `SeekTo(Count)` rồi kiểm trạng thái cuối — đi cả hai chiều |
 | "Undo không trôi sau nhiều lần tua" | `Apply`/`Undo` **ghi lại giá trị**, không tính ngược — nên không có sai số tích luỹ để test |
 | "Đổi bố trí không đổi kết quả" | `ChoosingALayoutDoesNotChangeTheAlgorithmResult` so đường đi và chi phí giữa hai lần chạy |
-| "Core không phụ thuộc giao diện" | 108 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
+| "Core không phụ thuộc giao diện" | 111 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
 | "Bố trí này đẹp hơn bố trí kia" | không kiểm bằng mắt: `LayoutQualityTests` đếm **số giao cắt** và **độ dài cạnh trung bình** của `LayoutResult` rồi so hai cách xếp (xem V.2) |
 
 **Điều bộ kiểm thử không chứng minh:** rằng các ca kiểm thử có ý nghĩa. Một ca chỉ gọi
@@ -339,7 +349,7 @@ chỉ tìm cạnh tệp chạy (vá: tìm ngược lên gốc repo như nhánh `
 | Mảng | Minh | Hùng |
 |---|---|---|
 | Mã nguồn | `Model`, `Steps`, `Persistence`, `Services`, `Error`, `Util`, `Rendering` | `Algorithms`, `Layout`, `App` (View, ViewModel, Control) |
-| Kiểm thử | 61 ca | 47 ca |
+| Kiểm thử | 64 ca | 47 ca |
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
@@ -352,8 +362,8 @@ và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Phụ lục E.3).
 
 | Mục tiêu | Kết quả | Bằng chứng |
 |---|---|---|
-| Cài đặt đúng ba thuật toán | Đạt | 108 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
-| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 108 ca chạy không khởi tạo Avalonia |
+| Cài đặt đúng ba thuật toán | Đạt | 111 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
+| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 111 ca chạy không khởi tạo Avalonia |
 | Timeline tua lui/phát lại được, có giải thích | Đạt | Command + Observer; 10 ca cho `StepRecorder` |
 | Đóng gói chạy được trên máy khác | Đạt | Một tệp exe 47.5 MB, chạy từ thư mục copy, không cần .NET |
 | Tám use case | Đạt | Bảng đặc tả I.3; cổng 1 kiểm điểm vào code |

@@ -1,4 +1,5 @@
-using System.IO;
+﻿using System.IO;
+using System.Linq;
 using GraphLab.Core.Error;
 using GraphLab.Core.Model;
 using GraphLab.Core.Persistence;
@@ -104,5 +105,52 @@ public class CsvRepositoryTests
             File.Delete(first);
             File.Delete(second);
         }
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void AllSampleDatasetsLoad_ExceptTheDeliberatelyBrokenOne()
+    {
+        var dir = System.IO.Path.GetDirectoryName(TestData.Path("small-weighted.csv"))!;
+        var files = Directory.GetFiles(dir, "*.csv");
+
+        Assert.True(files.Length >= 11, $"phải còn đủ bộ mẫu, thấy {files.Length} tệp");
+
+        foreach (var file in files)
+        {
+            var name = System.IO.Path.GetFileName(file);
+            if (name == "malformed.csv")
+            {
+                Assert.Throws<ValidationException>(() => _repo.Load(file));
+                continue;
+            }
+
+            var graph = _repo.Load(file);
+            Assert.True(graph.VertexCount > 0, $"{name} phải có ít nhất một đỉnh");
+        }
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void SampleParallelAndSelfLoop_HaveDistinctIds()
+    {
+        var graph = _repo.Load(TestData.Path("parallel-loop.csv"));
+
+        Assert.Equal(
+            new[] { "A->B", "A->B#2", "B->C", "C->C", "A->C" },
+            graph.Edges.Select(e => e.Id));
+
+        var loop = graph.Edges.Single(e => e.Id == "C->C");
+        Assert.Equal(loop.From.Id, loop.To.Id);
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void SampleWithoutCoordinates_HasNoAlgorithmicCoordinates()
+    {
+        var graph = _repo.Load(TestData.Path("no-coords.csv"));
+
+        Assert.Equal(4, graph.VertexCount);
+        Assert.All(graph.Vertices, v => Assert.False(v.HasAlgorithmicCoordinates));
     }
 }

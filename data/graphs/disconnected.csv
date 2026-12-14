@@ -1,0 +1,13 @@
+# Do thi khong lien thong: tam giac A-B-C (A->C = 5), cap D-E, va dinh co lap F.
+# Chon A -> F se ra "khong co duong di"; chon D -> E van chay (1).
+graph,disconnected,UNDIRECTED
+vertex,A,A,40,40
+vertex,B,B,160,40
+vertex,C,C,100,140
+vertex,D,D,300,40
+vertex,E,E,420,40
+vertex,F,F,420,160
+edge,A,B,2
+edge,B,C,3
+edge,A,C,9
+edge,D,E,1

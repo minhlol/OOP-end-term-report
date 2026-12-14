@@ -1,0 +1,11 @@
+# Canh song song (A->B, A->B#2) va canh tu than (C->C): id lien tiep do Graph cap.
+# Dung de thu ve: chum cung hai phia cho canh song song, vong phia tren dinh cho canh tu than.
+graph,parallel-loop,DIRECTED
+vertex,A,A,60,80
+vertex,B,B,300,60
+vertex,C,C,470,230
+edge,A,B,4
+edge,A,B,9
+edge,B,C,2
+edge,C,C,5
+edge,A,C,7

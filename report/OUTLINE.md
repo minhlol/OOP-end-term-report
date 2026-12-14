@@ -244,7 +244,7 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 
 **V.2. Giao diện và dữ liệu mẫu** — *dòng 18*
 - H8: 3 ảnh (bước đầu / giữa / kết quả) của **cùng một** lần chạy.
-- 5 bộ dữ liệu: `small-weighted`, `flow-directed`, `grid-consistent`, `grid-inconsistent`, `malformed`
+- 11 bộ dữ liệu: `small-weighted`, `flow-directed`, `grid-consistent`, `grid-inconsistent`, `malformed`, `directed-weighted`, `negative-edge`, `parallel-loop`, `no-coords`, `disconnected`, `mesh-6x6`
   — mỗi bộ một câu nêu mục đích và điều nó chứng minh.
 
 **V.3. Kiểm thử** — *dòng 18*

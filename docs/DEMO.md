@@ -88,17 +88,30 @@ Trên lưới này đúng, nên heuristic nhất quán."*
    `Dòng 5: trọng số không phải số: 'khong-phai-so'`.
 2. Mở lại `small-weighted.csv` → đồ thị cũ vẫn nguyên. Nói: *"BR9 — nạp lỗi không
    thay đồ thị đang mở; service chỉ gán sau khi phân tích xong toàn bộ tệp."*
-3. Chọn **ford-fulkerson** trên đồ thị vô hướng → báo lỗi BR5.
-4. Nếu có tệp mẫu chứa cạnh âm: chạy **dijkstra** → báo lỗi `BR12` kèm tên cạnh
-   (`A->B#2 (w=-1.5)`), và **không** có bước nào được ghi. Nói: *"cạnh âm là dữ liệu
+3. Chọn **ford-fulkerson** trên đồ thị vô hướng → báo lỗi BR5. Mở `directed-weighted.csv`
+   rồi chọn ford-fulkerson → **BR5 lần hai, khác nội dung**: *"mỗi cạnh phải có sức chứa"*
+   (đồ thị có hướng nhưng cạnh là `WeightedEdge`, không phải `FlowEdge`).
+4. Mở `negative-edge.csv` → chạy **dijkstra** → báo lỗi `BR12` kèm tên cạnh
+   (`B->C (w=-1.5)`), và **không** có bước nào được ghi. Nói: *"cạnh âm là dữ liệu
    hợp lệ — BR3 chỉ đòi trọng số hữu hạn; điều kiện không âm là của riêng Dijkstra
    và A\*, nên nó được kiểm trong lớp thuật toán, không phải trong lớp cạnh."*
+
+## 4b. Các bộ dữ liệu khác để thử khi bị hỏi (1 phút)
+
+| Mở tệp | Chạy | Kỳ vọng |
+|---|---|---|
+| `negative-edge.csv` | dijkstra | BR12, tên cạnh âm, 0 bước |
+| `directed-weighted.csv` | dijkstra `s→t` / ford-fulkerson | 11, đường `s,b,c,d,t` / BR5 (thiếu sức chứa) |
+| `parallel-loop.csv` | dijkstra `A→C` | 6; thấy 2 cung song song `A→B`(4), `A→B#2`(9) và vòng `C→C`(5) |
+| `no-coords.csv` | dijkstra / astar + euclid | `A→D = 6` / BR7 *thiếu toạ độ* |
+| `disconnected.csv` | dijkstra `A→F` / `D→E` | "Không có đường từ A tới F" / 1 |
+| `mesh-6x6.csv` | dijkstra vs astar `00→05` | 500; Dijkstra chốt **16**, A\* chốt **6**; zoom quanh con trỏ để thử |
 
 ## 5. Kiểm thử và đóng gói (1 phút)
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 108
+# Passed! - Failed: 0, Passed: 111
 python scripts\check_evidence.py
 # 8 cổng: BR 12/12, sơ đồ 68 kiểu khớp mã, Core không phụ thuộc Avalonia
 ```

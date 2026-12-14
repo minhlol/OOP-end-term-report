@@ -401,7 +401,7 @@ MainWindow.OnRun
 ```
 
 Không có mũi tên nào từ `Core` quay lại `App`. Đây là điều kiện để
-`GraphLab.Tests` kiểm được toàn bộ logic mà không dựng giao diện: **108 ca kiểm thử chạy
+`GraphLab.Tests` kiểm được toàn bộ logic mà không dựng giao diện: **111 ca kiểm thử chạy
 mà không khởi tạo Avalonia**.
 
 Hệ quả thực dụng của ranh giới này: chế độ dòng lệnh `--render` gọi đúng

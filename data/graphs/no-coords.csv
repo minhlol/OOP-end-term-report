@@ -1,0 +1,11 @@
+# Khong co toa do thuat toan (hai cot x, y de trong): astar + euclid PHAI tu choi (BR7),
+# con dijkstra van chay binh thuong (A -> D = 6 qua A-B-C-D).
+graph,no-coords,UNDIRECTED
+vertex,A,A,,
+vertex,B,B,,
+vertex,C,C,,
+vertex,D,D,,
+edge,A,B,1
+edge,B,C,2
+edge,C,D,3
+edge,A,D,7

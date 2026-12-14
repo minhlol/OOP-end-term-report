@@ -1,0 +1,11 @@
+# Co canh am: du lieu HOP LE theo BR3 (chi doi trong so huu han),
+# nhung dijkstra va astar PHAI tu choi (BR12) truoc khi ghi buoc nao.
+graph,negative-edge,UNDIRECTED
+vertex,A,A,0,0
+vertex,B,B,150,0
+vertex,C,C,300,0
+vertex,D,D,450,0
+edge,A,B,4
+edge,B,C,-1.5
+edge,C,D,2
+edge,A,D,10

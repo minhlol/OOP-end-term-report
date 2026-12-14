@@ -1,0 +1,20 @@
+# Do thi co huong, co trong so, KHONG co suc chua (moi canh la WeightedEdge).
+# Dung de thu: dijkstra (duong ngan nhat s -> t = 11), bo tri layered,
+# va ford-fulkerson -> BR5 (can moi canh co suc chua).
+graph,directed-weighted,DIRECTED
+vertex,s,s,0,150
+vertex,a,a,150,60
+vertex,b,b,150,240
+vertex,c,c,300,150
+vertex,d,d,450,240
+vertex,t,t,600,150
+edge,s,a,3
+edge,s,b,5
+edge,a,b,4
+edge,a,c,6
+edge,a,t,9
+edge,b,c,1
+edge,b,d,4
+edge,c,d,2
+edge,c,t,7
+edge,d,t,3
