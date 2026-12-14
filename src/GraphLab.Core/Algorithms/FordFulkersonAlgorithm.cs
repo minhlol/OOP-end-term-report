@@ -67,7 +67,8 @@ public sealed class FordFulkersonAlgorithm : IGraphAlgorithm
             vertexIds.AddRange(path.Select(a => a.To.Id));
             augmentations.Add(new Augmentation(vertexIds, bottleneck, total));
 
-            ShowFlowOnEdges(graph, network, path, recorder);
+            ClearAnnotations(recorder);
+            ShowFlowOnEdges(graph, network, path, bottleneck, recorder);
             recorder.Record(new MetricUpdateStep(recorder.State, "Luồng", before, total));
         }
 
@@ -100,16 +101,24 @@ public sealed class FordFulkersonAlgorithm : IGraphAlgorithm
         Graph graph,
         ResidualNetwork network,
         IReadOnlyList<ResidualArc> path,
+        double bottleneck,
         StepRecorder recorder)
     {
         // Xét MỌI cung trên đường, kể cả cung ngược: đẩy trên cung ngược là huỷ luồng của
         // cạnh gốc, nên nhãn của cạnh đó cũng phải được cập nhật. Nếu chỉ xét cung xuôi,
         // một lần huỷ luồng sẽ để nhãn hiển thị sai (cao hơn luồng thật).
-        foreach (var edgeId in path.Select(a => a.Id[..^1]).Distinct())
+        foreach (var group in path.GroupBy(a => a.Id[..^1], StringComparer.Ordinal))
         {
+            var edgeId = group.Key;
             var edge = graph.Edges.FirstOrDefault(e => e.Id == edgeId) as FlowEdge;
             var forward = network.Forward(edgeId);
             var used = edge is null ? 0 : edge.Capacity - forward.ResidualCapacity;
+
+            // Cung ngược trên đường nghĩa là lần này luồng của cạnh gốc bị giảm.
+            var pushed = group.Sum(a => a.IsReverse ? -bottleneck : bottleneck);
+            IReadOnlyList<string>? notes = Math.Abs(pushed) < Epsilon
+                ? null
+                : new[] { pushed > 0 ? $"+{Fmt.Number(pushed)}" : $"-{Fmt.Number(-pushed)}" };
 
             var state = recorder.State;
             var before = state.GetEdge(edgeId);
@@ -117,7 +126,30 @@ public sealed class FordFulkersonAlgorithm : IGraphAlgorithm
                 state,
                 edgeId,
                 before,
-                before with { Label = $"{Fmt.Number(used)}/{Fmt.Number(edge?.Capacity ?? 0)}" }));
+                before with
+                {
+                    Label = $"{Fmt.Number(used)}/{Fmt.Number(edge?.Capacity ?? 0)}",
+                    ReverseResidual = used,
+                    Annotations = notes,
+                }));
+        }
+    }
+
+    /// <summary>
+    /// Xoá chú thích "lượng vừa đẩy" của lần tăng luồng trước, để nhãn chỉ đánh dấu đường
+    /// đang xét chứ không tích luỹ dấu vết của mọi lần đẩy đã qua.
+    /// </summary>
+    private static void ClearAnnotations(StepRecorder recorder)
+    {
+        var state = recorder.State;
+        foreach (var (edgeId, visual) in state.Edges)
+        {
+            if (visual.Annotations is null)
+            {
+                continue;
+            }
+
+            recorder.Record(new EdgeStateStep(state, edgeId, visual, visual with { Annotations = null }));
         }
     }
 
@@ -179,14 +211,19 @@ public sealed class FordFulkersonAlgorithm : IGraphAlgorithm
     {
         foreach (var edge in graph.Edges.OfType<FlowEdge>())
         {
-            var used = edge.Capacity - network.Forward(edge.Id).ResidualCapacity;
+            var forward = network.Forward(edge.Id);
+            var used = edge.Capacity - forward.ResidualCapacity;
             var state = recorder.State;
             var before = state.GetEdge(edge.Id);
             recorder.Record(new EdgeStateStep(
                 state,
                 edge.Id,
                 before,
-                before with { Label = $"{Fmt.Number(used)}/{Fmt.Number(edge.Capacity)}" }));
+                before with
+                {
+                    Label = $"{Fmt.Number(used)}/{Fmt.Number(edge.Capacity)}",
+                    ReverseResidual = used,
+                }));
         }
     }
 

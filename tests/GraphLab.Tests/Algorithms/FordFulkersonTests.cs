@@ -140,4 +140,52 @@ public class FordFulkersonTests
         Assert.Equal(totals.OrderBy(t => t), totals);
         Assert.Equal(23, totals[^1], 6);
     }
+
+    [Fact]
+    [Trait("Owner", "Hùng")]
+    public void ReverseResidualEqualsFlow_SoReverseArrowsMarkOnlyRealFlow()
+    {
+        var (graph, recorder) = LoadFlow();
+        _ = new FordFulkersonAlgorithm().Solve(graph, new AlgorithmParameters("s", "t"), recorder);
+
+        foreach (var edge in graph.Edges.OfType<FlowEdge>())
+        {
+            var state = recorder.State.GetEdge(edge.Id);
+            var used = double.Parse(
+                state.Label!.Split('/')[0],
+                System.Globalization.CultureInfo.InvariantCulture);
+
+            // Cung ngược tồn tại đúng bằng luồng đang có: nhãn và mũi tên ngược không thể lệch nhau.
+            Assert.True(state.ReverseResidual.HasValue, $"thiếu sức chứa dư ngược cho {edge.Id}");
+            Assert.Equal(used, state.ReverseResidual!.Value, 6);
+        }
+    }
+
+    [Fact]
+    [Trait("Owner", "Hùng")]
+    public void FordFulkerson_CancelsFlowThroughReverseArc_AndLabelFollowsTheDecrease()
+    {
+        // Thứ tự cạnh được chọn để DFS đi s→b→a→t ở lần tăng thứ hai, tức là đẩy trên cung
+        // NGƯỢC b→a và huỷ luồng của a→b. Nếu nhãn chỉ cộng mà không trừ, a→b sẽ hiện 1/1
+        // trong khi luồng thật đã về 0.
+        var graph = new Graph("huy-luong", isDirected: true);
+        var s = graph.AddVertex("s");
+        var a = graph.AddVertex("a");
+        var b = graph.AddVertex("b");
+        var t = graph.AddVertex("t");
+        graph.AddEdge(new FlowEdge("s->b", s, b, 0, 1));
+        graph.AddEdge(new FlowEdge("s->a", s, a, 0, 1));
+        graph.AddEdge(new FlowEdge("a->t", a, t, 0, 1));
+        graph.AddEdge(new FlowEdge("a->b", a, b, 0, 1));
+        graph.AddEdge(new FlowEdge("b->t", b, t, 0, 1));
+
+        var recorder = new StepRecorder(new VisualizationState());
+        var run = (MaxFlowRun)new FordFulkersonAlgorithm()
+            .Solve(graph, new AlgorithmParameters("s", "t"), recorder);
+
+        Assert.Equal(2, run.MaxFlow, 6);
+        Assert.Equal("0/1", recorder.State.GetEdge("a->b").Label);
+        Assert.Equal("1/1", recorder.State.GetEdge("b->t").Label);
+        Assert.Equal(0, recorder.State.GetEdge("a->b").ReverseResidual!.Value, 6);
+    }
 }
