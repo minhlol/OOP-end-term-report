@@ -7,14 +7,36 @@ Hai máy, hai danh tính. Đây là điều kiện để lịch sử Git phản 
 ```powershell
 # Máy của Minh
 git config --global user.name  "Đinh Thế Minh"
-git config --global user.email "202418942@st.example.edu.vn"
+git config --global user.email "2418942minh.dt@sis.hust.edu.vn"
 
 # Máy của Hùng
 git config --global user.name  "Đoàn Việt Hùng"
-git config --global user.email "202418910@st.example.edu.vn"
+git config --global user.email "241891hung.dv0@sis.hust.edu.vn"
 ```
 
 Kiểm tra: `git config user.name` và `git config user.email` phải khác nhau trên hai máy.
+
+### Điều kiện để commit được gán cho tài khoản GitHub
+
+GitHub gán commit theo **email**, không theo `user.name`. Vì vậy địa chỉ ở trên phải
+được thêm vào **chính tài khoản GitHub của người đó**: Settings → Emails → *Add email
+address* → xác nhận thư. Nếu không, commit vẫn nằm trong repo nhưng GitHub hiển thị nó
+dưới một tác giả không có tài khoản, và danh sách contributor thiếu người đó.
+
+Hai cách hợp lệ:
+
+| Cách | `user.email` | Khi nào dùng |
+|---|---|---|
+| Email trường đã liên kết | `241891hung.dv0@sis.hust.edu.vn` | Mặc định — đúng cho bài nộp học phần |
+| Địa chỉ noreply của GitHub | `<id>+<username>@users.noreply.github.com` | Khi không muốn công khai email trường; `<id>` là số trong URL hồ sơ |
+
+Kiểm sau khi commit và push: mở commit trên GitHub, ảnh đại diện cạnh tên tác giả phải
+trỏ về tài khoản của người đó (bấm vào tên sẽ ra hồ sơ). Hoặc kiểm ngay trên máy:
+
+```powershell
+git --no-pager log --format="%an <%ae>" -n 5
+git --no-pager shortlog -sn --no-merges HEAD     # đếm theo tên hiển thị
+```
 
 > Lưu ý: đừng dùng cờ `--author` để gán tên người khác cho một commit mình tạo. Lịch sử
 > sai tác giả là điều dễ phát hiện (thời điểm commit, người push, nội dung công việc) và

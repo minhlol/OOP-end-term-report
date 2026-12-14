@@ -22,10 +22,32 @@ nhận phần việc từ Minh, xác minh, rồi commit thành **11 commit** đ�
 
 ```powershell
 git config --global user.name  "Đoàn Việt Hùng"
-git config --global user.email "202418910@st.example.edu.vn"
+git config --global user.email "241891hung.dv0@sis.hust.edu.vn"
 git config --global user.name        # phải in ra: Đoàn Việt Hùng
 git config --global user.email       # phải in ra email của Hùng
 ```
+
+### 1.1b. Email phải gắn với tài khoản GitHub của bạn
+
+GitHub gán commit theo **email**, không theo tên hiển thị. Trước khi commit, thêm địa
+chỉ trên vào tài khoản của bạn: **Settings → Emails → Add email address → xác nhận thư**.
+
+Không làm bước này thì commit vẫn vào repo, nhưng GitHub hiển thị nó dưới một tác giả
+không có tài khoản: hồ sơ của bạn không tăng đóng góp, và danh sách contributor của repo
+thiếu bạn.
+
+Kiểm nhanh sau khi push commit đầu tiên: mở commit trên GitHub, bấm vào tên tác giả —
+phải ra đúng hồ sơ của bạn. Nếu bấm không ra gì, email chưa được liên kết.
+
+Nếu bạn không muốn công khai email trường, dùng địa chỉ noreply của GitHub thay thế:
+
+```powershell
+# <id> lấy từ chính hồ sơ: github.com/settings/emails liệt kê sẵn địa chỉ noreply
+git config --global user.email "<id>+<username>@users.noreply.github.com"
+```
+
+Đã có ba commit của bạn trong lịch sử (H4, H5, H6) mang địa chỉ trường; liên kết email
+trường là đủ, không phải viết lại lịch sử.
 
 Nếu hai lệnh kiểm tra in ra tên của Minh, dừng lại và sửa — commit sai tác giả không sửa
 được sau khi đã push mà không viết lại lịch sử công khai.
