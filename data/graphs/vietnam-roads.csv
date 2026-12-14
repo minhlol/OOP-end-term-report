@@ -1,0 +1,92 @@
+# Mạng đường bộ 35 thành phố Việt Nam, vô hướng, có trọng số = khoảng cách đường bộ xấp xỉ (km).
+# Toạ độ thuật toán (x, y) là kinh độ/vĩ độ quy đổi ~103 km/độ kinh, ~111 km/độ vĩ, nên
+# khoảng cách Euclid giữa hai thành phố <= trọng số cạnh (w >= d): A* + euclid hợp lệ (BR7).
+# Nguồn khoảng cách: Quốc lộ 1A và các tuyến chính, làm tròn tới 5 km.
+# Nhãn đỉnh là viết tắt để vẽ đọc được ở 35 đỉnh: HN Hà Nội, HP Hải Phòng, HL Hạ Long, LS Lạng Sơn,
+# CB Cao Bằng, HG Hà Giang, LC Lào Cai, ĐBP Điện Biên Phủ, SL Sơn La, HB Hòa Bình, TN Thái Nguyên,
+# BG Bắc Giang, BN Bắc Ninh, HD Hải Dương, NĐ Nam Định, NB Ninh Bình, TH Thanh Hóa, V Vinh,
+# ĐH Đồng Hới, H Huế, ĐN Đà Nẵng, QNg Quảng Ngãi, QNh Quy Nhơn, PL Pleiku, BMT Buôn Ma Thuột,
+# NT Nha Trang, ĐL Đà Lạt, HCM TP. Hồ Chí Minh, BH Biên Hòa, VT Vũng Tàu, MT Mỹ Tho,
+# CT Cần Thơ, LX Long Xuyên, RG Rạch Giá, CM Cà Mau.
+graph,vietnam-roads,UNDIRECTED
+vertex,hanoi,HN,602.6,274.2
+vertex,haiphong,HP,688.0,293.0
+vertex,halong,HL,730.3,283.1
+vertex,langson,LS,696.3,183.2
+vertex,caobang,CB,643.8,93.2
+vertex,hagiang,HG,512.9,74.4
+vertex,laocai,LC,408.9,112.1
+vertex,dienbienphu,?BP,311.1,234.2
+vertex,sonla,SL,402.7,240.9
+vertex,hoabinh,HB,550.0,298.6
+vertex,thainguyen,TN,601.5,212.0
+vertex,bacgiang,BG,637.6,247.5
+vertex,bacninh,BN,626.2,257.5
+vertex,haiduong,HD,652.0,284.2
+vertex,namdinh,N?,635.5,341.9
+vertex,ninhbinh,NB,614.9,360.8
+vertex,thanhhoa,TH,595.3,409.6
+vertex,vinh,V,586.1,536.1
+vertex,donghoi,?H,681.9,669.3
+vertex,hue,H,781.8,781.4
+vertex,danang,?N,844.6,827.0
+vertex,quangngai,QNg,906.4,930.2
+vertex,quynhon,QNh,949.7,1078.9
+vertex,pleiku,PL,824.0,1056.7
+vertex,buonmathuot,BMT,829.2,1202.1
+vertex,nhatrang,NT,946.6,1249.9
+vertex,dalat,?L,869.3,1283.2
+vertex,hcm,HCM,682.9,1407.5
+vertex,bienhoa,BH,702.5,1393.1
+vertex,vungtau,VT,730.3,1459.7
+vertex,mytho,MT,655.1,1458.5
+vertex,cantho,CT,595.3,1495.2
+vertex,longxuyen,LX,559.3,1455.2
+vertex,rachgia,RG,523.2,1497.4
+vertex,camau,CM,530.5,1589.5
+edge,hanoi,haiphong,105
+edge,hanoi,halong,160
+edge,hanoi,langson,155
+edge,langson,caobang,120
+edge,hanoi,thainguyen,80
+edge,thainguyen,caobang,180
+edge,thainguyen,hagiang,200
+edge,hanoi,laocai,270
+edge,laocai,hagiang,200
+edge,laocai,dienbienphu,300
+edge,hanoi,hoabinh,75
+edge,hoabinh,sonla,190
+edge,sonla,dienbienphu,170
+edge,hanoi,bacninh,32
+edge,bacninh,bacgiang,20
+edge,hanoi,haiduong,60
+edge,haiduong,haiphong,45
+edge,hanoi,namdinh,90
+edge,namdinh,ninhbinh,35
+edge,ninhbinh,thanhhoa,65
+edge,thanhhoa,vinh,140
+edge,vinh,donghoi,200
+edge,donghoi,hue,160
+edge,hue,danang,100
+edge,danang,quangngai,130
+edge,quangngai,quynhon,175
+edge,quangngai,pleiku,190
+edge,quynhon,pleiku,170
+edge,pleiku,buonmathuot,185
+edge,danang,pleiku,290
+edge,buonmathuot,nhatrang,180
+edge,buonmathuot,dalat,190
+edge,nhatrang,dalat,135
+edge,nhatrang,quynhon,220
+edge,dalat,hcm,300
+edge,nhatrang,hcm,440
+edge,hcm,buonmathuot,350
+edge,hcm,bienhoa,30
+edge,bienhoa,vungtau,95
+edge,hcm,vungtau,100
+edge,hcm,mytho,70
+edge,mytho,cantho,105
+edge,cantho,longxuyen,60
+edge,longxuyen,rachgia,90
+edge,cantho,camau,180
+edge,rachgia,camau,170
