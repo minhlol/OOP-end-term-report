@@ -157,8 +157,9 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
         }
         catch (Exception ex) when (ex is GraphLab.Core.Error.GraphLabException or ArgumentException)
         {
-            StatusText = ex.Message;
             Recorder.Clear();
+            StatusText = ex.Message;
+            Result.ShowError(ex.Message);
         }
     }
 

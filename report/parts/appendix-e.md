@@ -21,8 +21,8 @@ nhận **20 câu về phần của người kia**.
 
 ## E.3. Trạng thái Git — ghi trung thực
 
-Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Trạng thái tại HEAD `8d8f431` (`master`):
-**61 commit** (không tính merge) — **`minhlol` 51, `Đoàn Việt Hùng` 10**. Mốc
+Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Trạng thái tại HEAD `c0ca388` (`master`):
+**63 commit** (không tính merge) — **`minhlol` 53, `Đoàn Việt Hùng` 10**. Mốc
 đầu tiên cổng 7 đạt là sau commit thứ 10 của Hùng (`3d4611e`): **56 commit** — `minhlol` 46,
 `Đoàn Việt Hùng` 10. Cổng 7 **đạt**.
 

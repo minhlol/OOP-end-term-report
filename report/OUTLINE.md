@@ -117,7 +117,7 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 | 15 | `MinimumCut` | phân hoạch phía nguồn/phía đích + sức chứa lát cắt | — |
 
 - **Năm kiểu hỗ trợ** — `ValidationIssue`, `VertexVisualState`, `EdgeVisualState`,
-  `LayoutResult`, `TimelineSnapshot` — trình bày ở **bảng riêng**, ghi rõ "kiểu hỗ trợ,
+  `TimelineSnapshot`, `AlgorithmKind` — trình bày ở **bảng riêng**, ghi rõ "kiểu hỗ trợ,
   không tính vào 15 lớp thực thể". Tổng 20 kiểu miền/hỗ trợ; báo cáo **không** được gọi
   20 là "20 lớp thực thể". Mã nguồn hiện khai **68 kiểu** (gồm giao diện, thuật toán, bố
   trí, repository, service, ViewModel, control, hình học vẽ) — sơ đồ lớp H3 vẽ đủ 68 kiểu.

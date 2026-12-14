@@ -143,11 +143,6 @@ package "Support — kiểu hỗ trợ (5)" as support {
 
   class TimelineSnapshot <<record>>
 
-  note bottom of TimelineSnapshot
-    LayoutResult chưa tồn tại: sẽ thêm cùng ILayoutStrategy
-    ở ngày 4, khi đó nhóm hỗ trợ đủ 5 kiểu.
-  end note
-
   enum AlgorithmKind
 }
 

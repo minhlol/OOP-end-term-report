@@ -82,6 +82,11 @@ public class AStarTests
                 .Solve(graph, new AlgorithmParameters(Source, Target, "euclid"), NewRecorder()));
 
         Assert.StartsWith("BR7", ex.Message);
+
+        // Thông điệp phải vừa một dòng thanh trạng thái: nêu số cạnh vi phạm và cách chạy tiếp.
+        Assert.Contains("31 cạnh", ex.Message);
+        Assert.Contains("heuristic zero", ex.Message);
+        Assert.Contains("cạnh khác", ex.Message);
     }
 
     [Fact]

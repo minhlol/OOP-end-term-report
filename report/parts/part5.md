@@ -24,7 +24,7 @@ OOP-end-term report/
 │   └── GraphLab.App/               # Avalonia: Views, ViewModels, Controls
 │       ├── ViewModels/             # GraphViewModel, ResultViewModel
 │       └── Controls/               # GraphCanvas, GraphRenderer, PlaybackController
-├── tests/GraphLab.Tests/           # 17 tệp, 108 ca
+├── tests/GraphLab.Tests/           # 16 tệp kiểm thử, 108 ca
 ├── diagrams/                       # nguồn PlantUML (.puml) — sinh hình bằng script
 ├── report/                         # báo cáo Markdown + figures (PNG sinh tự động)
 ├── data/graphs/                    # 5 bộ dữ liệu mẫu
@@ -210,7 +210,7 @@ Cổng 3 của `check_evidence.py` đọc **tệp `.trx`** (không đếm `[Fact
 thuộc tính `Owner` từ mỗi ca. Lý do: một `[Theory]` có 4 dòng `InlineData` là **4 ca thực
 thi**, và đếm `[Fact]` sẽ báo sai.
 
-Kết quả hiện tại: **108 ca, 0 thất bại — Minh 58, Hùng 47.**
+Kết quả hiện tại: **108 ca, 0 thất bại — Minh 61, Hùng 47.**
 
 ### Phân bố theo mô-đun
 
@@ -276,7 +276,7 @@ dòng, thay vì chỉ lỗi đầu tiên.
 |---|---|---|
 | Repository | **Ném** `ValidationException` / `GraphFormatException` | Tầng này biết chính xác chỗ sai nhưng không biết cách hiển thị |
 | `GraphService.Load` | **Không bắt** — để ngoại lệ đi qua | Bắt ở đây sẽ phải quyết định "đồ thị cũ giữ hay bỏ", mà đó là BR9: không có phép gán thì không cần bắt |
-| `GraphViewModel.Run` | Bắt `GraphLabException` và `ArgumentException`, đặt `StatusText` | Đây là biên giữa nghiệp vụ và giao diện |
+| `GraphViewModel.Run` | Bắt `GraphLabException` và `ArgumentException`, đặt `StatusText` **và** `ResultViewModel.ShowError` | Đây là biên giữa nghiệp vụ và giao diện — lý do hiện ở cả thanh trạng thái (tối đa 2 dòng, có tooltip) lẫn panel kết quả, chỗ người dùng đang nhìn |
 | `MainWindow` | Bắt `Exception` cho I/O, hiện thông điệp | Lỗi hệ điều hành (quyền ghi) không phải lỗi nghiệp vụ |
 
 **Không có `catch` rỗng nào trong mã nguồn.** Kiểm bằng cách đọc: 8 khối `catch`, tất cả
@@ -343,7 +343,7 @@ chỉ tìm cạnh tệp chạy (vá: tìm ngược lên gốc repo như nhánh `
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
-Trên `master` tại HEAD (`8d8f431`), lịch sử có **61 commit** (không tính merge): `minhlol` 51
+Trên `master` tại HEAD (`c0ca388`), lịch sử có **63 commit** (không tính merge): `minhlol` 53
 và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Phụ lục E.3).
 
 ## V.6. Kết luận và hạn chế
@@ -377,8 +377,8 @@ và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Phụ lục E.3).
    không ném ngoại lệ. `FlowStateStep` có kiểm trạng thái trước/sau nên bắt được trường
    hợp lệch, nhưng các bước chỉ đổi hiển thị thì không. Đây là giá phải trả của thiết kế
    "timeline là bản ghi".
-6. **Số commit theo người.** Cổng 7 cần ≥10 commit mỗi người. Tại HEAD (`8d8f431`), lịch sử
-   có `minhlol` 51 và `Đoàn Việt Hùng` 10 — cổng 7 đạt (tại mốc `3d4611e` là 46 và 10). Điều kiện thật là mỗi người ≥ 10
+6. **Số commit theo người.** Cổng 7 cần ≥10 commit mỗi người. Tại HEAD (`c0ca388`), lịch sử
+   có `minhlol` 53 và `Đoàn Việt Hùng` 10 — cổng 7 đạt (tại mốc `3d4611e` là 46 và 10). Điều kiện thật là mỗi người ≥ 10
    commit **dưới một tên duy nhất**, nên trước đó nhóm đã gộp hai tên hiển thị của Minh về
    một (Phụ lục E.3): con số phải đúng vì lý do đúng, không phải vì tên bị chia.
 

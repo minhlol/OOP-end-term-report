@@ -47,9 +47,16 @@ public sealed class EuclideanHeuristic : IHeuristic
 
         if (violations.Length > 0)
         {
+            // Thông điệp phải đọc được trong thanh trạng thái: nêu số cạnh vi phạm, chỉ liệt kê
+            // vài cạnh đầu, và nói luôn cách chạy tiếp — chi tiết đầy đủ thì không ai đọc hết.
+            const int Shown = 3;
+            var detail = string.Join(", ", violations.Take(Shown));
+            var more = violations.Length > Shown ? $", … và {violations.Length - Shown} cạnh khác" : string.Empty;
+
             throw new ValidationException(
-                "BR7: trọng số nhỏ hơn khoảng cách hình học — heuristic Euclid không nhất quán " +
-                "và bị từ chối. Cạnh vi phạm: " + string.Join(", ", violations));
+                $"BR7: heuristic Euclid không nhất quán với đồ thị này — {violations.Length} cạnh " +
+                $"có w < d ({detail}{more}). Hãy chọn heuristic zero, hoặc mở đồ thị thoả " +
+                "w(u,v) ≥ d(u,v) như grid-consistent.");
         }
     }
 }

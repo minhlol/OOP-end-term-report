@@ -58,6 +58,19 @@ Trên lưới này đúng, nên heuristic nhất quán."*
 7. Nếu bị hỏi "vì sao chi phí hai bên bằng nhau?" → cùng chi phí là điều phải đúng;
    A\* chỉ đổi **thứ tự chốt đỉnh**, không đổi đường tối ưu.
 
+> **Hai lần "bấm Chạy mà không chạy" là đúng thiết kế, không phải lỗi — nói trước để
+> không bị bất ngờ khi trình diễn:**
+> - Chọn **A\* + euclid** ngay trên `small-weighted` (bộ dữ liệu mở sẵn lúc khởi động):
+>   trọng số 1–8 trong khi toạ độ cách nhau 80–320 ⇒ **BR7 từ chối**, bảng kết quả hiện
+>   *"BR7: … 6 cạnh có w < d (A→B (w=4 < d=200)…). Hãy chọn heuristic zero, hoặc mở đồ thị
+>   thoả w(u,v) ≥ d(u,v) như grid-consistent."* Đổi **Heuristic → `zero`** là chạy được
+>   ngay, hoặc mở `grid-consistent` rồi mới dùng `euclid`.
+> - Chọn **ford-fulkerson** trên đồ thị vô hướng ⇒ **BR5 từ chối** (cần đồ thị có hướng,
+>   mọi cạnh có sức chứa) — chỉ `flow-directed` dùng được.
+>
+> Nhóm xem các lần từ chối này là **bằng chứng**, không phải trục trặc: mỗi lần đều có mã
+> BR trong thông điệp và không ghi bước nào (timeline 0/0).
+
 ## 3. Ford–Fulkerson (2 phút)
 
 1. Mở `flow-directed.csv`, thuật toán **ford-fulkerson**, Nguồn `s`, Đích `t` → **Chạy**.
@@ -105,9 +118,9 @@ dotnet build GraphLab.sln && dotnet test tests\GraphLab.Tests
 git diff --stat master
 ```
 
-> Câu chốt: "Đây là phép đo cho 'đánh giá hiệu quả mẫu thiết kế': 2 tệp đổi,
-> 0 test cũ phải sửa. Strategy + Factory làm được điều này; nếu viết `switch`
-> trong ViewModel thì mỗi lần thêm bố trí phải sửa UI."
+> Câu chốt: "Đây là phép đo cho 'đánh giá hiệu quả mẫu thiết kế': 3 tệp đổi
+> (+119 −2), 0 test cũ phải sửa. Strategy + Factory làm được điều này; nếu viết
+> `switch` trong ViewModel thì mỗi lần thêm bố trí phải sửa UI."
 
 ## 7. Câu hỏi giảng viên hay hỏi (mở sẵn các tệp này)
 

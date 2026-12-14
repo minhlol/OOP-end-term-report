@@ -76,7 +76,7 @@ Cột **Mức** phân biệt ba tình trạng: *đầy đủ* (chứng minh ngay
 | 16 | Phụ thuộc qua interface, mở rộng không sửa cũ | IV.4: bảng phụ thuộc; đổi định dạng = 1 dòng; 4 factory | Đầy đủ |
 | 17 | Đóng gói 1 tệp thực thi, chạy trên máy khác | V.1: `dist/GraphLab.App.exe` 47.5 MB, self-contained, chạy từ thư mục copy; cổng 6 | Đầy đủ |
 | 18 | Dữ liệu mẫu + ≥20 test case | V.3: 108 ca (61/47) lấy từ `.trx`; 5 bộ dữ liệu mỗi bộ một vai trò | Đầy đủ |
-| 19 | Ngoại lệ, cấu hình, Git ≥20 commit chia đều | V.4 ngoại lệ đầy đủ; cấu hình: **không cần** (lý do ở V.4); Git: 61 commit, `minhlol` 51 / Hùng 10 — cổng 7 đạt (Phụ lục E.3) | Đầy đủ |
+| 19 | Ngoại lệ, cấu hình, Git ≥20 commit chia đều | V.4 ngoại lệ đầy đủ; cấu hình: **không cần** (lý do ở V.4); Git: 63 commit, `minhlol` 53 / Hùng 10 — cổng 7 đạt (Phụ lục E.3) | Đầy đủ |
 | 20 | Báo cáo, README, kịch bản demo, Git, thuyết trình | Báo cáo + `docs/DEMO.md` + `docs/QA-BANK.md` (40 câu); Git: xem dòng 19 | Đầy đủ |
 
 **Về hai dòng 19–20.** Chúng từng bị đánh "một phần" khi lịch sử Git mới có 9 commit của

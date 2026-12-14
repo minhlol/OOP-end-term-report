@@ -44,4 +44,15 @@ public sealed class ResultViewModel : ObservableObjectBase, IStepObserver
                 ? $"Luồng: {flow}"
                 : "—";
     }
+
+    /// <summary>
+    /// Lần chạy bị từ chối: panel kết quả là chỗ người dùng đang nhìn, nên lý do phải hiện ở
+    /// đây chứ không chỉ ở thanh trạng thái dưới cùng màn hình.
+    /// </summary>
+    public void ShowError(string message)
+    {
+        StepText = "0/0";
+        Summary = message;
+        Cost = "—";
+    }
 }

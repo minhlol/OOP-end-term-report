@@ -25,9 +25,11 @@ python scripts\check_evidence.py
 | Nhánh `demo/grid-layout` | 112 ca, 0 thất bại (108 trên `master` + 4 ca `GridLayoutTests`) |
 | Cổng đạt | **8/8** |
 
-Cổng **7 (Git)** đạt: sau commit thứ 10 của Hùng (`3d4611e`), lịch sử có `minhlol` 46 và
-`Đoàn Việt Hùng` 10 — mỗi người vượt sàn 10, tổng 55 commit. Nhóm **không** dùng `--author`
-và không lùi ngày commit: commit thứ 10 là số liệu thật Hùng đo trên máy mình.
+Cổng **7 (Git)** đạt tại HEAD `c0ca388`: lịch sử có `minhlol` 53 và `Đoàn Việt Hùng` 10 —
+mỗi người vượt sàn 10, tổng 63 commit (không tính merge). Mốc đầu tiên đạt là sau commit
+thứ 10 của Hùng (`3d4611e`): `minhlol` 46, `Đoàn Việt Hùng` 10, tổng 56 commit. Nhóm
+**không** dùng `--author` và không lùi ngày commit: commit thứ 10 là số liệu thật Hùng đo
+trên máy mình.
 
 > Trước đó cổng 7 từng báo đạt **giả**: 45 commit của Minh nằm dưới hai tên hiển thị
 > (`minhlol` 20 + `Đinh Thế Minh` 25), nên `[20, 15]` đủ điều kiện trong khi Hùng mới có 9.

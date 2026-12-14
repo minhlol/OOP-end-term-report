@@ -90,9 +90,11 @@
             </StackPanel>
         </Border>
 
-        <!-- Thanh trạng thái -->
+        <!-- Thanh trạng thái: thông điệp lỗi của BR dài nên cho xuống tối đa 2 dòng, và rê chuột
+             lên để đọc đầy đủ -->
         <Border Grid.Row="3" Grid.ColumnSpan="2" Background="#ECEFF1" Padding="10,5">
-            <TextBlock Text="{Binding StatusText}" FontSize="12" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding StatusText}" FontSize="12" TextWrapping="Wrap" MaxLines="2"
+                       TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding StatusText}" />
         </Border>
     </Grid>
 </Window>

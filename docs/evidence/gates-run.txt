@@ -3,7 +3,7 @@
 [PASS] 1. Điểm vào code của use case là thành viên thật của lớp
         bỏ qua tham chiếu thư viện ngoài: CommunityToolkit.Mvvm
         bỏ qua 29 mẫu không phải `Lớp.Thành viên` (tên tệp, namespace, chữ Việt).
-        đã kiểm 93 tham chiếu `Lớp.Thành viên` trong 12 tệp báo cáo.
+        đã kiểm 94 tham chiếu `Lớp.Thành viên` trong 12 tệp báo cáo.
 
 [PASS] 2. BR01–BR12 mỗi quy tắc có ít nhất một ca kiểm thử
         đã phủ 12/12 quy tắc.
@@ -22,7 +22,7 @@
         không có đường dẫn tuyệt đối.
 
 [PASS] 7. Git: ≥10 commit/người, ≥20 tổng
-        phân bố: minhlol=52, Đoàn Việt Hùng=10
+        phân bố: minhlol=53, Đoàn Việt Hùng=10
 
 [PASS] 8. Mọi ảnh được tham chiếu trong báo cáo tồn tại
         đã kiểm 14 tham chiếu ảnh.

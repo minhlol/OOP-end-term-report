@@ -63,7 +63,7 @@ xác nhận **12/12** quy tắc có ít nhất một ca. Bảng dưới đây gh
 
 ## C.4. Đầu ra cổng kiểm minh chứng
 
-Chạy `python scripts/check_evidence.py` tại HEAD (`8d8f431`):
+Chạy `python scripts/check_evidence.py` tại HEAD (`c0ca388`):
 
 ```
 [PASS] 1. Điểm vào code của use case là thành viên thật  (93 tham chiếu)
@@ -72,7 +72,7 @@ Chạy `python scripts/check_evidence.py` tại HEAD (`8d8f431`):
 [PASS] 4. Sơ đồ lớp khớp mã nguồn  (68 kiểu / 206 thành viên / 90 quan hệ)
 [PASS] 5. GraphLab.Core không phụ thuộc Avalonia  (0 vi phạm)
 [PASS] 6. Không có đường dẫn tuyệt đối trong src/  (0 vi phạm)
-[PASS] 7. Git: ≥10 commit/người, ≥20 tổng  (minhlol=51, Đoàn Việt Hùng=10)
+[PASS] 7. Git: ≥10 commit/người, ≥20 tổng  (minhlol=53, Đoàn Việt Hùng=10)
 [PASS] 8. Mọi ảnh được tham chiếu đều tồn tại  (14 ảnh)
 ```
 

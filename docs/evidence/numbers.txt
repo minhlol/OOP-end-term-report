@@ -2,14 +2,14 @@
   SDK                       10.0.404
 
 == Git ==
-  tổng commit               62
-  commit của                minhlol = 52
+  tổng commit               63
+  commit của                minhlol = 53
   commit của                Đoàn Việt Hùng = 10
-  tệp chưa commit           21
+  tệp chưa commit           18
   nhánh demo/grid-layout    có
 
 == Kiểm thử ==
-  Passed!  - Failed:     0, Passed:   108, Skipped:     0, Total:   108, Duration: 332 ms - GraphLab.Tests.dll (net10.0)
+  Passed!  - Failed:     0, Passed:   108, Skipped:     0, Total:   108, Duration: 231 ms - GraphLab.Tests.dll (net10.0)
 
 == Cổng kiểm minh chứng ==
   [PASS] 1. Điểm vào code của use case là thành viên thật của lớp
