@@ -56,6 +56,32 @@ public class CsvRepositoryTests
 
     [Fact]
     [Trait("Owner", "Minh")]
+    public void ParallelEdgesBetweenSamePairGetDistinctIds()
+    {
+        var path = TestData.TempFile();
+        try
+        {
+            File.WriteAllText(path,
+                "graph,song-song,UNDIRECTED\n" +
+                "vertex,A,A,0,0\n" +
+                "vertex,B,B,100,0\n" +
+                "edge,A,B,4\n" +
+                "edge,A,B,-1.5\n");
+
+            var graph = _repo.Load(path);
+
+            Assert.Equal(2, graph.EdgeCount);
+            Assert.Equal(new[] { "A->B", "A->B#2" }, graph.Edges.Select(e => e.Id));
+            Assert.Equal(-1.5, graph.Edges[1].Weight);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
     public void BR11_CsvRoundTripPreservesGraph()
     {
         var original = _repo.Load(TestData.Path("small-weighted.csv"));

@@ -73,7 +73,9 @@ public sealed class JsonGraphRepository : IGraphRepository
             {
                 var from = graph.GetVertex(e.From ?? throw new ValidationException("thiếu 'from'"));
                 var to = graph.GetVertex(e.To ?? throw new ValidationException("thiếu 'to'"));
-                var id = string.IsNullOrWhiteSpace(e.Id) ? $"{from.Id}->{to.Id}" : e.Id!;
+                var id = string.IsNullOrWhiteSpace(e.Id)
+                    ? graph.NextEdgeId(from.Id, to.Id)
+                    : e.Id!;
 
                 graph.AddEdge(e.Capacity.HasValue
                     ? new FlowEdge(id, from, to, e.Weight, e.Capacity.Value)

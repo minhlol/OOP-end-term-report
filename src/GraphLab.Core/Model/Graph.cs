@@ -49,6 +49,30 @@ public sealed class Graph
         return vertex;
     }
 
+    /// <summary>
+    /// Sinh id cạnh không trùng cho một cặp đầu mút: <c>"A-&gt;B"</c>, rồi <c>"A-&gt;B#2"</c>,
+    /// <c>"A-&gt;B#3"</c>… Nhờ vậy <b>cạnh song song</b> (nhiều cạnh cùng hai đầu mút với
+    /// trọng số khác nhau) biểu diễn được mà vẫn giữ bất biến id duy nhất của BR2.
+    /// Đặt ở đây vì chỉ <see cref="Graph"/> biết tập id đang dùng.
+    /// </summary>
+    public string NextEdgeId(string fromId, string toId)
+    {
+        var baseId = $"{fromId}->{toId}";
+        if (!_edgeIds.Contains(baseId))
+        {
+            return baseId;
+        }
+
+        for (var n = 2; ; n++)
+        {
+            var candidate = $"{baseId}#{n}";
+            if (!_edgeIds.Contains(candidate))
+            {
+                return candidate;
+            }
+        }
+    }
+
     public void AddEdge(WeightedEdge edge)
     {
         ArgumentNullException.ThrowIfNull(edge);

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using GraphLab.Core.Error;
 using GraphLab.Core.Model;
+using GraphLab.Core.Util;
 
 namespace GraphLab.Core.Persistence;
 
@@ -110,11 +111,11 @@ public sealed class CsvGraphRepository : IGraphRepository
         foreach (var e in graph.Edges)
         {
             sb.Append("edge,").Append(e.From.Id).Append(',').Append(e.To.Id).Append(',')
-              .Append(Format(e.Weight));
+              .Append(Fmt.Exact(e.Weight));
 
             if (e is FlowEdge flow)
             {
-                sb.Append(',').Append(Format(flow.Capacity));
+                sb.Append(',').Append(Fmt.Exact(flow.Capacity));
             }
 
             sb.AppendLine();
@@ -164,7 +165,9 @@ public sealed class CsvGraphRepository : IGraphRepository
         var from = graph.GetVertex(Cell(cells, 1));
         var to = graph.GetVertex(Cell(cells, 2));
         var weight = ParseDouble(Cell(cells, 3), "trọng số");
-        var id = $"{from.Id}->{to.Id}";
+
+        // Cạnh song song: id do Graph cấp để không đụng id đã có (BR2).
+        var id = graph.NextEdgeId(from.Id, to.Id);
 
         if (cells.Length >= 5 && !string.IsNullOrWhiteSpace(cells[4]))
         {
