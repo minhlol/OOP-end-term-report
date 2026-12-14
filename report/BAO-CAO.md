@@ -69,7 +69,7 @@ Cột **Mức** phân biệt ba tình trạng: *đầy đủ* (chứng minh ngay
 | 9 | ≥3 mẫu thiết kế + lý do | III.1: 4 mẫu + bảng "phương án đã loại" + 4 thứ cố ý không dùng | Đầy đủ |
 | 10 | Vai trò từng lớp trong mẫu | III.2: 4 bảng participant ↔ lớp ↔ tệp | Đầy đủ |
 | 11 | Cơ chế phối hợp (đa hình, ủy quyền, khởi tạo) | III.3: ba cơ chế + luồng phối hợp đầy đủ | Đầy đủ |
-| 12 | Đánh giá hiệu quả + mở rộng trên code | III.4: 4 phép đo; mở rộng `GridLayout` +122 −1, 0 test cũ phải sửa | Đầy đủ |
+| 12 | Đánh giá hiệu quả + mở rộng trên code | III.4: 4 phép đo; mở rộng `GridLayout` +119 −2, `force` + lớp mới, 0 test cũ phải sửa | Đầy đủ |
 | 13 | Đóng gói + trừu tượng hoá | IV.1: bảng che trạng thái; bảng "nơi kiểm quy tắc" | Đầy đủ |
 | 14 | Kế thừa + đa hình, con thay được cha | IV.2: 4 cây kế thừa + 3 ca kiểm thử LSP trực tiếp | Đầy đủ |
 | 15 | Mỗi lớp một nhiệm vụ, interface gọn, coding convention | IV.3: bảng nhiệm vụ; 6 giao diện ≤4 thành viên; bảng quy ước | Đầy đủ |
@@ -79,9 +79,10 @@ Cột **Mức** phân biệt ba tình trạng: *đầy đủ* (chứng minh ngay
 | 19 | Ngoại lệ, cấu hình, Git ≥20 commit chia đều | V.4 ngoại lệ đầy đủ; cấu hình: **không cần** (lý do ở V.4); Git: **chưa đạt** (V.6 mục 6) | Một phần |
 | 20 | Báo cáo, README, kịch bản demo, Git, thuyết trình | Báo cáo + `docs/DEMO.md` + `docs/QA-BANK.md` (40 câu); Git: xem dòng 19 | Một phần |
 
-**Về hai dòng "một phần".** Dòng 19 và 20 bị đánh "một phần" vì số commit trong lịch sử
-Git ít hơn phân công thực tế. Nhóm không đánh dấu "đầy đủ" cho một yêu cầu mà mình biết
-là chưa đạt, và ghi nguyên nhân thay vì im lặng.
+**Về hai dòng "một phần".** Dòng 19 và 20 bị đánh "một phần" vì số commit theo người trong
+lịch sử Git chưa đạt: `minhlol` có 45 commit, `Đoàn Việt Hùng` có 9 — thiếu một commit nữa
+của Hùng để chạm sàn 10 (Phụ lục C, E.3). Nhóm không đánh dấu "đầy đủ" cho một yêu cầu mà
+mình biết là chưa đạt, và ghi nguyên nhân thay vì im lặng.
 
 {{PAGEBREAK}}
 

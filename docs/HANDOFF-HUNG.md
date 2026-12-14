@@ -7,8 +7,9 @@ nhận phần việc từ Minh, xác minh, rồi commit thành **11 commit** đ�
 - Repo: `https://github.com/minhlol/OOP-end-term-report.git`
 - Nhánh làm việc: `master` (nhánh mở rộng `demo/grid-layout` tạo ở Ngày 4)
 - Tệp bàn giao: `hung-part.patch` — **441.434 byte** (≈431 KB)
-- Kết quả cuối: **Hùng 11 commit**, tổng ≥ 30 commit → cổng 7 đạt, `check_evidence.py`
-  báo 8 PASS
+- Trạng thái hiện tại: Hùng đã có **9 commit** (Ngày 1–3 xong), còn **2 commit**: `docs/DEMO.md`
+  và `docs/QA-BANK.md`. Cổng 7 đang **FAIL** vì thiếu đúng một commit nữa của Hùng.
+- Kết quả cuối: Hùng ≥ 10 commit → cổng 7 đạt, `check_evidence.py` báo **8 PASS · 0 FAIL**
 
 > **Đọc trước khi commit.** Phần III, IV, V và Phụ lục D–E do AI soạn nháp dưới chỉ đạo
 > của nhóm. Bạn phải đọc và **giải thích được** nội dung đó trước khi ký tên vào commit
@@ -129,13 +130,17 @@ Kỳ vọng:
 
 ```
 Build succeeded. 0 Warning(s) 0 Error(s)
-Passed!  - Failed: 0, Passed: 96, Skipped: 0
-Tổng: 8 PASS · 0 FAIL · 0 SKIP
+Passed!  - Failed: 0, Passed: 105, Skipped: 0
+[FAIL] 7. Git: ≥10 commit/người, ≥20 tổng
+        phân bố: minhlol=45, Đoàn Việt Hùng=9
+        hai tác giả đóng góp nhiều nhất chỉ có [45, 9]; cần ≥10 mỗi người
+Tổng: 7 PASS · 1 FAIL · 0 SKIP
 ```
 
-Nếu cổng 7 báo FAIL kèm `hai tác giả đóng góp nhiều nhất chỉ có [35, 9]`, nghĩa là tên
-hiển thị trong lịch sử đã được gộp về một tên cho mỗi người (đúng như nên có) — khi đó bạn
-cần commit thật thứ 10 của mình, và cổng sẽ xanh sau commit đó.
+Cổng 7 **báo FAIL là đúng** ở trạng thái hiện tại: bạn mới có 9 commit, thiếu một commit
+thật nữa. Tên hiển thị trong lịch sử đã được gộp về một tên cho mỗi người (`minhlol` /
+`Đoàn Việt Hùng`), nên con số này là con số thật. Sau commit thứ 10 của bạn, cổng sẽ xanh:
+`Tổng: 8 PASS · 0 FAIL · 0 SKIP`.
 
 Nếu bất kỳ bước nào ở 2.3 hỏng, **dừng lại**: đừng commit phần chưa kiểm được.
 
@@ -373,12 +378,12 @@ KẾT LUẬN: ĐẠT
 >
 > | Sau commit thứ | Cổng 7 | Tổng kết |
 > |---|---|---|
-> | 9 (hiện tại) | PASS *nhưng* chia tên: `minhlol=20, Đinh Thế Minh=15, Hùng=9` | 8 PASS · 0 FAIL |
-> | 10 | PASS thật — mỗi người ≥10 dù đã gộp tên | 8 PASS · 0 FAIL |
+> | 9 (hiện tại) | FAIL — `[45, 9]` | 7 PASS · 1 FAIL |
+> | 10 | PASS | 8 PASS · 0 FAIL |
 > | 11 | PASS, có dư | 8 PASS · 0 FAIL |
 >
 > Dòng `[FAIL] 7. Git` luôn in lý do ngay bên dưới; đọc dòng
-> `hai tác giả đóng góp nhiều nhất chỉ có [30, 9]` để biết còn thiếu bao nhiêu.
+> `hai tác giả đóng góp nhiều nhất chỉ có [45, 9]` để biết còn thiếu bao nhiêu.
 > Đừng "sửa" bằng commit rỗng hay commit trùng nội dung — cổng đọc `git log`, và
 > người chấm đối chiếu được nội dung với commit.
 

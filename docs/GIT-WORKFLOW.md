@@ -124,9 +124,9 @@ Sau đó (tuỳ chọn, không tính cổng 7): bản xuất cuối
 `python report\build_report.py --pdf` → commit `report/BAO-CAO-GraphLab.docx` +
 `.pdf` với thông điệp `docs(report): bản xuất .docx/.pdf cuối`.
 
-Kết quả kỳ vọng: **tổng ≥ 48 commit**, Hùng ≥ 10, mỗi người ≥ 10 dưới **một** tên hiển thị
-→ cổng 7 đạt thật, `check_evidence.py` báo **8 PASS · 0 FAIL**, và `--strict` cũng đạt
-(105 ca, 58/47).
+Kết quả kỳ vọng: **tổng ≥ 56 commit**, `minhlol` ≥ 10, Hùng ≥ 10 (mỗi người đã chỉ còn
+một tên hiển thị) → cổng 7 đạt, `check_evidence.py` báo **8 PASS · 0 FAIL**, và `--strict`
+cũng đạt (105 ca, 58/47).
 
 > Commit trên nhánh **chưa merge** (`demo/grid-layout`) **không** được cổng 7 đếm
 > (`git log --no-merges` trên `master`). Nó vẫn có giá trị làm bằng chứng mở rộng ở

@@ -21,23 +21,24 @@ nhận **20 câu về phần của người kia**.
 
 ## E.3. Trạng thái Git — ghi trung thực
 
-Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Trạng thái tại commit `33bafae`: `master` có
-**44 commit** (không tính merge) — Minh **35**, Hùng **9**. Tổng vượt 20; Hùng còn thiếu
-một commit để đủ sàn 10.
+Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Trạng thái tại commit `6b4230a`: `master` có
+**54 commit** (không tính merge) — **`minhlol` 45, `Đoàn Việt Hùng` 9**. Tổng vượt 20;
+Hùng còn thiếu **một** commit để đủ sàn 10, nên **cổng 7 chưa đạt** và nhóm ghi đúng như
+vậy (Phụ lục C, bảng chấm ở Phụ lục A dòng 19–20: "một phần").
 
-Nói thêm một điều mà nhóm không giấu: 35 commit của Minh đang nằm dưới **hai tên hiển thị**
-— `minhlol` (20) và `Đinh Thế Minh` (15) — vì một lần sửa lịch sử để bỏ dòng ghi công của
-công cụ soạn nháp. Cổng 7 đếm commit theo **tên hiển thị** (`git log --format=%an`), nên
-nó có thể báo đạt nhờ hai tên đó (`20` và `15` đều ≥ 10) trong khi Hùng vẫn ở 9. Nhóm ghi
-rõ chỗ này thay vì trông vào một dòng `PASS`: điều kiện thật là **mỗi người ≥ 10 dưới một
-tên duy nhất**.
+Một chi tiết về lịch sử mà nhóm ghi lại cho minh bạch: trong một lần dọn lịch sử để bỏ dòng
+ghi công của công cụ soạn nháp, 25 commit của Minh mang tên hiển thị `Đinh Thế Minh` còn 20
+commit mang `minhlol` — cùng **một** email (`51770829+minhlol@users.noreply.github.com`).
+Vì cổng 7 đếm theo **tên hiển thị** (`git log --format=%an`), tên bị chia đôi làm cổng báo
+đạt giả trong khi Hùng mới có 9. Nhóm đã gộp lại một tên duy nhất bằng
+`git filter-branch --env-filter` (chỉ đổi trường tên, giữ nguyên email, tác giả, thông điệp
+và ngày), nên lần chạy cuối báo `7 PASS · 1 FAIL` — đúng bản chất: thiếu commit của Hùng,
+không phải thiếu commit của nhóm.
 
 Cách nhóm xử lý:
 
 - Hùng bổ sung commit thật thứ 10 (số liệu đo trên máy mình) — xem `docs/HANDOFF-HUNG.md`
   §6.1: chạy `scripts\get-numbers.ps1 -Save` rồi commit `docs/evidence/numbers.txt`.
-- Sau đó gộp tên hiển thị của Minh về một tên duy nhất bằng `git filter-branch --env-filter`
-  để cổng 7 đạt vì lý do **đúng** (30+ / 10+), không phải nhờ tên bị chia.
 - Nhóm **không** dùng `--author` để gán tên Hùng cho commit do Minh tạo, và **không** lùi
   ngày commit. Lịch sử sai tác giả là lỗi nghiêm trọng hơn một con số commit thấp, và dễ
   bị phát hiện qua thời điểm commit và người push.

@@ -22,13 +22,19 @@ python scripts\check_evidence.py
 | Quy tắc nghiệp vụ có ca kiểm thử | 12/12 (BR1–BR12) |
 | Sơ đồ lớp khớp mã | 68 kiểu · 206 thành viên · 90 quan hệ |
 | Nhánh `demo/grid-layout` | 109 ca, 0 thất bại (105 trên `master` + 4 ca `GridLayoutTests`) |
-| Cổng đạt | **8/8** — nhưng đọc ghi chú dưới về cổng 7 |
+| Cổng đạt | **7/8** — cổng 7 là cổng duy nhất còn thiếu |
 
-Cổng **7 (Git)** hiện báo đạt, nhưng lý do chưa trọn vẹn: 35 commit của Minh nằm dưới hai
-tên hiển thị (`minhlol` 20 và `Đinh Thế Minh` 15), còn Hùng mới có **9**. Cổng đếm theo
-tên hiển thị nên `[20, 15]` đủ điều kiện, trong khi điều kiện thật là *mỗi người ≥ 10 dưới
-một tên*. Cách xử lý: Hùng tạo commit thật thứ 10 (`scripts\get-numbers.ps1 -Save` rồi
-commit `docs/evidence/numbers.txt`), sau đó gộp tên hiển thị của Minh về một tên. Nhóm
-**không** dùng `--author` và không lùi ngày commit.
+Cổng **7 (Git)** chưa đạt: `minhlol` có 45 commit, `Đoàn Việt Hùng` có **9** — thiếu một
+commit nữa của Hùng cho đủ sàn 10/người (tổng đã vượt 20). Không có cách nào hợp lệ để bù
+bằng commit của người khác: cổng đọc `git log --format=%an`, nên commit phải do chính Hùng
+tạo từ máy Hùng. Nhóm **không** dùng `--author` và không lùi ngày commit.
+
+> Trước đó cổng 7 báo đạt **giả**: 45 commit của Minh nằm dưới hai tên hiển thị
+> (`minhlol` 20 + `Đinh Thế Minh` 25). Ngày 14/12 nhóm gộp về một tên `minhlol` bằng
+> `git filter-branch --env-filter` (chỉ đổi trường tên, email/thông điệp/ngày giữ nguyên),
+> nên con số bây giờ đúng bản chất: `[45, 9]`.
+
+Khi Hùng có commit thứ 10, `check_evidence.py` báo `8 PASS · 0 FAIL`; khi đó sinh lại hai
+tệp trong thư mục này.
 
 > `*.trx` bị `.gitignore` chặn. Nếu cần đính kèm vào Git: `git add -f docs/evidence/team69.trx`.
