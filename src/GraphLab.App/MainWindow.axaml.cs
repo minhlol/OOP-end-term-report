@@ -175,6 +175,64 @@ public partial class MainWindow : Window
 
     private void OnExit(object? sender, RoutedEventArgs e) => Close();
 
+    /// <summary>
+    /// Phím tắt của vòng làm việc chính. Bỏ qua khi tiêu điểm đang ở ô chọn hoặc thanh tua:
+    /// ở đó Space và các phím mũi tên đã có nghĩa riêng của chính ô đó.
+    /// </summary>
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        if (e.Handled)
+        {
+            base.OnKeyDown(e);
+            return;
+        }
+
+        var ctrl = e.KeyModifiers == KeyModifiers.Control;
+
+        if (ctrl && e.Key == Key.O)
+        {
+            e.Handled = true;
+            OnOpen(this, new RoutedEventArgs());
+            return;
+        }
+
+        if (ctrl && e.Key == Key.S)
+        {
+            e.Handled = true;
+            OnSave(this, new RoutedEventArgs());
+            return;
+        }
+
+        if (ctrl && e.Key == Key.D0)
+        {
+            e.Handled = true;
+            GraphSurface.FitToView();
+            return;
+        }
+
+        var inField = FocusManager?.GetFocusedElement() is ComboBox or Slider or TextBox;
+        if (!inField && !ctrl)
+        {
+            switch (e.Key)
+            {
+                case Key.Space:
+                    e.Handled = true;
+                    OnPlay(this, new RoutedEventArgs());
+                    return;
+                case Key.Left:
+                    e.Handled = true;
+                    OnStepBack(this, new RoutedEventArgs());
+                    return;
+                case Key.Right:
+                    e.Handled = true;
+                    OnStepForward(this, new RoutedEventArgs());
+                    return;
+            }
+        }
+
+        base.OnKeyDown(e);
+    }
+
     private void OnFitView(object? sender, RoutedEventArgs e) => GraphSurface.FitToView();
 
     /// <summary>Cuộn chuột: phóng quanh con trỏ, nên điểm đang xem không bị trôi.</summary>

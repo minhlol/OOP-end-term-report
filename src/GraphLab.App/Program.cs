@@ -22,7 +22,65 @@ class Program
             return;
         }
 
+        if (args.Length >= 2 && args[0] == "--render-window")
+        {
+            RenderWindowToPng(args);
+            return;
+        }
+
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+    }
+
+    /// <summary>
+    /// Vẽ <em>cả cửa sổ chính</em> ra PNG mà không hiện cửa sổ nào — dùng để soát bố cục
+    /// giao diện và để chụp lại hình minh hoạ mà không làm phiền người đang dùng máy.
+    /// Cú pháp: --render-window &lt;out.png&gt; [rộng] [cao]
+    /// </summary>
+    private static void RenderWindowToPng(string[] args)
+    {
+        BuildAvaloniaApp().SetupWithoutStarting();
+
+        var width = args.Length > 2 && int.TryParse(args[2], out var w) ? w : 1100;
+        var height = args.Length > 3 && int.TryParse(args[3], out var h) ? h : 680;
+        var window = new MainWindow { Width = width, Height = height };
+
+        // Cửa sổ phải được "hiện" thì Fluent mới dựng template cho Menu/Button/ComboBox, nhưng
+        // đặt nó ngoài màn hình và tắt trong taskbar để không ai thấy gì.
+        window.ShowInTaskbar = false;
+        window.WindowStartupLocation = Avalonia.Controls.WindowStartupLocation.Manual;
+        window.Position = new PixelPoint(-32000, -32000);
+        window.Show();
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+        var content = (Avalonia.Controls.Control)window.Content!;
+        content.Measure(new Size(width, height));
+        content.Arrange(new Rect(0, 0, width, height));
+
+        // Tuỳ chọn: --render-window out.png w h [số bước] — chạy thuật toán rồi tiến N bước,
+        // để chụp cả trạng thái đang có kết quả chứ không chỉ trạng thái vừa mở.
+        if (args.Length > 4 && int.TryParse(args[4], out var steps) && window.DataContext is GraphViewModel viewModel)
+        {
+            viewModel.Run();
+            for (var i = 0; i < steps; i++)
+            {
+                viewModel.StepForward();
+            }
+
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            content.Measure(new Size(width, height));
+            content.Arrange(new Rect(0, 0, width, height));
+        }
+
+        using (var bitmap = new RenderTargetBitmap(new PixelSize(width, height)))
+        {
+            bitmap.Render(content);
+#pragma warning disable CS0618
+            bitmap.Save(args[1]);
+#pragma warning restore CS0618
+        }
+
+        window.Close();
+        Console.WriteLine($"Đã vẽ cửa sổ {width}×{height} -> {args[1]}");
     }
 
     /// <summary>
