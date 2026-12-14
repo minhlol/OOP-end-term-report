@@ -9,19 +9,19 @@ python scripts\check_evidence.py
 
 | Tệp | Nội dung | Sinh bởi |
 |---|---|---|
-| `team69.trx` | Kết quả 96 ca kiểm thử (mã TRX của `dotnet test`) | `dotnet test --logger trx` |
+| `team69.trx` | Kết quả 105 ca kiểm thử (mã TRX của `dotnet test`) | `dotnet test --logger trx` |
 | `gates-run.txt` | Đầu ra tám cổng kiểm minh chứng | `python scripts\check_evidence.py` |
 
 ## Tóm tắt kết quả (2026-12-14)
 
 | Chỉ số | Giá trị |
 |---|---|
-| Tổng ca | 96 |
-| Đạt / Thất bại | **96 / 0** |
-| Phân chia theo Owner | Minh 52/52, Hùng 44/44 |
+| Tổng ca | 105 |
+| Đạt / Thất bại | **105 / 0** |
+| Phân chia theo Owner | Minh 58/58, Hùng 47/47 |
 | Quy tắc nghiệp vụ có ca kiểm thử | 12/12 (BR1–BR12) |
-| Sơ đồ lớp khớp mã | 67 kiểu · 205 thành viên · 89 quan hệ |
-| Nhánh `demo/grid-layout` | 100 ca, 0 thất bại (96 trên `master` + 4 ca `GridLayoutTests`) |
+| Sơ đồ lớp khớp mã | 68 kiểu · 206 thành viên · 90 quan hệ |
+| Nhánh `demo/grid-layout` | 109 ca, 0 thất bại (105 trên `master` + 4 ca `GridLayoutTests`) |
 | Cổng đạt | **8/8** — nhưng đọc ghi chú dưới về cổng 7 |
 
 Cổng **7 (Git)** hiện báo đạt, nhưng lý do chưa trọn vẹn: 35 commit của Minh nằm dưới hai

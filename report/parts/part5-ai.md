@@ -24,7 +24,7 @@ Phân định trách nhiệm rõ ràng:
 
 Mọi khẳng định kỹ thuật trong báo cáo phải truy được về một trong bốn nguồn máy kiểm:
 
-1. **Bộ kiểm thử 96 ca** (`dotnet test`), số liệu lấy từ tệp `.trx`, không đếm tay.
+1. **Bộ kiểm thử 105 ca** (`dotnet test`), số liệu lấy từ tệp `.trx`, không đếm tay.
 2. **Tám cổng minh chứng** (`scripts/check_evidence.py`): điểm vào use case là thành
    viên thật của lớp; BR01–BR12 mỗi quy tắc có ca kiểm thử; số ca và phân chia lấy
    từ `.trx`; sơ đồ lớp khớp mã theo **kiểu, thành viên và hai đầu quan hệ**; Core
@@ -33,7 +33,7 @@ Mọi khẳng định kỹ thuật trong báo cáo phải truy được về m�
 3. **Sơ đồ và hình sinh bằng script**, không chụp tay: `class-diagram.puml` do
    PlantUML render, ảnh giao diện do chính chương trình render qua `--render`.
 4. **Đối chiếu thủ công** những gì máy không kiểm được — ví dụ: cổng 4 chỉ kiểm tên
-   kiểu và hai đầu quan hệ, **không** kiểm ngữ nghĩa quan hệ; nhóm đã rà 89 quan hệ
+   kiểu và hai đầu quan hệ, **không** kiểm ngữ nghĩa quan hệ; nhóm đã rà 90 quan hệ
    và sửa 5 chỗ sai (một phụ thuộc thừa, một mũi tên ngược chiều, một phụ thuộc đặt
    sai từ giao diện xuống lớp cụ thể, một hợp thành thực chất là liên kết, và một
    phụ thuộc còn thiếu).
@@ -81,7 +81,7 @@ bất kỳ đoạn mã nào, và sẽ không dùng câu "phần đó do AI viế
 ## 6. Lần kiểm chứng độc lập của Hùng
 
 Chạy lại toàn bộ trên máy thứ hai (Windows 11, .NET SDK 10.0.404) ngày 14/12/2026.
-Kết quả: `dotnet build` 0 lỗi; `dotnet test` **96 ca, 0 thất bại**;
+Kết quả: `dotnet build` 0 lỗi; `dotnet test` **105 ca, 0 thất bại**;
 `check_evidence.py` báo **7 PASS · 1 FAIL**, trong đó cổng 7 là cổng duy nhất chưa đạt —
 không phải vì thiếu việc, mà vì số commit của tôi lúc đó mới là 9/10.
 

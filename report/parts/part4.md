@@ -149,7 +149,7 @@ kiểm thử dựng đúng lớp đó mà không cần các lớp khác (trừ l
 | Không dùng `var` cho kiểu nguyên thuỷ; dùng cho kiểu hiển nhiên từ vế phải | `var label = new DistanceLabel(v)` |
 
 Quy ước này do nhóm tự đặt (giáo trình không quy định bộ quy ước cụ thể) và được giữ
-nhất quán trên **67 kiểu trong 60 tệp nguồn** — đó là điều dòng 15 yêu cầu.
+nhất quán trên **68 kiểu trong 69 tệp nguồn** — đó là điều dòng 15 yêu cầu.
 
 **Mã quy tắc trong thông điệp ngoại lệ** là quyết định có chủ ý: nó làm cho việc kiểm
 "BR nào được cài ở đâu" trở thành việc **grep được**, và cổng 2 dựa vào chính nó.

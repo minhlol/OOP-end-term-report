@@ -1,4 +1,4 @@
-# Kịch bản demo (10 phút) — nhóm 69
+﻿# Kịch bản demo (10 phút) — nhóm 69
 
 Dùng cho buổi báo cáo/vấn đáp. Mọi con số dưới đây là số **thật** của chương trình;
 nếu chạy lại mà thấy khác, sửa kịch bản chứ không sửa lời nói.
@@ -85,9 +85,9 @@ Trên lưới này đúng, nên heuristic nhất quán."*
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 96
+# Passed! - Failed: 0, Passed: 105
 python scripts\check_evidence.py
-# 8 cổng: BR 12/12, sơ đồ 67 kiểu khớp mã, Core không phụ thuộc Avalonia
+# 8 cổng: BR 12/12, sơ đồ 68 kiểu khớp mã, Core không phụ thuộc Avalonia
 ```
 
 - Mở `dist\GraphLab.App.exe` từ thư mục đã copy sang chỗ khác → chạy được, không

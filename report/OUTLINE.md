@@ -60,11 +60,12 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 | B6 | Bảng 28 test: tệp, số ca, người phụ trách, kết quả `.trx` | V.3 | V.3 | PL C |
 | H8 | Ảnh giao diện: 3 khung của cùng một lần chạy | `report/figures/ui-*.png` | V.2 | PL D |
 
-> H8 hiện có sáu ảnh: `ui-dijkstra-start.png`, `ui-dijkstra-mid.png`, `ui-dijkstra.png` là
+> H8 hiện có bảy ảnh: `ui-dijkstra-start.png`, `ui-dijkstra-mid.png`, `ui-dijkstra.png` là
 > **ba mốc của cùng một lần chạy** Dijkstra trên `small-weighted` (bước 0, bước 9/18, kết
 > quả A→E = 11); `ui-ford-fulkerson.png` (luồng 23 trên `flow-directed`); `ui-astar.png`
 > và `ui-dijkstra-grid.png` (cùng cặp `00→04` trên `grid-consistent`, để so sánh số đỉnh
-> chốt). Sinh lại bằng `--render`, không chụp màn hình tay.
+> chốt); `ui-force-grid.png` (cùng lưới đó, bố trí `force`). Sinh lại bằng `--render`,
+> không chụp màn hình tay.
 
 ---
 
@@ -118,8 +119,8 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 - **Năm kiểu hỗ trợ** — `ValidationIssue`, `VertexVisualState`, `EdgeVisualState`,
   `LayoutResult`, `TimelineSnapshot` — trình bày ở **bảng riêng**, ghi rõ "kiểu hỗ trợ,
   không tính vào 15 lớp thực thể". Tổng 20 kiểu miền/hỗ trợ; báo cáo **không** được gọi
-  20 là "20 lớp thực thể". Mã nguồn hiện khai **67 kiểu** (gồm giao diện, thuật toán,
-  repository, service, ViewModel, control) — sơ đồ lớp H3 vẽ đủ 67 kiểu.
+  20 là "20 lớp thực thể". Mã nguồn hiện khai **68 kiểu** (gồm giao diện, thuật toán, bố
+  trí, repository, service, ViewModel, control, hình học vẽ) — sơ đồ lớp H3 vẽ đủ 68 kiểu.
 - Các lớp **không** nằm trong 15 nhưng có mặt trong sơ đồ lớp (Command 6 lớp, giao diện,
   repository, service, ViewModel) trình bày ở Phần II, không trộn vào bảng B2.
 - Câu bắt buộc: nêu tiêu chí "thực thể" đã dùng (khái niệm miền dùng chung, có ngữ nghĩa

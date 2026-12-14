@@ -8,13 +8,13 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 
 | Chỉ số | Giá trị |
 |---|---|
-| Tổng số ca | **96** |
-| Chạy được | 96 |
-| Đạt | **96** |
+| Tổng số ca | **105** |
+| Chạy được | 105 |
+| Đạt | **105** |
 | Thất bại | **0** |
 | Bỏ qua | 0 |
 | Thời gian | ≈ 100–150 ms (không khởi tạo Avalonia) |
-| Phân chia theo Owner | Minh **52/52**, Hùng **44/44** |
+| Phân chia theo Owner | Minh **58/58**, Hùng **47/47** |
 
 ## C.2. Phân bố theo tệp kiểm thử
 
@@ -27,7 +27,8 @@ Số ca là số **lần thực thi**, nên một `[Theory]` có nhiều dòng d
 | `Algorithms/AStarTests.cs` | 7 | Hùng | bằng Dijkstra trên lưới nhất quán, **chốt ít đỉnh hơn**, `h = 0` trùng Dijkstra, BR7 (ba ca), BR7 không ghi bước nào |
 | `Algorithms/FordFulkersonTests.cs` | 9 | Hùng | luồng 23 trên mạng CLRS, min-cut = luồng, **bảo toàn luồng trên mọi nhãn**, hoàn tác đầy đủ, BR5, BR6, tính đơn điệu của tổng luồng, **sức chứa dư ngược = luồng**, **huỷ luồng khi đẩy trên cung ngược** |
 | `Algorithms/AlgorithmFactoryTests.cs` | 4 | Hùng | tạo đủ ba thuật toán, không phân biệt hoa/thường, id lạ ném lỗi, A\* phơi heuristic đang dùng |
-| `Layout/LayoutTests.cs` | 8 | Hùng | vị trí phân biệt trong biên (2 bố trí), tất định, đồ thị không liên thông, tầng nguồn ở trên, **đổi bố trí không đổi kết quả** |
+| `Layout/LayoutTests.cs` | 11 | Hùng | vị trí phân biệt trong biên, tất định, đồ thị không liên thông, tầng nguồn ở trên, **đổi bố trí không đổi kết quả** — mỗi ca chạy cho cả ba bố trí (`radial`, `layered`, `force`) |
+| `Layout/LayoutQualityTests.cs` | 6 | Minh | **số giao cắt** và **độ dài cạnh** của bố trí vòng tròn so với thứ tự id, con nằm dưới đúng đỉnh cha (trọng tâm), bố trí lực kéo đỉnh kề lại gần, factory liệt kê đúng các chiến lược nó tạo được, đồ thị rỗng/một đỉnh |
 | `Service/GraphServiceTests.cs` | 4 | Hùng | BR9 (hai ca), thay đồ thị khi nạp thành công, chọn repository theo đuôi tệp |
 | `Rendering/RenderingGeometryTests.cs` | 12 | 7 Minh / 5 Hùng | cạnh thẳng cắt đúng biên, **cung song song hai phía**, vòng tự thân phía trên đỉnh, tiếp tuyến luôn là vectơ đơn vị, `Vector2` suy biến không sinh `NaN`, **xếp nhãn tránh chồng lấn** (2 ca), `ViewportTransform` khứ hồi world↔screen, **zoom giữ điểm dưới con trỏ**, chặn zoom, `Fit` chừa lề (2 ca) |
 | `Steps/StepRecorderTests.cs` | 10 | Minh | BR10 cho cả năm lớp bước, ghi bước, `SeekTo`, cắt "tương lai" sau khi tua lui, observer, huỷ đăng ký |
@@ -37,7 +38,7 @@ Số ca là số **lần thực thi**, nên một `[Theory]` có nhiều dòng d
 | `Model/ResidualNetworkTests.cs` | 3 | Minh | BR5 (hai ca), dựng cung xuôi/ngược có `Twin` |
 | `Persistence/CsvRepositoryTests.cs` | 5 | Minh | BR8 (hai ca, kèm số dòng), hình dạng tệp mẫu, BR11 vòng đọc-ghi, **cạnh song song sinh id `A->B#2`** |
 | `Persistence/JsonRepositoryTests.cs` | 3 | Minh | nạp `flow-directed` ra `FlowEdge`, BR11 JSON, BR11 CSV→JSON→CSV |
-| **Tổng** | **96** | 52 Minh / 44 Hùng | |
+| **Tổng** | **105** | 58 Minh / 47 Hùng | |
 
 ## C.3. Phủ quy tắc nghiệp vụ
 
@@ -64,10 +65,10 @@ xác nhận **12/12** quy tắc có ít nhất một ca. Bảng dưới đây gh
 Chạy `python scripts/check_evidence.py` ngày cuối:
 
 ```
-[PASS] 1. Điểm vào code của use case là thành viên thật  (85 tham chiếu)
+[PASS] 1. Điểm vào code của use case là thành viên thật  (88 tham chiếu)
 [PASS] 2. BR01–BR12 mỗi quy tắc có ít nhất một ca kiểm thử  (12/12)
-[PASS] 3. Số ca kiểm thử và phân chia, lấy từ .trx  (96 ca; 52/44)
-[PASS] 4. Sơ đồ lớp khớp mã nguồn  (67 kiểu / 205 thành viên / 89 quan hệ)
+[PASS] 3. Số ca kiểm thử và phân chia, lấy từ .trx  (105 ca; 58/47)
+[PASS] 4. Sơ đồ lớp khớp mã nguồn  (68 kiểu / 206 thành viên / 90 quan hệ)
 [PASS] 5. GraphLab.Core không phụ thuộc Avalonia  (0 vi phạm)
 [PASS] 6. Không có đường dẫn tuyệt đối trong src/  (0 vi phạm)
 [PASS] 7. Git: ≥10 commit/người, ≥20 tổng            (xem Phụ lục E)

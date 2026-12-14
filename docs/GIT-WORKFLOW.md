@@ -126,7 +126,7 @@ Sau đó (tuỳ chọn, không tính cổng 7): bản xuất cuối
 
 Kết quả kỳ vọng: **tổng ≥ 48 commit**, Hùng ≥ 10, mỗi người ≥ 10 dưới **một** tên hiển thị
 → cổng 7 đạt thật, `check_evidence.py` báo **8 PASS · 0 FAIL**, và `--strict` cũng đạt
-(96 ca, 52/44).
+(105 ca, 58/47).
 
 > Commit trên nhánh **chưa merge** (`demo/grid-layout`) **không** được cổng 7 đếm
 > (`git log --no-merges` trên `master`). Nó vẫn có giá trị làm bằng chứng mở rộng ở

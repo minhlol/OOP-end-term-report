@@ -306,7 +306,11 @@ package "Persistence & Service" as io {
     class LayeredLayout {
     }
 
+    class ForceDirectedLayout {
+    }
+
     class LayoutFactory {
+      + SupportedIds : IReadOnlyList<string>
       + Create(id) : ILayoutStrategy
     }
   }
@@ -556,6 +560,7 @@ ValidationException "1" o-- "0..*" ValidationIssue : chi tiết
 ' ---------- Bố trí (Strategy lần thứ hai) ----------
 ILayoutStrategy <|.. RadialLayout
 ILayoutStrategy <|.. LayeredLayout
+ILayoutStrategy <|.. ForceDirectedLayout
 ILayoutStrategy ..> Graph : đọc để bố trí
 ILayoutStrategy ..> LayoutResult : trả về
 LayoutFactory ..> ILayoutStrategy : tạo

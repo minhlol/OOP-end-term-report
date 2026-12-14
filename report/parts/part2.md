@@ -37,21 +37,21 @@ dụng) sẽ đảo chiều 4 → 2, và khi đó tầng lưu trữ buộc phả
   lỗi nếu thấy `Avalonia`, `GraphLab.App` hay `CommunityToolkit.Mvvm`. Hiện tại **0 vi phạm**.
 - Cổng 6 báo lỗi nếu có đường dẫn tuyệt đối trong `src/`.
 
-Hệ quả thực dụng: **96 ca kiểm thử chạy mà không khởi tạo Avalonia**, nên kiểm thử nhanh
+Hệ quả thực dụng: **105 ca kiểm thử chạy mà không khởi tạo Avalonia**, nên kiểm thử nhanh
 (≈100 ms) và không phụ thuộc môi trường đồ hoạ.
 
 ## II.2. Sơ đồ lớp
 
-![Hình H3 — sơ đồ lớp tổng thể, 67 kiểu](../figures/class-diagram.png){width=100%}
+![Hình H3 — sơ đồ lớp tổng thể, 68 kiểu](../figures/class-diagram.png){width=100%}
 
-*Hình H3 — sơ đồ lớp tổng thể: 67 kiểu, 205 thành viên, 89 quan hệ. Nguồn `diagrams/class-diagram.puml`.*
+*Hình H3 — sơ đồ lớp tổng thể: 68 kiểu, 206 thành viên, 90 quan hệ. Nguồn `diagrams/class-diagram.puml`.*
 
-Sơ đồ lớp chuẩn của báo cáo (67 kiểu, 205 thành viên, 89 quan hệ). Mọi mục sau đây trích
+Sơ đồ lớp chuẩn của báo cáo (68 kiểu, 206 thành viên, 90 quan hệ). Mọi mục sau đây trích
 "Hình H3", không vẽ lại. Nguồn `diagrams/class-diagram.puml`.
 
-Sơ đồ vẽ **đủ 67 kiểu** trong mã nguồn, chia 7 gói: Domain (15 thực thể), Support
-(5 kiểu hỗ trợ + 1 enum), Algorithms (9), Steps (11), Persistence & Service (7),
-Error (3), Presentation (6). Tổng cộng **205 thành viên** và **89 quan hệ**.
+Sơ đồ vẽ **đủ 68 kiểu** trong mã nguồn, chia 9 gói: Domain (15 thực thể), Support (5 kiểu
+hỗ trợ), Algorithms (10), Steps (9), Layout (6), Rendering (7), Persistence & Service (5),
+Error (3), Presentation (8). Tổng cộng **206 thành viên** và **90 quan hệ**.
 
 **Sơ đồ này đồng bộ với mã theo ba chiều, và cả ba đều kiểm tự động** (cổng 4):
 
@@ -62,7 +62,7 @@ Error (3), Presentation (6). Tổng cộng **205 thành viên** và **89 quan h�
    tương ứng trong mã (không chỉ là chuỗi xuất hiện trong tệp).
 3. **Hai đầu quan hệ**: mỗi mũi tên phải trỏ tới kiểu có thật.
 
-Điều cổng 4 **không** kiểm: ngữ nghĩa quan hệ. Nhóm đã rà tay 89 quan hệ và sửa năm chỗ
+Điều cổng 4 **không** kiểm: ngữ nghĩa quan hệ. Nhóm đã rà tay 90 quan hệ và sửa năm chỗ
 sai ở bản nháp đầu:
 
 | Sai | Đúng | Vì sao |
@@ -73,7 +73,7 @@ sai ở bản nháp đầu:
 | `GraphService *-- Graph` | `GraphService --> Graph` | service không tạo ra đồ thị (repository tạo) |
 | (thiếu) | `VisualizationState ..> VertexVisualState` | bổ sung |
 
-### Vì sao 67 kiểu, không phải ít hơn
+### Vì sao 68 kiểu, không phải ít hơn
 
 Số lớp chỉ đáng bàn khi mỗi lớp có một lý do đổi riêng. Bốn phép thử gộp:
 

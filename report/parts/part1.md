@@ -305,9 +305,9 @@ lời trực tiếp vì sao chúng có tư cách thực thể.
 | `TimelineSnapshot` | Kiểu truyền dữ liệu bất biến giữa recorder và observer |
 
 Tổng: **15 lớp thực thể + 5 kiểu hỗ trợ = 20 kiểu miền**. Báo cáo **không** gọi con số
-20 là "20 lớp thực thể"; mã nguồn có 67 kiểu, trong đó 47 kiểu còn lại là giao diện,
-thuật toán, repository, service, ViewModel, control và hình học vẽ — vẽ đủ trong sơ đồ
-lớp ở Phần II.
+20 là "20 lớp thực thể"; mã nguồn có 68 kiểu, trong đó 48 kiểu còn lại là giao diện,
+thuật toán, bố trí, repository, service, ViewModel, control và hình học vẽ — vẽ đủ trong
+sơ đồ lớp ở Phần II.
 
 ## I.5. Mười hai quy tắc nghiệp vụ
 
@@ -390,7 +390,7 @@ MainWindow.OnRun
 ```
 
 Không có mũi tên nào từ `Core` quay lại `App`. Đây là điều kiện để
-`GraphLab.Tests` kiểm được toàn bộ logic mà không dựng giao diện: **96 ca kiểm thử chạy
+`GraphLab.Tests` kiểm được toàn bộ logic mà không dựng giao diện: **105 ca kiểm thử chạy
 mà không khởi tạo Avalonia**.
 
 Hệ quả thực dụng của ranh giới này: chế độ dòng lệnh `--render` gọi đúng

@@ -15,7 +15,7 @@ OOP-end-term report/
 │   │   ├── Model/                  # 15 lớp thực thể + 5 kiểu hỗ trợ
 │   │   ├── Algorithms/             # 3 thuật toán, 2 heuristic, 3 factory
 │   │   ├── Steps/                  # Command + Observer
-│   │   ├── Layout/                 # 3 chiến lược bố trí
+│   │   ├── Layout/                 # 3 chiến lược bố trí: radial, layered, force
 │   │   ├── Rendering/              # hình học cạnh, xếp nhãn, hệ toạ độ khung nhìn
 │   │   ├── Persistence/            # IGraphRepository + CSV + JSON
 │   │   ├── Services/               # GraphService (BR9)
@@ -24,7 +24,7 @@ OOP-end-term report/
 │   └── GraphLab.App/               # Avalonia: Views, ViewModels, Controls
 │       ├── ViewModels/             # GraphViewModel, ResultViewModel
 │       └── Controls/               # GraphCanvas, GraphRenderer, PlaybackController
-├── tests/GraphLab.Tests/           # 15 tệp, 96 ca
+├── tests/GraphLab.Tests/           # 16 tệp, 105 ca
 ├── diagrams/                       # nguồn PlantUML (.puml) — sinh hình bằng script
 ├── report/                         # báo cáo Markdown + figures (PNG sinh tự động)
 ├── data/graphs/                    # 5 bộ dữ liệu mẫu
@@ -33,7 +33,7 @@ OOP-end-term report/
 └── dist/                           # sản phẩm đóng gói (không commit)
 ```
 
-**Kích thước:** 68 tệp `.cs` trong `src/` (3 640 dòng), 15 tệp kiểm thử, 96 ca kiểm thử.
+**Kích thước:** 69 tệp `.cs` trong `src/` (3 892 dòng), 16 tệp kiểm thử, 105 ca kiểm thử.
 
 ### Ghim SDK
 
@@ -125,23 +125,49 @@ khác nhau của cùng một timeline — đúng thứ dòng 18 yêu cầu.
 *Hình H8f — Dijkstra trên cùng lưới, cùng cặp đỉnh: chốt **11** đỉnh. Cùng chi phí 400,
 khác số đỉnh chốt — đây là phép đo của mục III.4.*
 
-Sáu ảnh đều sinh lại bằng `--render`, không chụp màn hình tay:
+![Hình H8g — cùng lưới, cùng cặp đỉnh, bố trí theo lực](../figures/ui-force-grid.png){width=82%}
+
+*Hình H8g — cùng lưới, cùng cặp đỉnh, nhưng bố trí **theo lực** (`force`): cạnh ngắn và
+đều, cấu trúc lưới đọc ra được. Kết quả thuật toán không đổi — bố trí chỉ là cách nhìn.*
+
+**Ba chiến lược bố trí, và thước đo để chọn.** Bố trí ảnh hưởng tới *cách đọc* hình, không
+ảnh hưởng kết quả thuật toán. Hai thước đo dùng ở đây lấy từ lý thuyết graph drawing: **số
+giao cắt** (crossing number) và **độ dài cạnh trung bình** — cả hai tính được bằng số thuần
+trên `LayoutResult`, nên `LayoutQualityTests` kiểm được:
+
+| Bố trí | Cách đặt | Dùng khi |
+|---|---|---|
+| `radial` | vòng tròn, thứ tự quanh vòng theo **lượt duyệt sâu** (DFS) từ đỉnh bậc cao nhất | đồ thị nhỏ nhiều chu trình; ổn định, đối xứng |
+| `layered` | mỗi mức BFS một hàng, trong hàng xếp theo **trọng tâm** của hàng trên | đồ thị có hướng, thấy được quan hệ “trên → dưới” |
+| `force` | lực đẩy giữa mọi cặp đỉnh, lực hút dọc mỗi cạnh (Fruchterman–Reingold, tất định) | đồ thị không có toạ độ; cấu trúc tự bộc lộ |
+
+Con số đo trên `grid-consistent` (20 đỉnh, 31 cạnh): thứ tự quanh vòng **theo id** cho
+**50** giao cắt, đổi sang **thứ tự theo lượt duyệt sâu** còn **17** và độ dài cạnh trung
+bình giảm từ 0,381 xuống 0,333; trên `flow-directed` (10 cạnh) 7 còn **0**. Một thử nghiệm
+bị loại ghi lại cho trung thực: duyệt **rộng** thay vì duyệt sâu cho **97** giao cắt — tệ
+hơn cả thứ tự id, vì nhánh của lưới bị trải đều ra bốn phía. Chi tiết bố trí theo lực:
+khởi đầu trên vòng tròn theo thứ tự id, 120 vòng lặp, biên độ giảm dần, cuối cùng co mỗi
+trục về `[0,06; 0,94]` — không có yếu tố ngẫu nhiên nên cùng đồ thị cho cùng kết quả
+từng bit.
+
+**Bảy ảnh đều sinh lại bằng `--render`, không chụp màn hình tay:**
 
 ```powershell
-GraphLab.App.exe --render out.png small-weighted.csv dijkstra 0   A E      # H8a
-GraphLab.App.exe --render out.png small-weighted.csv dijkstra 0.5 A E      # H8b
-GraphLab.App.exe --render out.png small-weighted.csv dijkstra 1   A E      # H8c
+GraphLab.App.exe --render out.png small-weighted.csv dijkstra 0   A E        # H8a
+GraphLab.App.exe --render out.png small-weighted.csv dijkstra 0.5 A E        # H8b
+GraphLab.App.exe --render out.png small-weighted.csv dijkstra 1   A E        # H8c
+GraphLab.App.exe --render out.png grid-consistent.csv dijkstra 1 00 04 1 force   # H8g
 ```
 
 Tham số phân đoạn được đọc theo **invariant culture** (dấu `.`), nên `0.5` là nửa timeline.
 Trước khi sửa, nó đọc theo culture hiện tại và trên máy đặt dấu `,` thì `0.5` bị hiểu thành
 `5` rồi kẹp về khung cuối — một lỗi chỉ lộ ra khi ảnh H8b của lần chạy đầu **giống hệt**
-H8c. Nguyên nhân và cách sửa nằm ở mục IV.4 (bảng "lỗi tìm được khi tự kiểm").
+H8c. Nguyên nhân và cách sửa nằm ở V.5 ("Năm lỗi thật đã sửa").
 
 **Ảnh được sinh bằng lệnh, không chụp màn hình.** Điểm vào `Program` có nhánh:
 
 ```
-GraphLab.App.exe --render <out.png> [graph.csv] [algorithm] [phân_đoạn] [nguồn] [đích] [hệ_số_phóng]
+GraphLab.App.exe --render <out.png> [graph.csv] [algorithm] [phân_đoạn] [nguồn] [đích] [hệ_số_phóng] [bố_trí]
 ```
 
 Nhánh này gọi **đúng** `GraphViewModel.Run()` rồi `GraphCanvas.Render()` vào một
@@ -177,25 +203,25 @@ không cần biết tới khung nhìn.
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 96, Skipped: 0, Total: 96
+# Passed! - Failed: 0, Passed: 105, Skipped: 0, Total: 105
 ```
 
 Cổng 3 của `check_evidence.py` đọc **tệp `.trx`** (không đếm `[Fact]` trong mã) và lấy
 thuộc tính `Owner` từ mỗi ca. Lý do: một `[Theory]` có 4 dòng `InlineData` là **4 ca thực
 thi**, và đếm `[Fact]` sẽ báo sai.
 
-Kết quả hiện tại: **96 ca, 0 thất bại — Minh 52, Hùng 44.**
+Kết quả hiện tại: **105 ca, 0 thất bại — Minh 58, Hùng 47.**
 
 ### Phân bố theo mô-đun
 
 | Người | Tệp | Ca |
 |---|---|---:|
-| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (5), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **52** |
-| **Hùng** | `FordFulkersonTests` (9), `LayoutTests` (8), `DijkstraTests` (7), `AStarTests` (7), `RenderingGeometryTests` (5), `AlgorithmFactoryTests` (4), `GraphServiceTests` (4) | **44** |
-| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 100** |
+| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `LayoutQualityTests` (6), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (5), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **58** |
+| **Hùng** | `LayoutTests` (11), `FordFulkersonTests` (9), `DijkstraTests` (7), `AStarTests` (7), `RenderingGeometryTests` (5), `AlgorithmFactoryTests` (4), `GraphServiceTests` (4) | **47** |
+| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 109** |
 
-Con số trên là **96 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
-`demo/grid-layout`, nên tổng khi áp patch là 100. Cả hai con số đều lấy từ `.trx`, không
+Con số trên là **105 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
+`demo/grid-layout`, nên tổng khi áp patch là 109. Cả hai con số đều lấy từ `.trx`, không
 đếm `[Fact]`.
 
 Hai người đều vượt mục tiêu 14 ca/người.
@@ -214,6 +240,7 @@ Hai người đều vượt mục tiêu 14 ca/người.
 | `BR08_MalformedWeightReportsLineNumber` | `malformed.csv` | `Issues[0].Line == 5` | ĐẠT |
 | `BR09_FailedLoadKeepsPreviousGraphIntact` | nạp tốt rồi nạp tệp lỗi | `Current` **vẫn là** đồ thị cũ (so sánh tham chiếu) | ĐẠT |
 | `BR10_FlowStep_UndoRestoresResidualCapacity` | đẩy luồng rồi `StepBack` | sức chứa dư trở về giá trị trước | ĐẠT |
+| `RadialOrderingProducesFewerCrossingsThanOrderingById` | `grid-consistent` | thứ tự theo lượt duyệt sâu ít giao cắt hơn thứ tự id | ĐẠT (17 so với 50) |
 
 ### Cách kiểm những thứ khó kiểm
 
@@ -222,7 +249,8 @@ Hai người đều vượt mục tiêu 14 ca/người.
 | "Timeline và trạng thái không lệch nhau" | `SeekTo(0)` rồi kiểm trạng thái rỗng, `SeekTo(Count)` rồi kiểm trạng thái cuối — đi cả hai chiều |
 | "Undo không trôi sau nhiều lần tua" | `Apply`/`Undo` **ghi lại giá trị**, không tính ngược — nên không có sai số tích luỹ để test |
 | "Đổi bố trí không đổi kết quả" | `ChoosingALayoutDoesNotChangeTheAlgorithmResult` so đường đi và chi phí giữa hai lần chạy |
-| "Core không phụ thuộc giao diện" | 96 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
+| "Core không phụ thuộc giao diện" | 105 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
+| "Bố trí này đẹp hơn bố trí kia" | không kiểm bằng mắt: `LayoutQualityTests` đếm **số giao cắt** và **độ dài cạnh trung bình** của `LayoutResult` rồi so hai cách xếp (xem V.2) |
 
 **Điều bộ kiểm thử không chứng minh:** rằng các ca kiểm thử có ý nghĩa. Một ca chỉ gọi
 thư viện khẳng định với điều kiện luôn đúng cũng "đạt". Nhóm giới hạn rủi ro này bằng cách mỗi ca phải kiểm một
@@ -303,7 +331,7 @@ nằm ở nhánh `--render` của tầng trình bày, nơi bộ kiểm thử c�
 | Mảng | Minh | Hùng |
 |---|---|---|
 | Mã nguồn | `Model`, `Steps`, `Persistence`, `Services`, `Error`, `Util`, `Rendering` | `Algorithms`, `Layout`, `App` (View, ViewModel, Control) |
-| Kiểm thử | 52 ca | 44 ca |
+| Kiểm thử | 58 ca | 47 ca |
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
@@ -317,8 +345,8 @@ chỉ đạt được một cách **thật** khi cả hai người đều ≥ 10
 
 | Mục tiêu | Kết quả | Bằng chứng |
 |---|---|---|
-| Cài đặt đúng ba thuật toán | Đạt | 96 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
-| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 96 ca chạy không khởi tạo Avalonia |
+| Cài đặt đúng ba thuật toán | Đạt | 105 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
+| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 105 ca chạy không khởi tạo Avalonia |
 | Timeline tua lui/phát lại được, có giải thích | Đạt | Command + Observer; 10 ca cho `StepRecorder` |
 | Đóng gói chạy được trên máy khác | Đạt | Một tệp exe 47.5 MB, chạy từ thư mục copy, không cần .NET |
 | Tám use case | Đạt | Bảng đặc tả I.3; cổng 1 kiểm điểm vào code |
@@ -351,7 +379,7 @@ chỉ đạt được một cách **thật** khi cả hai người đều ≥ 10
 ### Hướng phát triển
 
 1. Bellman–Ford để minh hoạ giới hạn của Dijkstra với cạnh âm.
-2. Bố trí force-directed cho đồ thị không có toạ độ.
+2. Tối ưu số giao cắt bằng vòng lặp hoán vị trong hàng (barycentre mới chạy **một** lượt).
 3. Lưu timeline ra JSON để phát lại trên trình duyệt.
 4. So sánh hai thuật toán song song trên cùng canvas.
 5. Ảo hoá canvas cho đồ thị lớn (hiện tại vẽ toàn bộ mỗi khung).
