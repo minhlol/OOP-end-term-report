@@ -1,8 +1,11 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="GraphLab.App.App"
-             RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+             RequestedThemeVariant="Light">
+             <!-- Ghim biến thể Sáng, không theo hệ điều hành: mọi nền trong MainWindow.axaml là
+                  màu sáng viết cứng (#F5F7FA, #EDF1F5, #FAFBFC, #ECEFF1, White). Theo "Default"
+                  thì trên máy đặt chế độ Tối, Fluent đổi màu chữ thành trắng — chữ trắng trên
+                  nền sáng, cả giao diện không đọc được. -->
 
     <Application.Styles>
         <Fluent2Theme />

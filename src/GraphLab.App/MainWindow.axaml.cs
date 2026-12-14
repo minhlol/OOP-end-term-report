@@ -27,20 +27,22 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Nạp đồ thị mẫu nếu tìm thấy cạnh tệp chạy; nếu không, mở với đồ thị rỗng để người
-    /// dùng tự chọn tệp. Đường dẫn tính tương đối từ thư mục chạy — không hard-code.
+    /// Nạp đồ thị mẫu nếu tìm thấy; nếu không, mở với đồ thị rỗng để người dùng tự chọn tệp.
+    /// Tìm bằng <see cref="Program.FindData"/> nên đi ngược được từ <c>bin/Debug/net10.0/</c>
+    /// lên gốc repo, không chỉ nhìn đúng một thư mục cạnh tệp chạy.
     /// </summary>
     private void Bootstrap()
     {
-        var candidate = Path.Combine(AppContext.BaseDirectory, "data", "graphs", "small-weighted.csv");
+        var candidate = Program.FindData("small-weighted.csv");
         try
         {
-            var graph = File.Exists(candidate)
+            var graph = candidate is not null
                 ? _service.Load(candidate)
                 : new Graph("(chưa nạp)", isDirected: false);
 
             _viewModel = new GraphViewModel(graph);
             DataContext = _viewModel;
+            _viewModel.SetStatus($"Đã nạp {_viewModel.Graph}");
             _viewModel.PropertyChanged += (_, e) =>
             {
                 if (e.PropertyName == nameof(GraphViewModel.TotalSteps))

@@ -88,9 +88,15 @@ class Program
         Console.WriteLine($"{graph.Name} | {algorithmId} | bước {viewModel.CurrentIndex}/{viewModel.TotalSteps} | {viewModel.StatusText}");
     }
 
-    private static string? FindData(string fileName)
+    /// <summary>
+    /// Tìm tệp dữ liệu mẫu: đi ngược từ thư mục của tệp chạy lên trên, tìm
+    /// <c>data/graphs/&lt;tên&gt;</c>. Dùng chung cho cả <c>--render</c> và cửa sổ chính, nên
+    /// chạy từ <c>dist/</c> (dữ liệu nằm ngay cạnh) hay từ <c>bin/Debug/net10.0/</c> khi
+    /// <c>dotnet run</c> (dữ liệu ở gốc repo, cách vài cấp) đều tìm thấy — không hard-code
+    /// đường dẫn tuyệt đối.
+    /// </summary>
+    internal static string? FindData(string fileName)
     {
-        // Đi ngược từ thư mục build tới gốc repo: không hard-code đường dẫn tuyệt đối.
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null)
         {
