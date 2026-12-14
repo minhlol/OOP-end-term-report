@@ -29,7 +29,7 @@ public class AlgorithmFactoryTests
     [Trait("Owner", "Hùng")]
     public void Factory_UnknownIdThrows()
     {
-        Assert.Throws<ArgumentException>(() => AlgorithmFactory.Create("bellman-ford"));
+        Assert.Throws<ArgumentException>(() => AlgorithmFactory.Create("bfs"));
     }
 
     [Fact]

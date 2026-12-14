@@ -107,6 +107,23 @@ public class DijkstraTests
 
     [Fact]
     [Trait("Owner", "Hùng")]
+    public void BR12_DijkstraRejectsNegativeWeights()
+    {
+        var graph = new Graph("am", isDirected: false);
+        var a = graph.AddVertex("a");
+        var b = graph.AddVertex("b");
+        graph.AddEdge(new WeightedEdge("ab", a, b, -2));
+        var recorder = new StepRecorder(new VisualizationState());
+
+        var ex = Assert.Throws<GraphLab.Core.Error.ValidationException>(
+            () => new DijkstraAlgorithm().Solve(graph, new AlgorithmParameters("a", "b"), recorder));
+
+        Assert.StartsWith("BR12", ex.Message);
+        Assert.Equal(0, recorder.Count);
+    }
+
+    [Fact]
+    [Trait("Owner", "Hùng")]
     public void Dijkstra_IsDeterministicAcrossRuns()
     {
         var (graph, recorder1) = LoadAndPrepare("small-weighted.csv");

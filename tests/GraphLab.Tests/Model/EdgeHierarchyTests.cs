@@ -9,10 +9,10 @@ public class EdgeHierarchyTests
 {
     [Theory]
     [Trait("Owner", "Minh")]
-    [InlineData(-1)]
     [InlineData(double.NaN)]
     [InlineData(double.PositiveInfinity)]
-    public void BR03_InvalidWeightIsRejected(double weight)
+    [InlineData(double.NegativeInfinity)]
+    public void BR03_NonFiniteWeightIsRejected(double weight)
     {
         var from = new Vertex("a");
         var to = new Vertex("b");
@@ -20,6 +20,24 @@ public class EdgeHierarchyTests
         var ex = Assert.Throws<ValidationException>(() => new WeightedEdge("e1", from, to, weight));
 
         Assert.StartsWith("BR3", ex.Message);
+    }
+
+    [Theory]
+    [Trait("Owner", "Minh")]
+    [InlineData(-1, "-1")]
+    [InlineData(-0.5, "-0.5")]
+    [InlineData(0, "0")]
+    [InlineData(12.75, "12.75")]
+    [InlineData(1_000_000_000_000, "1000000000000")]
+    public void Weight_KeepsSignAndPrecision(double weight, string rendered)
+    {
+        var from = new Vertex("a");
+        var to = new Vertex("b");
+
+        var edge = new WeightedEdge("e1", from, to, weight);
+
+        Assert.Equal(weight, edge.Weight);
+        Assert.Equal(rendered, GraphLab.Core.Util.Fmt.Number(edge.Weight));
     }
 
     [Theory]

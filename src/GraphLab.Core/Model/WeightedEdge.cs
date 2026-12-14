@@ -4,8 +4,11 @@ using GraphLab.Core.Error;
 namespace GraphLab.Core.Model;
 
 /// <summary>
-/// Cạnh có trọng số — loại cạnh mà Dijkstra và A* duyệt. Trọng số phải hữu hạn
-/// và không âm (BR3); nhờ bất biến này, thuật toán không phải kiểm lại từng cạnh.
+/// Cạnh có trọng số — loại cạnh mà mọi thuật toán trong đồ án duyệt. Trọng số phải
+/// hữu hạn (BR3) nhưng <em>được phép âm, bằng 0 hoặc là số thập phân</em>: bất biến
+/// không âm không thuộc về cạnh mà thuộc về từng thuật toán, vì Bellman–Ford và cây
+/// khung nhỏ nhất vẫn đúng với trọng số âm còn Dijkstra thì không. Thuật toán nào cần
+/// điều kiện thêm thì tự kiểm (BR12).
 /// </summary>
 public class WeightedEdge : GraphEdge
 {
@@ -15,11 +18,6 @@ public class WeightedEdge : GraphEdge
         if (double.IsNaN(weight) || double.IsInfinity(weight))
         {
             throw new ValidationException($"BR3: trọng số của cạnh '{id}' phải hữu hạn (nhận {weight}).");
-        }
-
-        if (weight < 0)
-        {
-            throw new ValidationException($"BR3: trọng số của cạnh '{id}' không được âm (nhận {weight}).");
         }
 
         Weight = weight;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using GraphLab.Core.Error;
 using GraphLab.Core.Model;
 using GraphLab.Core.Steps;
 using GraphLab.Core.Util;
@@ -34,6 +35,11 @@ public abstract class ShortestPathAlgorithmBase : IGraphAlgorithm
 
         graph.Validate();
         parameters.ValidateFor(graph, Kind);
+        if (RequiresNonNegativeWeights)
+        {
+            EnsureNonNegativeWeights(graph, DisplayName);
+        }
+
         Prepare(graph, parameters);
 
         var source = graph.GetVertex(parameters.SourceId);
@@ -61,7 +67,7 @@ public abstract class ShortestPathAlgorithmBase : IGraphAlgorithm
 
             label.IsSettled = true;
             settled++;
-            Settle(recorder, item.Vertex, label, settled);
+            Settle(recorder, item.Vertex, target, label, settled);
 
             if (item.Vertex.Id == target.Id)
             {
@@ -84,7 +90,7 @@ public abstract class ShortestPathAlgorithmBase : IGraphAlgorithm
 
                 nextLabel.G = candidate;
                 nextLabel.Predecessor = item.Vertex;
-                Relax(recorder, next, nextLabel);
+                Relax(recorder, next, target, nextLabel);
                 Enqueue(queue, nextLabel, target, ref sequence);
             }
         }
@@ -97,6 +103,29 @@ public abstract class ShortestPathAlgorithmBase : IGraphAlgorithm
 
     /// <summary>Khoá ưu tiên: Dijkstra dùng <c>g</c>, A* dùng <c>g + h</c>.</summary>
     protected virtual double Priority(DistanceLabel label, Vertex target) => label.G;
+
+    /// <summary>
+    /// Cả hai thuật toán dùng khung này đều chốt đỉnh vĩnh viễn, nên chỉ đúng khi mọi
+    /// trọng số không âm (BR12). Điều kiện này thuộc về thuật toán chứ không thuộc về
+    /// cạnh: lớp cạnh chỉ đòi trọng số hữu hạn (BR3).
+    /// </summary>
+    protected virtual bool RequiresNonNegativeWeights => true;
+
+    /// <summary>BR12 — Dijkstra/A* từ chối trọng số âm thay vì trả lời sai.</summary>
+    protected static void EnsureNonNegativeWeights(Graph graph, string algorithmName)
+    {
+        var negative = graph.Edges
+            .Where(e => e.Weight < -Epsilon)
+            .Select(e => $"{e.Id} (w={Fmt.Number(e.Weight)})")
+            .ToArray();
+
+        if (negative.Length > 0)
+        {
+            throw new ValidationException(
+                $"BR12: {algorithmName} yêu cầu trọng số không âm. Cạnh âm: " +
+                string.Join(", ", negative));
+        }
+    }
 
     /// <summary>Kiểm điều kiện riêng trước khi chạy (A* kiểm BR7 ở đây).</summary>
     protected virtual void Prepare(Graph graph, AlgorithmParameters parameters)
@@ -114,7 +143,13 @@ public abstract class ShortestPathAlgorithmBase : IGraphAlgorithm
         queue.Enqueue((label.Vertex, label.G, seq), (key, seq));
     }
 
-    protected static void Settle(StepRecorder recorder, Vertex vertex, DistanceLabel label, int settledCount)
+    /// <summary>
+    /// Nhãn hiển thị dưới đỉnh. Dijkstra chỉ cần <c>g</c>; A* ghi đè để hiện thêm <c>h</c> và
+    /// <c>f</c>, vì với A* chính <c>f = g + h</c> mới là thứ quyết định thứ tự chốt đỉnh.
+    /// </summary>
+    protected virtual string LabelFor(DistanceLabel label, Vertex target) => Fmt.Number(label.G);
+
+    protected void Settle(StepRecorder recorder, Vertex vertex, Vertex target, DistanceLabel label, int settledCount)
     {
         var state = recorder.State;
         var before = state.GetVertex(vertex.Id);
@@ -122,16 +157,20 @@ public abstract class ShortestPathAlgorithmBase : IGraphAlgorithm
             state,
             vertex.Id,
             before,
-            before with { Label = Fmt.Number(label.G), IsSettled = true }));
+            before with { Label = LabelFor(label, target), IsSettled = true }));
 
         recorder.Record(new MetricUpdateStep(state, "Số đỉnh đã chốt", before: settledCount - 1, after: settledCount));
     }
 
-    protected static void Relax(StepRecorder recorder, Vertex vertex, DistanceLabel label)
+    protected void Relax(StepRecorder recorder, Vertex vertex, Vertex target, DistanceLabel label)
     {
         var state = recorder.State;
         var before = state.GetVertex(vertex.Id);
-        recorder.Record(new VertexStateStep(state, vertex.Id, before, before with { Label = Fmt.Number(label.G) }));
+        recorder.Record(new VertexStateStep(
+            state,
+            vertex.Id,
+            before,
+            before with { Label = LabelFor(label, target) }));
     }
 
     protected static void Finish(StepRecorder recorder, GraphPath path)

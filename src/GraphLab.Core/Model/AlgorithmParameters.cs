@@ -27,20 +27,14 @@ public sealed class AlgorithmParameters
     /// </summary>
     public void ValidateFor(Graph graph, AlgorithmKind kind)
     {
-        if (!graph.TryGetVertex(SourceId, out _))
-        {
-            throw new ValidationException($"BR6: đỉnh nguồn '{SourceId}' không có trong đồ thị.");
-        }
+        RequireVertex(graph, SourceId, "nguồn");
 
         if (string.IsNullOrWhiteSpace(TargetId))
         {
             throw new ValidationException("BR6: phải chọn đỉnh đích.");
         }
 
-        if (!graph.TryGetVertex(TargetId, out _))
-        {
-            throw new ValidationException($"BR6: đỉnh đích '{TargetId}' không có trong đồ thị.");
-        }
+        RequireVertex(graph, TargetId!, "đích");
 
         if (kind == AlgorithmKind.FordFulkerson)
         {
@@ -51,6 +45,14 @@ public sealed class AlgorithmParameters
 
             // Cùng vị từ với ResidualNetwork.From — kiểm sớm để thông báo thân thiện.
             ResidualNetwork.EnsureFlowCapable(graph);
+        }
+    }
+
+    private static void RequireVertex(Graph graph, string id, string role)
+    {
+        if (!graph.TryGetVertex(id, out _))
+        {
+            throw new ValidationException($"BR6: đỉnh {role} '{id}' không có trong đồ thị.");
         }
     }
 

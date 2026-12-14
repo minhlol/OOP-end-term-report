@@ -1,5 +1,6 @@
 using System;
 using GraphLab.Core.Model;
+using GraphLab.Core.Util;
 
 namespace GraphLab.Core.Algorithms;
 
@@ -30,4 +31,14 @@ public sealed class AStarAlgorithm : ShortestPathAlgorithmBase
 
     protected override double Priority(DistanceLabel label, Vertex target) =>
         label.G + _heuristic.Estimate(label.Vertex, target);
+
+    /// <summary>
+    /// A* hiển thị đủ bộ ba <c>g</c>, <c>h</c>, <c>f</c>: người học phải thấy được vì sao
+    /// đỉnh này được chốt trước đỉnh kia, và <c>f</c> mới là khoá ưu tiên thật.
+    /// </summary>
+    protected override string LabelFor(DistanceLabel label, Vertex target)
+    {
+        var heuristic = _heuristic.Estimate(label.Vertex, target);
+        return $"g{Fmt.Short(label.G)} h{Fmt.Short(heuristic)} f{Fmt.Short(label.G + heuristic)}";
+    }
 }
