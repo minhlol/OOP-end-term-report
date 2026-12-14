@@ -314,6 +314,20 @@ package "Persistence & Service" as io #F1ECF7 {
       + NormalizeUniform(ids, xs, ys, margin) : Dictionary<string, (double, double)>
       + SpaceOut(input, minDistance, margin, passes) : Dictionary<string, (double, double)>
     }
+
+    class AutoLayout {
+      + ChooseId(graph) : string
+      + IsForest(graph) : bool
+      + IsAcyclic(graph) : bool
+      + Compute(graph) : LayoutResult
+    }
+
+    class LayoutMetrics {
+      + CrossingCount(graph, layout) : int
+      + MeanEdgeLength(graph, layout) : double
+      + Distance(layout, from, to) : double
+      + MinimumVertexDistance(layout) : double
+    }
   }
 }
 
@@ -562,6 +576,10 @@ ValidationException "1" o-- "0..*" ValidationIssue : chi tiết
 ILayoutStrategy <|.. RadialLayout
 ILayoutStrategy <|.. LayeredLayout
 ILayoutStrategy <|.. ForceDirectedLayout
+ILayoutStrategy <|.. AutoLayout
+AutoLayout ..> LayoutFactory : uỷ quyền chọn
+LayoutMetrics ..> LayoutResult : đọc vị trí
+LayoutMetrics ..> Graph : đọc cạnh
 ILayoutStrategy ..> Graph : đọc để bố trí
 ILayoutStrategy ..> LayoutResult : trả về
 LayoutFactory ..> ILayoutStrategy : tạo

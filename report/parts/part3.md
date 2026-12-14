@@ -178,7 +178,7 @@ Nhóm đã làm phép đo này ba lần; lần thứ ba là bố trí lực ở 
 | `src/GraphLab.Core/Layout/LayoutFactory.cs` | sửa — thêm một nhánh `case` và một id trong `SupportedIds` | +3 −2 |
 | `tests/GraphLab.Tests/Layout/GridLayoutTests.cs` | **mới** — 4 ca | +74 |
 
-**Tổng: 3 tệp, +119 −2. Không có ca kiểm thử cũ nào phải sửa** (116 → 120 ca, tất cả
+**Tổng: 3 tệp, +119 −2. Không có ca kiểm thử cũ nào phải sửa** (128 → 132 ca, tất cả
 xanh), kể cả ca kiểm "factory liệt kê đúng những gì nó tạo được", vì ca đó đối chiếu hai
 chiều chứ không ghim số lượng.
 

@@ -119,8 +119,8 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 - **Năm kiểu hỗ trợ** — `ValidationIssue`, `VertexVisualState`, `EdgeVisualState`,
   `TimelineSnapshot`, `AlgorithmKind` — trình bày ở **bảng riêng**, ghi rõ "kiểu hỗ trợ,
   không tính vào 15 lớp thực thể". Tổng 20 kiểu miền/hỗ trợ; báo cáo **không** được gọi
-  20 là "20 lớp thực thể". Mã nguồn hiện khai **69 kiểu** (gồm giao diện, thuật toán, bố
-  trí, repository, service, ViewModel, control, hình học vẽ) — sơ đồ lớp H3 vẽ đủ 69 kiểu.
+  20 là "20 lớp thực thể". Mã nguồn hiện khai **71 kiểu** (gồm giao diện, thuật toán, bố
+  trí, repository, service, ViewModel, control, hình học vẽ) — sơ đồ lớp H3 vẽ đủ 71 kiểu.
 - Các lớp **không** nằm trong 15 nhưng có mặt trong sơ đồ lớp (Command 6 lớp, giao diện,
   repository, service, ViewModel) trình bày ở Phần II, không trộn vào bảng B2.
 - Câu bắt buộc: nêu tiêu chí "thực thể" đã dùng (khái niệm miền dùng chung, có ngữ nghĩa
@@ -244,7 +244,7 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 
 **V.2. Giao diện và dữ liệu mẫu** — *dòng 18*
 - H8: 3 ảnh (bước đầu / giữa / kết quả) của **cùng một** lần chạy.
-- 11 bộ dữ liệu: `small-weighted`, `flow-directed`, `grid-consistent`, `grid-inconsistent`, `malformed`, `directed-weighted`, `negative-edge`, `parallel-loop`, `no-coords`, `disconnected`, `mesh-6x6`
+- 12 bộ dữ liệu: `small-weighted`, `flow-directed`, `grid-consistent`, `grid-inconsistent`, `malformed`, `directed-weighted`, `negative-edge`, `parallel-loop`, `no-coords`, `disconnected`, `mesh-6x6`
   — mỗi bộ một câu nêu mục đích và điều nó chứng minh.
 
 **V.3. Kiểm thử** — *dòng 18*

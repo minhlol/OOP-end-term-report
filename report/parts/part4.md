@@ -150,7 +150,7 @@ Bằng chứng gián tiếp: mỗi lớp trên có một nhóm ca kiểm thử t
 | Không dùng `var` cho kiểu nguyên thuỷ; dùng cho kiểu hiển nhiên từ vế phải | `var label = new DistanceLabel(v)` |
 
 Quy ước do nhóm tự đặt, vì giáo trình không quy định bộ quy ước cụ thể, và được giữ
-nhất quán trên 69 kiểu trong 69 tệp nguồn.
+nhất quán trên 71 kiểu trong 71 tệp nguồn.
 
 Mã quy tắc trong thông điệp ngoại lệ là một quyết định có chủ ý: nó làm cho việc kiểm
 "BR nào được cài ở đâu" trở thành việc grep được, và cổng 2 dựa vào đó.

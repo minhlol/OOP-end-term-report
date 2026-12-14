@@ -11,9 +11,17 @@ namespace GraphLab.Core.Layout;
 /// ngắn và đều, đỉnh rải khắp khung — đúng hai thứ mà bố trí vòng tròn và phân tầng không
 /// tối ưu.
 /// <para>
-/// Không có yếu tố ngẫu nhiên: vị trí đầu đặt trên vòng tròn theo thứ tự id, lực tính
-/// bằng số thuần, nên cùng đồ thị luôn cho cùng kết quả <em>từng bit</em>. Tọa độ cuối được
-/// co về [0,1] theo từng trục để dùng chung với hai bố trí kia.
+/// Không có yếu tố ngẫu nhiên: vị trí đầu lấy từ <b>toạ độ thuật toán</b> của đỉnh nếu mọi
+/// đỉnh đều có (đồ thị lưới hay bản đồ giữ đúng dáng của nó), nếu không thì đặt trên vòng
+/// tròn theo thứ tự id; lực tính bằng số thuần, nên cùng đồ thị luôn cho cùng kết quả
+/// <em>từng bit</em>. Tọa độ cuối được chuẩn hoá giữ tỉ lệ rồi giãn cách
+/// (<see cref="LayoutRefinement.SpaceOut"/>), dùng chung với các bố trí kia.
+/// </para>
+/// <para>
+/// Vì sao cần khởi đầu từ toạ độ: Fruchterman–Reingold trên lưới 6×6 khởi đầu bằng vòng
+/// tròn hội tụ vào một mạng <em>hình thoi xiên</em> — đó cũng là cân bằng (mọi cạnh dài
+/// bằng nhau) nhưng làm hình bị kéo lệch và sinh 21 giao cắt; khởi đầu từ lưới thật thì
+/// giữ được dáng lưới vuông. Tăng số vòng lặp không thoát khỏi cực tiểu cục bộ đó.
 /// </para>
 /// </summary>
 public sealed class ForceDirectedLayout : ILayoutStrategy
@@ -62,12 +70,33 @@ public sealed class ForceDirectedLayout : ILayoutStrategy
         var xs = new double[n];
         var ys = new double[n];
 
-        // Vòng tròn khởi đầu: tất định và không có hai đỉnh trùng nhau.
-        for (var i = 0; i < n; i++)
+        if (graph.Vertices.All(v => v.HasAlgorithmicCoordinates))
         {
-            var angle = 2 * Math.PI * i / n;
-            xs[i] = 0.5 + (0.35 * Math.Cos(angle));
-            ys[i] = 0.5 + (0.35 * Math.Sin(angle));
+            // Khởi đầu từ toạ độ đã có: giữ đúng dáng lưới/bản đồ thay vì để lực tự bẻ hình.
+            var rawX = new double[n];
+            var rawY = new double[n];
+            for (var i = 0; i < n; i++)
+            {
+                var vertex = graph.GetVertex(ids[i]);
+                rawX[i] = vertex.AlgorithmicX!.Value;
+                rawY[i] = vertex.AlgorithmicY!.Value;
+            }
+
+            var seed = LayoutRefinement.NormalizeUniform(ids, rawX, rawY, Margin);
+            for (var i = 0; i < n; i++)
+            {
+                (xs[i], ys[i]) = seed[ids[i]];
+            }
+        }
+        else
+        {
+            // Vòng tròn khởi đầu: tất định và không có hai đỉnh trùng nhau.
+            for (var i = 0; i < n; i++)
+            {
+                var angle = 2 * Math.PI * i / n;
+                xs[i] = 0.5 + (0.35 * Math.Cos(angle));
+                ys[i] = 0.5 + (0.35 * Math.Sin(angle));
+            }
         }
 
         var k = 1.0 / Math.Sqrt(n);

@@ -15,7 +15,7 @@ OOP-end-term report/
 │   │   ├── Model/              # 15 lớp thực thể + 5 kiểu hỗ trợ
 │   │   ├── Algorithms/         # 3 thuật toán, 2 heuristic, 3 factory
 │   │   ├── Steps/              # Command + Observer
-│   │   ├── Layout/             # bố trí: radial, layered, force
+│   │   ├── Layout/             # bố trí: radial, layered, force, auto + LayoutMetrics
 │   │   ├── Rendering/          # hình học cạnh, nhãn, toạ độ
 │   │   ├── Persistence/        # IGraphRepository + CSV + JSON
 │   │   ├── Services/           # GraphService (BR9)
@@ -24,17 +24,17 @@ OOP-end-term report/
 │   └── GraphLab.App/           # Avalonia: Views, ViewModels, Controls
 │       ├── ViewModels/         # GraphViewModel, ResultViewModel
 │       └── Controls/           # GraphCanvas, Renderer, Playback
-├── tests/GraphLab.Tests/       # 17 tệp kiểm thử, 116 ca
+├── tests/GraphLab.Tests/       # 18 tệp kiểm thử, 128 ca
 ├── diagrams/                   # PlantUML (.puml) + graphlab-style.iuml
 ├── report/                     # Markdown + figures/ (PNG sinh tự động)
-├── data/graphs/                # 11 bộ dữ liệu mẫu
+├── data/graphs/                # 12 bộ dữ liệu mẫu
 ├── scripts/check_evidence.py   # 8 cổng minh chứng
 ├── scripts/render-figures.ps1  # sinh 7 sơ đồ + 7 ảnh
 ├── docs/                       # DEMO, QA-BANK, GIT-WORKFLOW, evidence/
 └── dist/                       # sản phẩm đóng gói (không commit)
 ```
 
-**Kích thước:** 69 tệp `.cs` trong `src/` (4 250 dòng không trống), 17 tệp kiểm thử, 116 ca kiểm thử.
+**Kích thước:** 72 tệp `.cs` trong `src/` (4 664 dòng không trống), 18 tệp kiểm thử, 128 ca kiểm thử.
 
 ### Ghim SDK
 
@@ -86,7 +86,7 @@ Không thấy thì nó mở với đồ thị rỗng thay vì báo lỗi, nên c
 tệp. Thiếu `IncludeNativeLibrariesForSelfExtract` thì phần native vẫn nằm rời và exe copy
 một mình sẽ không chạy.
 
-### Mười một bộ dữ liệu có vai trò kiểm chứng
+### Mười hai bộ dữ liệu có vai trò kiểm chứng
 
 | Tệp | Vai trò | Điều nó chứng minh |
 |---|---|---|
@@ -101,6 +101,7 @@ một mình sẽ không chạy.
 | `no-coords.csv` | Toạ độ thuật toán để trống | A\* + Euclid → **BR7** (thiếu toạ độ); Dijkstra `A→D = 6` |
 | `disconnected.csv` | Tam giác, cặp rời, đỉnh cô lập | `A→F` → "không có đường đi"; `D→E = 1` |
 | `mesh-6x6.csv` | Lưới 6×6, 36 đỉnh 60 cạnh, `w = d` | A\* hợp lệ trên đồ thị lớn hơn: `00→05` Dijkstra chốt 16, A\* chốt 6; `00→55 = 1000` |
+| `vietnam-roads.csv` | Mạng đường bộ 35 thành phố, `w ≥ d` | Đồ thị thực tế lớn: A\* + Euclid hợp lệ (`hanoi→hcm = 1615`, A\* chốt 24, Dijkstra chốt 28); thử bố trí và zoom/pan |
 
 Sáu bộ thêm sau (`directed-weighted` trở đi) mỗi bộ nhắm vào một nhánh mà năm bộ đầu
 chưa chạm tới: BR5 theo từng cạnh, BR12, cạnh song song và cạnh tự thân, BR7 thiếu toạ
@@ -143,23 +144,56 @@ khác số đỉnh chốt.*
 *Hình H8g — cùng lưới, cùng cặp đỉnh, bố trí theo lực (`force`): các cạnh ngắn và đều
 hơn, cấu trúc lưới dễ đọc. Kết quả thuật toán không đổi.*
 
-**Ba chiến lược bố trí.** Bố trí ảnh hưởng tới cách đọc hình chứ không ảnh hưởng kết quả
-thuật toán. Hai thước đo được dùng lấy từ lý thuyết graph drawing: số giao cắt (crossing
-number) và độ dài cạnh trung bình. Cả hai tính được bằng số thuần trên `LayoutResult`,
-nên `LayoutQualityTests` kiểm được:
+**Bốn chiến lược bố trí.** Bố trí ảnh hưởng tới cách đọc hình chứ không ảnh hưởng kết quả
+thuật toán. Hai thước đo lấy từ lý thuyết graph drawing — số giao cắt (crossing number) và
+độ dài cạnh trung bình — được gom vào `LayoutMetrics` (chấm điểm bằng số thuần trên
+`LayoutResult`), và `LayoutQualityTests` / `AutoLayoutTests` dùng chung bộ chấm đó:
 
 | Bố trí | Cách đặt | Dùng khi |
 |---|---|---|
 | `radial` | vòng tròn, thứ tự quanh vòng theo **lượt duyệt sâu** (DFS) từ đỉnh bậc cao nhất | đồ thị nhỏ nhiều chu trình; ổn định, đối xứng |
-| `layered` | mỗi mức BFS một hàng, trong hàng xếp theo **trọng tâm** của hàng trên | đồ thị có hướng, thấy được quan hệ “trên → dưới” |
-| `force` | lực đẩy giữa mọi cặp đỉnh, lực hút dọc mỗi cạnh (Fruchterman–Reingold, tất định) | đồ thị không có toạ độ; cấu trúc tự bộc lộ |
+| `layered` | mỗi mức BFS một hàng, trong hàng xếp theo **trọng tâm** của hàng trên; quá sâu thì chia cột kiểu con rắn | đồ thị có hướng, thấy được quan hệ “trên → dưới” |
+| `force` | lực đẩy giữa mọi cặp đỉnh, lực hút dọc mỗi cạnh (Fruchterman–Reingold, tất định); khởi đầu từ **toạ độ thuật toán** nếu mọi đỉnh có (lưới/bản đồ giữ dáng), nếu không thì vòng tròn; sau đó `LayoutRefinement.SpaceOut` giãn các đỉnh quá sát | đồ thị không có toạ độ; cấu trúc tự bộc lộ |
+| `auto` | **không có công thức riêng**: uỷ quyền cho bố trí được chọn theo cấu trúc — rừng (cây) → `radial`; có hướng và không chu trình (DAG) → `layered`; còn lại (có chu trình) → `force` | người dùng không muốn chọn tay; kết quả **trùng đúng** bố trí được chọn |
 
 Đo trên `grid-consistent` (20 đỉnh, 31 cạnh): thứ tự quanh vòng theo id cho 50 giao cắt,
-thứ tự theo lượt duyệt sâu còn 17, độ dài cạnh trung bình giảm từ 0,381 xuống 0,333.
-Trên `flow-directed` (10 cạnh), con số tương ứng là 7 và 0. Duyệt rộng thay vì duyệt sâu
-cho 97 giao cắt, tệ hơn cả thứ tự id, nên thử nghiệm đó bị loại. Bố trí lực khởi đầu
-trên vòng tròn theo thứ tự id, chạy 120 vòng lặp, biên độ giảm dần, rồi co mỗi trục về
-`[0,06; 0,94]`; không có yếu tố ngẫu nhiên nên cùng đồ thị cho cùng kết quả từng bit.
+thứ tự theo lượt duyệt sâu còn 17, độ dài cạnh trung bình giảm từ 0,381 xuống 0,325.
+Trên `flow-directed` (10 cạnh), con số tương ứng là 7/0,672 và 1/0,581. Duyệt rộng thay
+vì duyệt sâu cho 97 giao cắt, tệ hơn cả thứ tự id, nên thử nghiệm đó bị loại. Bố trí lực
+khởi đầu từ toạ độ thuật toán nếu mọi đỉnh có toạ độ (nếu không thì từ vòng tròn theo thứ
+tự id), chạy 120 vòng lặp, biên độ giảm dần, rồi chuẩn hoá giữ tỉ lệ và đẩy các đỉnh gần
+nhau ra xa (`LayoutRefinement`); không có yếu tố ngẫu nhiên nên cùng đồ thị cho cùng kết
+quả từng bit. Lý do khởi đầu từ toạ độ: lưới 6×6 khởi đầu bằng vòng tròn rơi vào một
+cân bằng **hình thoi xiên** (mọi cạnh dài bằng nhau nhưng hình bị kéo lệch, 21 giao cắt);
+tăng số vòng lặp (120 → 600) không thoát khỏi cực tiểu đó, còn khởi đầu từ lưới thật thì
+giữ được dáng lưới vuông (0 giao cắt).
+
+Bảng đo của `LayoutMetrics` trên toàn bộ bộ dữ liệu mẫu (ô là **giao cắt / độ dài cạnh
+trung bình**; `auto` ghi bố trí thực sự được chọn) — số sinh bằng cùng bộ chấm mà kiểm
+thử dùng, không đếm tay:
+
+| Bộ dữ liệu | `radial` | `layered` | `force` | `auto` |
+|---|---:|---:|---:|---|
+| `small-weighted` | 0 / 0,656 | 0 / 0,380 | 0 / 0,324 | `force` |
+| `grid-consistent` | 17 / 0,325 | 0 / 0,203 | 0 / 0,209 | `force` |
+| `grid-inconsistent` | 17 / 0,325 | 0 / 0,203 | 0 / 0,209 | `force` |
+| `mesh-6x6` | 53 / 0,245 | 0 / 0,238 | 0 / 0,173 | `force` |
+| `flow-directed` | 1 / 0,581 | 0 / 0,413 | 0 / 0,281 | `force` |
+| `directed-weighted` | 4 / 0,601 | 0 / 0,342 | 0 / 0,383 | `layered` |
+| `no-coords` | 0 / 0,622 | 0 / 0,489 | 0 / 0,622 | `force` |
+| `negative-edge` | 0 / 0,622 | 0 / 0,489 | 0 / 0,440 | `force` |
+| `parallel-loop` | 0 / 0,704 | 0 / 0,626 | 0 / 0,678 | `force` |
+| `disconnected` | 0 / 0,521 | 0 / 0,668 | 0 / 0,108 | `force` |
+| `vietnam-roads` | 1 / 0,255 | 5 / 0,160 | 21 / 0,168 | `force` |
+
+Bảng này thay cho câu khẳng định “bố trí này đẹp hơn bố trí kia”: trên lưới, `layered` và
+`force` cùng cho 0 giao cắt, còn `radial` 17–53. Hai ca `no-coords` và `negative-edge` có
+cùng cấu trúc (chu trình 4 đỉnh) nhưng số đo khác nhau ở cột `force` — vì `negative-edge`
+có toạ độ nên bố trí lực khởi đầu từ đó, còn `no-coords` khởi đầu từ vòng tròn; đó là
+điều phải đúng. Trên `vietnam-roads`, `force` (21 giao cắt) tệ hơn `layered` (5) theo
+thước đo thẳng, nhưng là bố trí **địa lý thật** của mạng đường bộ nên hình đọc được như
+bản đồ; `auto` vẫn chọn `force` theo cấu trúc (đồ thị có chu trình), và chỉ chọn `layered`
+cho `directed-weighted` (DAG).
 
 **Ảnh sinh bằng lệnh, không chụp màn hình.** Điểm vào `Program` có nhánh sau:
 
@@ -246,25 +280,25 @@ bấm Vừa khung để trở lại. Chỉ vị trí đi qua phép đổi hệ t
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 116, Skipped: 0, Total: 116
+# Passed! - Failed: 0, Passed: 128, Skipped: 0, Total: 128
 ```
 
 Cổng 3 của `check_evidence.py` đọc tệp `.trx` (không đếm `[Fact]` trong mã) và lấy thuộc
 tính `Owner` từ mỗi ca. Lý do là một `[Theory]` có 4 dòng `InlineData` là 4 ca thực thi,
 nên đếm `[Fact]` sẽ báo sai.
 
-Kết quả hiện tại: 116 ca, 0 thất bại — Minh 69, Hùng 47.
+Kết quả hiện tại: 128 ca, 0 thất bại — Minh 76, Hùng 52.
 
 ### Phân bố theo mô-đun
 
 | Người | Tệp | Ca |
 |---|---|---:|
-| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `LayoutQualityTests` (6), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (8), `GraphViewModelTests` (8), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **69** |
-| **Hùng** | `LayoutTests` (11), `FordFulkersonTests` (9), `DijkstraTests` (7), `AStarTests` (7), `RenderingGeometryTests` (5), `AlgorithmFactoryTests` (4), `GraphServiceTests` (4) | **47** |
-| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 120** |
+| **Minh** | `EdgeHierarchyTests` (13), `StepRecorderTests` (10), `RenderingGeometryTests` (7), `LayoutQualityTests` (7), `AutoLayoutTests` (6), `GraphInvariantsTests` (6), `AlgorithmParametersTests` (5), `CsvRepositoryTests` (8), `GraphViewModelTests` (8), `JsonRepositoryTests` (3), `ResidualNetworkTests` (3) | **76** |
+| **Hùng** | `LayoutTests` (14), `FordFulkersonTests` (9), `DijkstraTests` (7), `AStarTests` (7), `RenderingGeometryTests` (5), `AlgorithmFactoryTests` (4), `GraphServiceTests` (4), `AutoLayoutTests` (2) | **52** |
+| Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 132** |
 
-Con số trên là 116 ca trên `master`; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
-`demo/grid-layout`, nên tổng khi áp patch là 120. Cả hai con số đều lấy từ `.trx`.
+Con số trên là 128 ca trên `master`; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
+`demo/grid-layout`, nên tổng khi áp patch là 132. Cả hai con số đều lấy từ `.trx`.
 
 Hai người đều vượt mục tiêu 14 ca/người.
 
@@ -291,7 +325,7 @@ Hai người đều vượt mục tiêu 14 ca/người.
 | "Timeline và trạng thái không lệch nhau" | `SeekTo(0)` rồi kiểm trạng thái rỗng, `SeekTo(Count)` rồi kiểm trạng thái cuối — đi cả hai chiều |
 | "Undo không trôi sau nhiều lần tua" | `Apply`/`Undo` **ghi lại giá trị**, không tính ngược — nên không có sai số tích luỹ để test |
 | "Đổi bố trí không đổi kết quả" | `ChoosingALayoutDoesNotChangeTheAlgorithmResult` so đường đi và chi phí giữa hai lần chạy |
-| "Core không phụ thuộc giao diện" | 116 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
+| "Core không phụ thuộc giao diện" | 128 ca chạy **không** khởi tạo Avalonia + cổng 5 quét mã nguồn |
 | "Bố trí này đẹp hơn bố trí kia" | không kiểm bằng mắt: `LayoutQualityTests` đếm **số giao cắt** và **độ dài cạnh trung bình** của `LayoutResult` rồi so hai cách xếp (xem V.2) |
 
 **Điều bộ kiểm thử không chứng minh:** rằng các ca kiểm thử có ý nghĩa. Nhóm giới hạn rủi
@@ -386,7 +420,7 @@ soát bằng ảnh `--render-window out.png 1100 680 2 play`, ảnh cho `12/18` 
 | Mảng | Minh | Hùng |
 |---|---|---|
 | Mã nguồn | `Model`, `Steps`, `Persistence`, `Services`, `Error`, `Util`, `Rendering` | `Algorithms`, `Layout`, `App` (View, ViewModel, Control) |
-| Kiểm thử | 69 ca | 47 ca |
+| Kiểm thử | 76 ca | 52 ca |
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
@@ -399,8 +433,8 @@ và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Phụ lục D.3).
 
 | Mục tiêu | Kết quả | Bằng chứng |
 |---|---|---|
-| Cài đặt đúng ba thuật toán | Đạt | 116 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
-| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 116 ca chạy không khởi tạo Avalonia |
+| Cài đặt đúng ba thuật toán | Đạt | 128 ca kiểm thử; luồng 23 khớp CLRS; chi phí 11 và 400 khớp tính tay |
+| Kiến trúc tách rời, Core không biết UI | Đạt | Cổng 5: 0 vi phạm; 128 ca chạy không khởi tạo Avalonia |
 | Timeline tua lui/phát lại được, có giải thích | Đạt | Command + Observer; 10 ca cho `StepRecorder` |
 | Đóng gói chạy được trên máy khác | Đạt | Một tệp exe 47.5 MB, chạy từ thư mục copy, không cần .NET |
 | Tám use case | Đạt | Bảng đặc tả I.3; cổng 1 kiểm điểm vào code |

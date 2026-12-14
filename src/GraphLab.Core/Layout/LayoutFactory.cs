@@ -14,9 +14,10 @@ public static class LayoutFactory
     {
         "layered" => new LayeredLayout(),
         "force" => new ForceDirectedLayout(),
+        "auto" => new AutoLayout(),
         _ => new RadialLayout(),
     };
 
     public static IReadOnlyList<string> SupportedIds { get; } =
-        new[] { "radial", "layered", "force" };
+        new[] { "radial", "layered", "force", "auto" };
 }
