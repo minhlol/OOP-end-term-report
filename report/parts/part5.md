@@ -9,7 +9,7 @@
 ```
 OOP-end-term report/
 ├── GraphLab.sln                    # 3 project
-├── global.json                     # ghim SDK 10.0.404, rollForward: disable
+├── global.json                     # ghim SDK 10.0.404 (sàn), rollForward: latestPatch
 ├── src/
 │   ├── GraphLab.Core/              # tầng miền + ứng dụng + lưu trữ (không Avalonia)
 │   │   ├── Model/                  # 15 lớp thực thể + 5 kiểu hỗ trợ
@@ -40,13 +40,16 @@ theo dõi trong Git.
 `global.json`:
 
 ```json
-{ "sdk": { "version": "10.0.404", "rollForward": "disable", "allowPrerelease": false } }
+{ "sdk": { "version": "10.0.404", "rollForward": "latestPatch", "allowPrerelease": false } }
 ```
 
 Lý do: máy phát triển có **ba** SDK (8.0.416, 10.0.101, 10.0.404). Không ghim thì hai
 máy có thể build bằng SDK khác nhau, sinh `obj/` khác nhau, và lỗi "máy tôi chạy được"
-xuất hiện. `rollForward: disable` biến việc thiếu SDK thành lỗi rõ ràng thay vì âm thầm
-dùng bản khác.
+xuất hiện. `version` là **sàn**, không phải bản chính xác: `rollForward: latestPatch`
+chấp nhận mọi bản vá trong cùng dải `10.0.4xx` (máy có 10.0.405 dùng 405, máy chỉ có
+10.0.404 dùng 404) nhưng **không** nhảy sang 10.0.101 hay 8.0.416 — hai dải đó khác
+feature band nên có thể khác hành vi biên dịch. Nhờ vậy hai máy không phải cài đúng một
+bản vá giống nhau, mà vẫn không âm thầm lệch dải.
 
 Chọn .NET 10 vì **.NET 8 đã hết hỗ trợ ngày 10/11/2026** — không phải lựa chọn thẩm mỹ.
 Avalonia 12.2.1 khai dependency cho cả `net8.0` và `net10.0`.
