@@ -129,11 +129,13 @@ Kỳ vọng:
 
 ```
 Build succeeded. 0 Warning(s) 0 Error(s)
-Passed!  - Failed: 0, Passed: 75, Skipped: 0
-Tổng: 7 PASS · 1 FAIL · 0 SKIP        ← FAIL duy nhất là cổng 7 (Git), sẽ tự hết
+Passed!  - Failed: 0, Passed: 96, Skipped: 0
+Tổng: 8 PASS · 0 FAIL · 0 SKIP
 ```
 
-Cổng 7 đang báo `Đinh Thế Minh=19, tổng 19` — đúng, vì phần của bạn chưa commit.
+Nếu cổng 7 báo FAIL kèm `hai tác giả đóng góp nhiều nhất chỉ có [35, 9]`, nghĩa là tên
+hiển thị trong lịch sử đã được gộp về một tên cho mỗi người (đúng như nên có) — khi đó bạn
+cần commit thật thứ 10 của mình, và cổng sẽ xanh sau commit đó.
 
 Nếu bất kỳ bước nào ở 2.3 hỏng, **dừng lại**: đừng commit phần chưa kiểm được.
 
@@ -148,7 +150,7 @@ nó trỏ tới tệp nào trong mã, và phương án nào đã bị loại.
 |---|---|
 | `report/parts/part3.md` | 4 mẫu (Command, Observer, Strategy, Factory); vì sao **không** Facade/Adapter/Singleton; phép đo mở rộng `GridLayout` (+122 −1, 0 test cũ phải sửa) |
 | `report/parts/part4.md` | 4 giao diện; hai cây kế thừa; 3 ca kiểm thử LSP trực tiếp; bảng "nơi nào phụ thuộc cái gì" |
-| `report/parts/part5.md` | đóng gói `dist/`, 5 bộ dữ liệu, số liệu lấy từ `.trx`, bảng ngoại lệ, hạn chế BR7 và cạnh song song |
+| `report/parts/part5.md` | đóng gói `dist/`, 5 bộ dữ liệu, số liệu lấy từ `.trx`, bảng ngoại lệ, hạn chế BR12 (cạnh âm) và id cạnh sinh tự động |
 
 Bốn câu hỏi phải tự trả lời được (không cần mở tài liệu):
 
@@ -329,7 +331,7 @@ git commit -m "docs(report): bản xuất .docx/.pdf cuối"
 git switch -c demo/grid-layout
 git apply docs/demo/grid-layout.patch
 dotnet build GraphLab.sln
-dotnet test tests\GraphLab.Tests        # kỳ vọng 79 ca, 0 thất bại
+dotnet test tests\GraphLab.Tests        # kỳ vọng 100 ca, 0 thất bại
 git add src/GraphLab.Core/Layout/GridLayout.cs `
         src/GraphLab.Core/Layout/LayoutFactory.cs `
         src/GraphLab.App/ViewModels/GraphViewModel.cs `
@@ -371,18 +373,17 @@ KẾT LUẬN: ĐẠT
 >
 > | Sau commit thứ | Cổng 7 | Tổng kết |
 > |---|---|---|
-> | 8 (hết Ngày 2) | FAIL — Hùng 8/10 | 7 PASS · 1 FAIL |
-> | 9 | FAIL — Hùng 9/10 | 7 PASS · 1 FAIL |
-> | 10 | PASS | 8 PASS · 0 FAIL |
+> | 9 (hiện tại) | PASS *nhưng* chia tên: `minhlol=20, Đinh Thế Minh=15, Hùng=9` | 8 PASS · 0 FAIL |
+> | 10 | PASS thật — mỗi người ≥10 dù đã gộp tên | 8 PASS · 0 FAIL |
 > | 11 | PASS, có dư | 8 PASS · 0 FAIL |
 >
 > Dòng `[FAIL] 7. Git` luôn in lý do ngay bên dưới; đọc dòng
-> `hai tác giả đóng góp nhiều nhất chỉ có [20, 8]` để biết còn thiếu bao nhiêu.
+> `hai tác giả đóng góp nhiều nhất chỉ có [30, 9]` để biết còn thiếu bao nhiêu.
 > Đừng "sửa" bằng commit rỗng hay commit trùng nội dung — cổng đọc `git log`, và
 > người chấm đối chiếu được nội dung với commit.
 
 Số của Minh chỉ tăng (Minh vẫn đang commit), nên điều kiện đúng là: **cổng 7 PASS** và
-dòng của bạn ghi **≥ 11**.
+dòng của bạn ghi **≥ 10**.
 
 > `git shortlog` **không** có tham số revision sẽ đọc từ stdin và in ra rỗng trong
 > PowerShell. Luôn thêm `HEAD` như trên.

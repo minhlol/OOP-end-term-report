@@ -145,11 +145,11 @@ kiểm thử dựng đúng lớp đó mà không cần các lớp khác (trừ l
 | Giao diện tiền tố `I` | `IGraphAlgorithm`, `IStepObserver`, `ILayoutStrategy` |
 | Tên tệp = tên kiểu | `ResidualNetwork.cs` chứa `ResidualNetwork` |
 | Tham số: `camelCase`; tham số kiểu `out`/`ref` đặt tên theo nghĩa | `TryGetVertex(string id, out Vertex vertex)` |
-| Mã quy tắc xuất hiện trong thông điệp ngoại lệ | `"BR3: trọng số của cạnh 'A->B' không được âm"` |
+| Mã quy tắc xuất hiện trong thông điệp ngoại lệ | `"BR12: Dijkstra yêu cầu trọng số không âm"` |
 | Không dùng `var` cho kiểu nguyên thuỷ; dùng cho kiểu hiển nhiên từ vế phải | `var label = new DistanceLabel(v)` |
 
 Quy ước này do nhóm tự đặt (giáo trình không quy định bộ quy ước cụ thể) và được giữ
-nhất quán trên **59 kiểu trong 60 tệp nguồn** — đó là điều dòng 15 yêu cầu.
+nhất quán trên **67 kiểu trong 60 tệp nguồn** — đó là điều dòng 15 yêu cầu.
 
 **Mã quy tắc trong thông điệp ngoại lệ** là quyết định có chủ ý: nó làm cho việc kiểm
 "BR nào được cài ở đâu" trở thành việc **grep được**, và cổng 2 dựa vào chính nó.

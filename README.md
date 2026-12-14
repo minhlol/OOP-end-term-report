@@ -15,7 +15,7 @@ Bài tập lớn môn **Lập trình hướng đối tượng (MI4090)** — nh�
   (Command), nên tua lui là khôi phục trạng thái, không phải chạy lại thuật toán.
 - **Bố trí thay đổi khi chạy:** `radial`, `layered` — đổi bố trí không đổi kết quả thuật toán.
 - **Nạp/lưu CSV và JSON**, lỗi báo kèm số dòng cho cả tệp.
-- **Không phụ thuộc giao diện ở tầng miền:** 75 ca kiểm thử chạy mà không khởi tạo Avalonia.
+- **Không phụ thuộc giao diện ở tầng miền:** 96 ca kiểm thử chạy mà không khởi tạo Avalonia.
 
 ## Yêu cầu
 
@@ -27,7 +27,7 @@ Bài tập lớn môn **Lập trình hướng đối tượng (MI4090)** — nh�
 
 ```powershell
 dotnet build GraphLab.sln
-dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"   # 75 ca
+dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"   # 96 ca
 dotnet run --project src\GraphLab.App
 ```
 
@@ -51,7 +51,7 @@ Sinh hình cho báo cáo bằng dòng lệnh (không chụp màn hình tay):
 |---|---|
 | `src/GraphLab.Core/` | Tầng miền, ứng dụng và lưu trữ — **không** tham chiếu Avalonia |
 | `src/GraphLab.App/` | Giao diện Avalonia: Views, ViewModels, Controls |
-| `tests/GraphLab.Tests/` | 75 ca kiểm thử, chia 39 (Minh) / 36 (Hùng) |
+| `tests/GraphLab.Tests/` | 96 ca kiểm thử, chia 52 (Minh) / 44 (Hùng) |
 | `data/graphs/` | Năm bộ dữ liệu mẫu (đường đi, luồng, lưới nhất quán/không, tệp lỗi) |
 | `diagrams/` | Nguồn PlantUML của mọi hình trong báo cáo |
 | `report/` | Báo cáo Markdown, `figures/`, và script ghép/xuất `.docx` |

@@ -3,7 +3,7 @@
 | Mảng | Đinh Thế Minh (202418942) | Đoàn Việt Hùng (202418910) |
 |---|---|---|
 | Mã nguồn | `Model`, `Steps`, `Persistence`, `Services` | `Algorithms`, `Layout`, `App` (View/ViewModel/Control) |
-| Kiểm thử | 39 ca: Model, Persistence, Steps | 36 ca: Algorithms, Layout, Service |
+| Kiểm thử | 52 ca: Model, Persistence, Steps, hình học vẽ | 44 ca: Algorithms, Layout, Service, hình học vẽ |
 | Báo cáo | Phần I, Phần II | Phần III, IV, V, mục AI |
 | Công cụ | `scripts/check_evidence.py`, `diagrams/` (use case, kiến trúc, hoạt động) | sơ đồ tuần tự, `docs/DEMO.md`, nhánh `demo/grid-layout`, đóng gói |
 | Dữ liệu | bộ CSV mẫu, `data/graphs/` | `docs/QA-BANK.md` |
@@ -21,16 +21,26 @@ nhận **20 câu về phần của người kia**.
 
 ## E.3. Trạng thái Git — ghi trung thực
 
-Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Trạng thái tại bản xuất này: `master` có
-**31 commit** — **23 của Minh** (`minhlol`) và **8 của Hùng** (`AkkiraVH`) — nên **một
-nửa điều kiện đã đạt, nửa còn lại chưa**: tổng vượt 20, nhưng Hùng còn thiếu 2 commit.
+Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Trạng thái tại commit `33bafae`: `master` có
+**44 commit** (không tính merge) — Minh **35**, Hùng **9**. Tổng vượt 20; Hùng còn thiếu
+một commit để đủ sàn 10.
 
-Hệ quả và cách nhóm xử lý:
+Nói thêm một điều mà nhóm không giấu: 35 commit của Minh đang nằm dưới **hai tên hiển thị**
+— `minhlol` (20) và `Đinh Thế Minh` (15) — vì một lần sửa lịch sử để bỏ dòng ghi công của
+công cụ soạn nháp. Cổng 7 đếm commit theo **tên hiển thị** (`git log --format=%an`), nên
+nó có thể báo đạt nhờ hai tên đó (`20` và `15` đều ≥ 10) trong khi Hùng vẫn ở 9. Nhóm ghi
+rõ chỗ này thay vì trông vào một dòng `PASS`: điều kiện thật là **mỗi người ≥ 10 dưới một
+tên duy nhất**.
 
-- Cổng 7 hiện **chưa đạt**, nhóm ghi đúng như vậy ở Phụ lục A (dòng 19, 20: "một phần").
-- Ba commit còn lại của Hùng (V.7, `DEMO.md`, `QA-BANK.md`) đưa anh ấy lên 11 → cổng 7 đạt.
+Cách nhóm xử lý:
+
+- Hùng bổ sung commit thật thứ 10 (số liệu đo trên máy mình) — xem `docs/HANDOFF-HUNG.md`
+  §6.1: chạy `scripts\get-numbers.ps1 -Save` rồi commit `docs/evidence/numbers.txt`.
+- Sau đó gộp tên hiển thị của Minh về một tên duy nhất bằng `git filter-branch --env-filter`
+  để cổng 7 đạt vì lý do **đúng** (30+ / 10+), không phải nhờ tên bị chia.
 - Nhóm **không** dùng `--author` để gán tên Hùng cho commit do Minh tạo, và **không** lùi
   ngày commit. Lịch sử sai tác giả là lỗi nghiêm trọng hơn một con số commit thấp, và dễ
   bị phát hiện qua thời điểm commit và người push.
 - Mỗi người commit từ máy của mình theo `docs/GIT-WORKFLOW.md`; email commit đã cấu hình
-  đúng để GitHub gán cho tài khoản tương ứng.
+  đúng (`…+minhlol@users.noreply.github.com`, `…+AkkiraVH@users.noreply.github.com`) để
+  GitHub gán cho tài khoản tương ứng.

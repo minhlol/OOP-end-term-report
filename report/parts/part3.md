@@ -178,7 +178,7 @@ Nhóm đã thực hiện phép đo này chứ không chỉ nói. Bản mở rộ
 | `src/GraphLab.App/ViewModels/GraphViewModel.cs` | sửa — đọc danh sách bố trí từ `LayoutFactory` thay vì mảng cứng | ±1 |
 | `tests/GraphLab.Tests/Layout/GridLayoutTests.cs` | **mới** — 4 ca | +74 |
 
-**Tổng: 4 tệp, +122 −1. Không có ca kiểm thử cũ nào phải sửa** (75 → 79 ca, tất cả xanh).
+**Tổng: 4 tệp, +122 −1. Không có ca kiểm thử cũ nào phải sửa** (96 → 100 ca, tất cả xanh).
 
 Câu kết luận có thể bảo vệ: *"Chi phí thêm một bố trí là một lớp và một dòng đăng ký.
 Nếu `GraphViewModel` viết `switch (layoutId)` thì mỗi lần thêm bố trí phải sửa ViewModel,

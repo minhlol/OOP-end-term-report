@@ -11,8 +11,8 @@ kiến trúc bốn tầng trong đó tầng miền không tham chiếu giao di�
 một mô hình đồ thị duy nhất: `GraphEdge → WeightedEdge → FlowEdge`, với Ford–Fulkerson
 dựng mạng thặng dư riêng cho mỗi lần chạy thay vì sửa đồ thị đã nạp.
 
-Kết quả: **75 ca kiểm thử** (0 thất bại, chia 39/36 giữa hai thành viên), **11 quy tắc
-nghiệp vụ** mỗi quy tắc có ca kiểm thử riêng, sơ đồ lớp **59 kiểu** đồng bộ với mã theo
+Kết quả: **96 ca kiểm thử** (0 thất bại, chia 52/44 giữa hai thành viên), **12 quy tắc
+nghiệp vụ** mỗi quy tắc có ca kiểm thử riêng, sơ đồ lớp **67 kiểu** đồng bộ với mã theo
 ba chiều (kiểu, thành viên, hai đầu quan hệ), và một tệp thực thi duy nhất chạy được
 trên máy không cài .NET.
 
@@ -60,9 +60,9 @@ Cột **Mức** phân biệt ba tình trạng: *đầy đủ* (chứng minh ngay
 |---|---|---|---|
 | 1 | Bài toán, tác nhân, ≥8 use case khớp hàm điều khiển | I.1–I.3; 8 bảng đặc tả; Hình H1; cổng 1 kiểm điểm vào code | Đầy đủ |
 | 2 | ≥15 lớp thực thể + ý nghĩa thuộc tính | I.4: 15 lớp + 5 kiểu hỗ trợ, bảng thuộc tính từng lớp | Đầy đủ |
-| 3 | ≥8 quy tắc nghiệp vụ cài trong phương thức | I.5: BR1–BR11, mỗi quy tắc có nơi cài + ca kiểm thử; cổng 2 | Đầy đủ |
-| 4 | Tách giao diện khỏi nghiệp vụ | I.6; cổng 5 (0 vi phạm); 75 ca chạy không khởi tạo Avalonia | Đầy đủ |
-| 5 | Sơ đồ lớp ≥16 lớp đồng bộ code | II.2; Hình H3 (59 kiểu); cổng 4 kiểm kiểu + thành viên + quan hệ | Đầy đủ |
+| 3 | ≥8 quy tắc nghiệp vụ cài trong phương thức | I.5: BR1–BR12, mỗi quy tắc có nơi cài + ca kiểm thử; cổng 2 | Đầy đủ |
+| 4 | Tách giao diện khỏi nghiệp vụ | I.6; cổng 5 (0 vi phạm); 96 ca chạy không khởi tạo Avalonia | Đầy đủ |
+| 5 | Sơ đồ lớp ≥16 lớp đồng bộ code | II.2; Hình H3 (67 kiểu); cổng 4 kiểm kiểu + thành viên + quan hệ | Đầy đủ |
 | 6 | Cài đúng các quan hệ | II.3: bảng 6 loại quan hệ, mỗi loại có ví dụ thật | Đầy đủ |
 | 7 | ≥4 sơ đồ tuần tự/hoạt động khớp thứ tự gọi | II.4: H4, H5, H6, H7 — thứ tự khớp tên phương thức thật | Đầy đủ |
 | 8 | Kiến trúc ≥3 tầng khớp package | II.1: bảng 4 tầng + chiều phụ thuộc; cổng 5 | Đầy đủ |
@@ -75,7 +75,7 @@ Cột **Mức** phân biệt ba tình trạng: *đầy đủ* (chứng minh ngay
 | 15 | Mỗi lớp một nhiệm vụ, interface gọn, coding convention | IV.3: bảng nhiệm vụ; 6 giao diện ≤4 thành viên; bảng quy ước | Đầy đủ |
 | 16 | Phụ thuộc qua interface, mở rộng không sửa cũ | IV.4: bảng phụ thuộc; đổi định dạng = 1 dòng; 4 factory | Đầy đủ |
 | 17 | Đóng gói 1 tệp thực thi, chạy trên máy khác | V.1: `dist/GraphLab.App.exe` 47.5 MB, self-contained, chạy từ thư mục copy; cổng 6 | Đầy đủ |
-| 18 | Dữ liệu mẫu + ≥20 test case | V.3: 75 ca (39/36) lấy từ `.trx`; 5 bộ dữ liệu mỗi bộ một vai trò | Đầy đủ |
+| 18 | Dữ liệu mẫu + ≥20 test case | V.3: 96 ca (52/44) lấy từ `.trx`; 5 bộ dữ liệu mỗi bộ một vai trò | Đầy đủ |
 | 19 | Ngoại lệ, cấu hình, Git ≥20 commit chia đều | V.4 ngoại lệ đầy đủ; cấu hình: **không cần** (lý do ở V.4); Git: **chưa đạt** (V.6 mục 6) | Một phần |
 | 20 | Báo cáo, README, kịch bản demo, Git, thuyết trình | Báo cáo + `docs/DEMO.md` + `docs/QA-BANK.md` (40 câu); Git: xem dòng 19 | Một phần |
 
@@ -99,7 +99,7 @@ Tám cổng của `check_evidence.py`:
 | # | Cổng | Kiểm gì |
 |---|---|---|
 | 1 | Điểm vào use case | Mọi `Lớp.Phương thức` trong bảng đặc tả là **thành viên thật trong thân lớp** |
-| 2 | Quy tắc nghiệp vụ | BR01–BR11 mỗi quy tắc có ≥1 ca kiểm thử mang mã |
+| 2 | Quy tắc nghiệp vụ | BR01–BR12 mỗi quy tắc có ≥1 ca kiểm thử mang mã |
 | 3 | Số ca kiểm thử | Đọc từ `.trx`; mọi ca **thất bại đều chặn**, kể cả không có Owner |
 | 4 | Sơ đồ lớp | Kiểu, thành viên và **hai đầu quan hệ** khớp mã |
 | 5 | Ranh giới tầng | Core không tham chiếu Avalonia / `GraphLab.App` / `CommunityToolkit.Mvvm` |
@@ -110,7 +110,7 @@ Tám cổng của `check_evidence.py`:
 **Điều các cổng này không chứng minh** (nhóm ghi rõ để không phóng đại): cổng 1 là kiểm
 tĩnh — một phương thức tồn tại nhưng ném `NotImplementedException` vẫn đạt; cổng 4 không
 kiểm ngữ nghĩa quan hệ UML; cổng 3 không chứng minh các ca kiểm thử có ý nghĩa. Những
-phần đó được kiểm tay và ghi lại ở mục III.4 (rà 77 quan hệ, sửa 5 chỗ) và V.3 (mỗi ca
+phần đó được kiểm tay và ghi lại ở mục III.4 (rà 89 quan hệ, sửa 5 chỗ) và V.3 (mỗi ca
 kiểm một giá trị cụ thể).
 
 {{PAGEBREAK}}

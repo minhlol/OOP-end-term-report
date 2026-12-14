@@ -48,7 +48,7 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 | H1 | Sơ đồ use case (8 oval, 2 tác nhân, **không** include/extend) | `diagrams/usecase.puml` | I.2 | PL A |
 | B1 | Bảng 8 đặc tả use case (11 trường/bảng, 2 cột) | `report/parts/part1.md` | I.3 | PL A |
 | B2 | Bảng 15 lớp thực thể + ý nghĩa từng thuộc tính | I.4 | I.4 | — |
-| B3 | Bảng 11 quy tắc nghiệp vụ BR1–BR11 | I.5 | I.5 | III, V.3 |
+| B3 | Bảng 12 quy tắc nghiệp vụ BR1–BR12 | I.5 | I.5 | III, V.3 |
 | H2 | Sơ đồ kiến trúc 4 tầng + chiều phụ thuộc | `diagrams/layers.puml` | II.1 | IV.4 |
 | H3 | Sơ đồ lớp tổng thể (≥16 lớp, 5 khối theo tầng) | `diagrams/class-diagram.puml` | II.2 | PL A |
 | B4 | Bảng quan hệ giữa các lớp + cách cài trong C# | II.3 | II.3 | — |
@@ -118,15 +118,15 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 - **Năm kiểu hỗ trợ** — `ValidationIssue`, `VertexVisualState`, `EdgeVisualState`,
   `LayoutResult`, `TimelineSnapshot` — trình bày ở **bảng riêng**, ghi rõ "kiểu hỗ trợ,
   không tính vào 15 lớp thực thể". Tổng 20 kiểu miền/hỗ trợ; báo cáo **không** được gọi
-  20 là "20 lớp thực thể". Mã nguồn hiện khai **59 kiểu** (gồm giao diện, thuật toán,
-  repository, service, ViewModel, control) — sơ đồ lớp H3 vẽ đủ 59 kiểu.
+  20 là "20 lớp thực thể". Mã nguồn hiện khai **67 kiểu** (gồm giao diện, thuật toán,
+  repository, service, ViewModel, control) — sơ đồ lớp H3 vẽ đủ 67 kiểu.
 - Các lớp **không** nằm trong 15 nhưng có mặt trong sơ đồ lớp (Command 6 lớp, giao diện,
   repository, service, ViewModel) trình bày ở Phần II, không trộn vào bảng B2.
 - Câu bắt buộc: nêu tiêu chí "thực thể" đã dùng (khái niệm miền dùng chung, có ngữ nghĩa
   nghiệp vụ hoặc vòng đời), để người chấm không phải tự suy.
 
 **I.5. Quy tắc nghiệp vụ** — *dòng 3*
-- B3: BR1–BR11, mỗi dòng: mã · phát biểu · nơi cài (`Lớp.Phương thức`) · ngoại lệ ném ra · ca kiểm thử.
+- B3: BR1–BR12, mỗi dòng: mã · phát biểu · nơi cài (`Lớp.Phương thức`) · ngoại lệ ném ra · ca kiểm thử.
 - Ba BR dễ bị hỏi nhất phải có đoạn giải thích riêng: BR5 (chỉ đồ thị có hướng + toàn `FlowEdge`),
   BR7 (điều kiện hình học của heuristic), BR9 (nạp lỗi không thay đồ thị hiện tại).
 
@@ -257,15 +257,17 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 
 **V.5. Quản lý mã nguồn** — *dòng 19*
 - Nhánh, merge `--no-ff`, quy ước commit; bảng phân công theo commit (14/14 mục tiêu, sàn 10/10).
-- Ba lỗi thật đã sửa, mỗi lỗi: triệu chứng → nguyên nhân → cách sửa → test hồi quy.
+- Năm lỗi thật đã sửa, mỗi lỗi: triệu chứng → nguyên nhân → cách sửa → test hồi quy.
 
 **V.6. Kết luận và hướng phát triển** — *dòng 20*
 - Đối chiếu lại mục tiêu; hạn chế đã biết; hướng phát triển 3–4 ý, ngắn.
 - **Hạn chế bắt buộc phải nêu (nguyên văn ý, không giấu):**
-  *"Mô hình đồ thị hiện tại không hỗ trợ cạnh song song giữa cùng một cặp đỉnh có thứ tự.
-  Các cạnh như vậy sinh ra id trùng và bị BR2 từ chối."*
-  Kèm ghi chú: id đỉnh bị cấm chứa `->` và `,` để id cạnh sinh tự động `<from>-><to>`
-  luôn đọc ngược được duy nhất.
+  *"Cả hai thuật toán tìm đường đều chốt đỉnh vĩnh viễn nên chỉ đúng khi trọng số không
+  âm; chương trình chưa có thuật toán nào chạy được với cạnh âm — BR12 từ chối thay vì
+  trả lời sai."*
+  Kèm ghi chú: cạnh song song **đã** biểu diễn được (id do `Graph.NextEdgeId` cấp:
+  `<from>-><to>`, rồi `#2`, `#3`…), nhưng id đó là sinh tự động nên id đỉnh vẫn bị cấm
+  chứa `->` và `,`, và id cạnh không giữ được nếu người dùng tự sửa tay trong tệp.
 - Hạn chế khác: chỉ 3 thuật toán; không có đồ thị động; A* chỉ tối ưu khi BR7 thoả.
 - **Chính sách BR7 phải nói rõ:** hình học không thoả thì **từ chối chạy** (ném
   `ValidationException` mang mã BR7, không ghi bước nào), **không** tự động thay bằng
@@ -303,7 +305,7 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 - [ ] `dotnet publish` chạy được từ thư mục copy trên máy sạch
 - [ ] 8 bảng UC: mọi `Lớp.Phương thức` là **thành viên thật trong thân lớp** (cổng 1,
   kiểm bằng so khớp ngoặc, không phải tìm chuỗi trong tệp)
-- [ ] BR1–BR11 mỗi quy tắc có ≥1 test (cổng 2)
+- [ ] BR1–BR12 mỗi quy tắc có ≥1 test (cổng 2)
 - [ ] Sơ đồ lớp khớp mã theo **kiểu + thành viên + hai đầu quan hệ** (cổng 4);
   khai báo ngoại lệ trong `class-diagram.ignore` / `.ignore-members` nếu có lý do
 - [ ] Không có ca thất bại nào trong `.trx`, **kể cả ca không có `Trait("Owner")`** (cổng 3)

@@ -101,7 +101,8 @@ ba ngày × 3 commit là nhịp bình thường.
 `BAO-CAO.md` (khung + Phụ lục A–B); `appendix-c.md`; script xuất `.docx`/`.pdf`;
 `docs/evidence/`; hướng dẫn Git này.
 
-**Còn lại — Hùng, 11 commit.** Mỗi dòng là một commit riêng, chạy trên máy Hùng:
+**Đã xong — Hùng (9 commit, mục 1–9 dưới đây).** Còn lại **2 commit**: #10 `docs/DEMO.md`
+và #11 `docs/QA-BANK.md`. Danh sách gốc giữ nguyên để đối chiếu:
 
 | Ngày | # | Đường dẫn | Thông điệp |
 |---|---|---|---|
@@ -123,8 +124,9 @@ Sau đó (tuỳ chọn, không tính cổng 7): bản xuất cuối
 `python report\build_report.py --pdf` → commit `report/BAO-CAO-GraphLab.docx` +
 `.pdf` với thông điệp `docs(report): bản xuất .docx/.pdf cuối`.
 
-Kết quả kỳ vọng: **tổng 27 commit, Minh 16, Hùng 11** → cổng 7 đạt, `check_evidence.py`
-báo **8 PASS · 0 FAIL**, và `--strict` cũng đạt (75 ca, 39/36).
+Kết quả kỳ vọng: **tổng ≥ 48 commit**, Hùng ≥ 10, mỗi người ≥ 10 dưới **một** tên hiển thị
+→ cổng 7 đạt thật, `check_evidence.py` báo **8 PASS · 0 FAIL**, và `--strict` cũng đạt
+(96 ca, 52/44).
 
 > Commit trên nhánh **chưa merge** (`demo/grid-layout`) **không** được cổng 7 đếm
 > (`git log --no-merges` trên `master`). Nó vẫn có giá trị làm bằng chứng mở rộng ở
@@ -139,7 +141,7 @@ Hùng không buộc phải cài đúng 10.0.405. Kiểm sau khi `git pull`:
 ```powershell
 dotnet --version          # 10.0.404 hoặc 10.0.405 — cả hai đều đúng
 dotnet build GraphLab.sln -c Release
-dotnet test tests\GraphLab.Tests      # phải 75/75
+dotnet test tests\GraphLab.Tests      # phải 96/96
 ```
 
 Nếu máy báo *"SDK version 10.0.4xx was not found"* thì máy đó không có SDK nào trong dải

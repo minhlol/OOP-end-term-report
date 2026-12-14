@@ -27,6 +27,9 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
    hoàn tác thật — mỗi bước lưu giá trị trước và sau, không phải vẽ lại từ đầu."*
 4. Kéo thanh timeline về giữa → **Phát** → tua tiếp từ đúng chỗ đó.
 5. Kết quả ở panel phải: **chi phí A → E = 11**, đường `A → C → B → D → E`.
+6. Cuộn chuột để phóng quanh con trỏ, kéo chuột để di chuyển, nháy đúp hoặc bấm
+   **Vừa khung** để trở lại. Nói rõ: *"chỉ vị trí đỉnh đi qua hệ toạ độ; cỡ chữ và
+   bán kính đỉnh giữ nguyên pixel, nên phóng to không làm nhãn trọng số phình ra."*
 
 > Câu chốt: "Dijkstra dùng `PriorityQueue` của BCL, không có giảm khoá nên đẩy
 > trùng rồi bỏ mục cũ khi lấy ra — *lazy deletion*. Số lần lấy khỏi hàng đợi lớn
@@ -37,6 +40,8 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 1. Mở `data/graphs/grid-consistent.csv` (Tệp → Mở đồ thị…).
 2. Chạy **dijkstra** với `00 → 04`: ghi lại số đỉnh đã chốt.
 3. Đổi sang **astar**, heuristic **euclid**, cùng cặp `00 → 04`.
+   Nhãn dưới đỉnh đổi thành bộ ba `g… h… f…`: với A\*, chính `f = g + h` mới quyết
+   định thứ tự chốt đỉnh, nên báo cáo hiển thị đủ ba giá trị chứ không chỉ `g`.
 
 | | Chi phí | Số đỉnh chốt |
 |---|---:|---:|
@@ -71,14 +76,18 @@ Trên lưới này đúng, nên heuristic nhất quán."*
 2. Mở lại `small-weighted.csv` → đồ thị cũ vẫn nguyên. Nói: *"BR9 — nạp lỗi không
    thay đồ thị đang mở; service chỉ gán sau khi phân tích xong toàn bộ tệp."*
 3. Chọn **ford-fulkerson** trên đồ thị vô hướng → báo lỗi BR5.
+4. Nếu có tệp mẫu chứa cạnh âm: chạy **dijkstra** → báo lỗi `BR12` kèm tên cạnh
+   (`A->B#2 (w=-1.5)`), và **không** có bước nào được ghi. Nói: *"cạnh âm là dữ liệu
+   hợp lệ — BR3 chỉ đòi trọng số hữu hạn; điều kiện không âm là của riêng Dijkstra
+   và A\*, nên nó được kiểm trong lớp thuật toán, không phải trong lớp cạnh."*
 
 ## 5. Kiểm thử và đóng gói (1 phút)
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 75
+# Passed! - Failed: 0, Passed: 96
 python scripts\check_evidence.py
-# 8 cổng: BR 11/11, sơ đồ 59 kiểu khớp mã, Core không phụ thuộc Avalonia
+# 8 cổng: BR 12/12, sơ đồ 67 kiểu khớp mã, Core không phụ thuộc Avalonia
 ```
 
 - Mở `dist\GraphLab.App.exe` từ thư mục đã copy sang chỗ khác → chạy được, không

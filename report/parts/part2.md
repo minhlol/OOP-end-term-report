@@ -12,11 +12,19 @@
 |---|---|---|---|
 | 1. Trình bày | `GraphLab.App` (`Views`, `ViewModels`, `Controls`) | Bố trí màn hình, đồng hồ phát lại, vẽ | 2, 3, 4 |
 | 2. Ứng dụng | `GraphLab.Core/Services` | Điều phối một use case trọn vẹn | 3, 4 |
-| 3. Miền | `GraphLab.Core/{Model, Algorithms, Steps, Layout}` | Thực thể, thuật toán, bước hoàn tác, bố trí | 3 |
+| 3. Miền | `GraphLab.Core/{Model, Algorithms, Steps, Layout, Rendering}` | Thực thể, thuật toán, bước hoàn tác, bố trí, hình học vẽ | 3 |
 | 4. Lưu trữ | `GraphLab.Core/Persistence` | Đọc/ghi CSV và JSON | 3 |
 
 Chiều phụ thuộc: **1 → 2 → 3**, **2 → 4**, **4 → 3**. Không có chiều ngược:
 tầng miền không biết tầng ứng dụng tồn tại, tầng lưu trữ không biết tầng ứng dụng.
+
+**Vì sao hình học vẽ nằm ở tầng miền.** `GraphLab.Core/Rendering` chứa `Vector2`,
+`EdgeCurve`, `LabelLayout`, `ViewportTransform` — toàn bộ phép tính vị trí cạnh, vị trí
+nhãn và đổi hệ toạ độ. Chúng **không** dùng một kiểu nào của Avalonia, nên kiểm thử được
+bằng số thuần (12 ca trong `RenderingGeometryTests`), và nhờ vậy lớp vẽ ở tầng 1 chỉ còn
+việc dịch `Vector2` sang `Point` rồi gọi `DrawingContext`. Nếu đặt phần này ở tầng 1 thì
+"nhãn có đè nhau không" và "zoom có giữ đúng điểm dưới con trỏ không" chỉ kiểm được bằng
+mắt — đúng thứ mà đồ án muốn tránh.
 
 **Vị trí đặt giao diện.** `IGraphRepository` khai báo **trong tầng lưu trữ** và
 `GraphService` (tầng 2) phụ thuộc **giao diện** đó — đây là chiều 2 → 4, không phải
@@ -29,21 +37,21 @@ dụng) sẽ đảo chiều 4 → 2, và khi đó tầng lưu trữ buộc phả
   lỗi nếu thấy `Avalonia`, `GraphLab.App` hay `CommunityToolkit.Mvvm`. Hiện tại **0 vi phạm**.
 - Cổng 6 báo lỗi nếu có đường dẫn tuyệt đối trong `src/`.
 
-Hệ quả thực dụng: **75 ca kiểm thử chạy mà không khởi tạo Avalonia**, nên kiểm thử nhanh
-(75 ms) và không phụ thuộc môi trường đồ hoạ.
+Hệ quả thực dụng: **96 ca kiểm thử chạy mà không khởi tạo Avalonia**, nên kiểm thử nhanh
+(≈100 ms) và không phụ thuộc môi trường đồ hoạ.
 
 ## II.2. Sơ đồ lớp
 
-![Hình H3 — sơ đồ lớp tổng thể, 59 kiểu](../figures/class-diagram.png){width=100%}
+![Hình H3 — sơ đồ lớp tổng thể, 67 kiểu](../figures/class-diagram.png){width=100%}
 
-*Hình H3 — sơ đồ lớp tổng thể: 59 kiểu, 161 thành viên, 77 quan hệ. Nguồn `diagrams/class-diagram.puml`.*
+*Hình H3 — sơ đồ lớp tổng thể: 67 kiểu, 205 thành viên, 89 quan hệ. Nguồn `diagrams/class-diagram.puml`.*
 
-Sơ đồ lớp chuẩn của báo cáo (59 kiểu, 161 thành viên, 77 quan hệ). Mọi mục sau đây trích
+Sơ đồ lớp chuẩn của báo cáo (67 kiểu, 205 thành viên, 89 quan hệ). Mọi mục sau đây trích
 "Hình H3", không vẽ lại. Nguồn `diagrams/class-diagram.puml`.
 
-Sơ đồ vẽ **đủ 59 kiểu** trong mã nguồn, chia 7 gói: Domain (15 thực thể), Support
+Sơ đồ vẽ **đủ 67 kiểu** trong mã nguồn, chia 7 gói: Domain (15 thực thể), Support
 (5 kiểu hỗ trợ + 1 enum), Algorithms (9), Steps (11), Persistence & Service (7),
-Error (3), Presentation (6). Tổng cộng **161 thành viên** và **77 quan hệ**.
+Error (3), Presentation (6). Tổng cộng **205 thành viên** và **89 quan hệ**.
 
 **Sơ đồ này đồng bộ với mã theo ba chiều, và cả ba đều kiểm tự động** (cổng 4):
 
@@ -54,7 +62,7 @@ Error (3), Presentation (6). Tổng cộng **161 thành viên** và **77 quan h�
    tương ứng trong mã (không chỉ là chuỗi xuất hiện trong tệp).
 3. **Hai đầu quan hệ**: mỗi mũi tên phải trỏ tới kiểu có thật.
 
-Điều cổng 4 **không** kiểm: ngữ nghĩa quan hệ. Nhóm đã rà tay 77 quan hệ và sửa năm chỗ
+Điều cổng 4 **không** kiểm: ngữ nghĩa quan hệ. Nhóm đã rà tay 89 quan hệ và sửa năm chỗ
 sai ở bản nháp đầu:
 
 | Sai | Đúng | Vì sao |
@@ -65,7 +73,7 @@ sai ở bản nháp đầu:
 | `GraphService *-- Graph` | `GraphService --> Graph` | service không tạo ra đồ thị (repository tạo) |
 | (thiếu) | `VisualizationState ..> VertexVisualState` | bổ sung |
 
-### Vì sao 59 kiểu, không phải ít hơn
+### Vì sao 67 kiểu, không phải ít hơn
 
 Số lớp chỉ đáng bàn khi mỗi lớp có một lý do đổi riêng. Bốn phép thử gộp:
 
@@ -97,7 +105,7 @@ trong mã, và cách C# thể hiện nó.
 | **Thực thi** (realization) | **┄┄▷** nét đứt, tam giác rỗng | `CsvGraphRepository : IGraphRepository`; `DijkstraAlgorithm : IGraphAlgorithm` (qua lớp cơ sở); `VertexStateStep : IGraphStep`; `GraphViewModel : IStepObserver`; `RadialLayout : ILayoutStrategy` | `class X : IGiao` + `<<interface>>` |
 | **Hợp thành** (composition) | **◆──** hình thoi đặc | `Graph` ◆── `Vertex`; `Graph` ◆── `WeightedEdge`; `StepRecorder` ◆── `IGraphStep`; `StepRecorder` ◆── `VisualizationState`; `ResidualNetwork` ◆── `ResidualArc`; `MaxFlowRun` ◆── `Augmentation`, ◆── `MinimumCut`; `ShortestPathRun` ◆── `GraphPath`; `GraphViewModel` ◆── `ResultViewModel`; `MainWindow` ◆── `PlaybackController` | trường tạo trong hàm dựng, không nhận từ ngoài; vòng đời gắn với vật chứa |
 | **Kết tập** (aggregation) | **◇──** hình thoi rỗng | `GraphPath` ◇── `Vertex` (giữ tham chiếu đỉnh do `Graph` sở hữu); `StepRecorder` ◇── `IStepObserver` (observer sống độc lập, có thể huỷ đăng ký) | trường nhận từ tham số, không sở hữu vòng đời |
-| **Phụ thuộc** (dependency) | `┄┄>` nét đứt, mũi tên hở | `ShortestPathAlgorithmBase` ⇢ `DistanceLabel` (tạo trong `Solve`); `AlgorithmFactory` ⇢ `IGraphAlgorithm`; `GraphCanvas` ⇢ `TimelineSnapshot`; `MainWindow` ⇢ `GraphService` | tham số, biến cục bộ, hoặc gọi hàm tĩnh |
+| **Phụ thuộc** (dependency) | `┄┄>` nét đứt, mũi tên hở | `ShortestPathAlgorithmBase` ⇢ `DistanceLabel` (tạo trong `Solve`); `AlgorithmFactory` ⇢ `IGraphAlgorithm`; `GraphCanvas` ⇢ `GraphRenderer` ⇢ `TimelineSnapshot`; `MainWindow` ⇢ `GraphService` | tham số, biến cục bộ, hoặc gọi hàm tĩnh |
 | **Liên kết** (association) | `──>` nét liền, mũi tên hở | `DistanceLabel ──> Vertex`; `ResidualArc ──> ResidualArc` (`Twin`); `GraphCanvas ──> GraphViewModel` | trường tham chiếu |
 
 ### Vì sao `Graph` ◆── `Vertex` là hợp thành, không phải kết tập

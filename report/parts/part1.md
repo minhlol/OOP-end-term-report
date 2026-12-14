@@ -305,10 +305,11 @@ lời trực tiếp vì sao chúng có tư cách thực thể.
 | `TimelineSnapshot` | Kiểu truyền dữ liệu bất biến giữa recorder và observer |
 
 Tổng: **15 lớp thực thể + 5 kiểu hỗ trợ = 20 kiểu miền**. Báo cáo **không** gọi con số
-20 là "20 lớp thực thể"; mã nguồn có 59 kiểu, trong đó 44 kiểu còn lại là giao diện,
-thuật toán, repository, service, ViewModel và control — vẽ đủ trong sơ đồ lớp ở Phần II.
+20 là "20 lớp thực thể"; mã nguồn có 67 kiểu, trong đó 47 kiểu còn lại là giao diện,
+thuật toán, repository, service, ViewModel, control và hình học vẽ — vẽ đủ trong sơ đồ
+lớp ở Phần II.
 
-## I.5. Mười một quy tắc nghiệp vụ
+## I.5. Mười hai quy tắc nghiệp vụ
 
 Mỗi quy tắc có **một chỗ cài đặt xác định** và **một ca kiểm thử** mang mã của nó
 (cổng 2 của `check_evidence.py` kiểm tự động điều này).
@@ -320,7 +321,7 @@ cảnh nằm ở nơi có đủ ngữ cảnh.**
 |---|---|---|---|---|
 | **BR1** | Đồ thị phải có ≥1 đỉnh; id đỉnh duy nhất | `Graph.AddVertex`, `Graph.Validate` | `ValidationException` | `BR01_DuplicateVertexIdIsRejected`, `BR01_EmptyGraphFailsValidation` |
 | **BR2** | Id cạnh duy nhất; hai đầu mút phải **thuộc** đồ thị (so sánh tham chiếu) | `Graph.AddEdge` | `ValidationException` | `BR02_DuplicateEdgeIdIsRejected`, `BR02_EdgeWithForeignVertexOfSameIdIsRejected` |
-| **BR3** | Trọng số hữu hạn và ≥ 0 | `WeightedEdge` (hàm dựng) | `ValidationException` | `BR03_InvalidWeightIsRejected` |
+| **BR3** | Trọng số phải **hữu hạn**; âm, 0 và số thập phân đều hợp lệ | `WeightedEdge` (hàm dựng) | `ValidationException` | `BR03_NonFiniteWeightIsRejected`, `Weight_KeepsSignAndPrecision` |
 | **BR4** | Sức chứa hữu hạn và ≥ 0 | `FlowEdge` (hàm dựng) | `ValidationException` | `BR04_InvalidCapacityIsRejected` |
 | **BR5** | Luồng cực đại cần đồ thị có hướng và **mọi** cạnh là `FlowEdge` | `ResidualNetwork.EnsureFlowCapable` (một vị từ, gọi từ hai nơi) | `ValidationException` | `BR05_UndirectedGraphIsRejected`, `BR05_EdgeWithoutCapacityIsRejected` |
 | **BR6** | Nguồn và đích phải tồn tại; luồng cực đại cần nguồn ≠ đích | `AlgorithmParameters.ValidateFor` | `ValidationException` | `BR06_UnknownSourceIsRejected`, `BR06_MaxFlowRequiresDistinctEndpoints` |
@@ -329,8 +330,18 @@ cảnh nằm ở nơi có đủ ngữ cảnh.**
 | **BR9** | Nạp lỗi **không** được thay đồ thị đang mở | `GraphService.Load` | — (đồ thị cũ giữ nguyên) | `BR09_FailedLoadKeepsPreviousGraphIntact` |
 | **BR10** | `Undo` khôi phục đúng trạng thái ngay trước bước đó | `IGraphStep` (5 lớp cài), `StepRecorder` | `ValidationException` nếu trạng thái không khớp | `BR10_VertexStep_UndoRestoresPreviousState`, `BR10_FlowStep_UndoRestoresResidualCapacity` |
 | **BR11** | Lưu rồi nạp lại phải giữ nguyên định danh và dữ liệu thuật toán | cả hai repository | — | `BR11_CsvRoundTripPreservesGraph`, `BR11_JsonRoundTripPreservesGraph` |
+| **BR12** | Dijkstra và A\* yêu cầu trọng số không âm; cạnh âm phải bị từ chối trước khi ghi bước nào | `ShortestPathAlgorithmBase.EnsureNonNegativeWeights` | `ValidationException` mang danh sách cạnh âm | `BR12_DijkstraRejectsNegativeWeights` |
 
-### Ba quy tắc cần giải thích thêm
+### Bốn quy tắc cần giải thích thêm
+
+**BR3 và BR12 — bất biến của cạnh không phải bất biến của thuật toán.** Ban đầu nhóm để
+`WeightedEdge` từ chối trọng số âm. Khi bộ dữ liệu mẫu và renderer cần vẽ đồ thị có trọng
+số âm, quy tắc đó trở thành sai chỗ: **cạnh âm là dữ liệu hợp lệ**, chỉ có Dijkstra và A\*
+là không xử lý được (cả hai chốt đỉnh vĩnh viễn nên chỉ đúng khi trọng số không âm). Vì
+vậy BR3 thu về đúng phạm vi của nó — "trọng số phải hữu hạn" — còn điều kiện không âm
+chuyển thành BR12, do chính thuật toán kiểm (`ShortestPathAlgorithmBase.EnsureNonNegativeWeights`)
+và ném thông điệp chỉ đích danh cạnh vi phạm. Đây là ví dụ của nguyên tắc: **bất biến nên
+nằm ở lớp sở hữu đủ ngữ cảnh**, và ngữ cảnh "thuật toán nào" chỉ có ở lớp thuật toán.
 
 **BR5 — một vị từ, hai biên.** Quy tắc này được kiểm ở hai nơi: `AlgorithmParameters.ValidateFor`
 (báo sớm, thông điệp thân thiện với người dùng) và `ResidualNetwork.From` (biên tin cậy
@@ -379,7 +390,7 @@ MainWindow.OnRun
 ```
 
 Không có mũi tên nào từ `Core` quay lại `App`. Đây là điều kiện để
-`GraphLab.Tests` kiểm được toàn bộ logic mà không dựng giao diện: **75 ca kiểm thử chạy
+`GraphLab.Tests` kiểm được toàn bộ logic mà không dựng giao diện: **96 ca kiểm thử chạy
 mà không khởi tạo Avalonia**.
 
 Hệ quả thực dụng của ranh giới này: chế độ dòng lệnh `--render` gọi đúng

@@ -1,4 +1,4 @@
-﻿' GraphLab — sơ đồ lớp (nhóm 69)
+' GraphLab — sơ đồ lớp (nhóm 69)
 ' Nguồn: mã nguồn đã commit tại src/. Mỗi kiểu dưới đây tồn tại thật; không có kiểu "dự kiến".
 ' Kiểm tự động: python scripts/check_evidence.py (cổng 4 so kiểu, thành viên và hai đầu quan hệ).
 '
@@ -329,6 +329,72 @@ package "Error" as error {
 }
 
 ' ============================================================
+' Tầng hình học vẽ (Core.Rendering) — tính bằng số thuần, không kiểu Avalonia
+' ============================================================
+package "Rendering" as render {
+
+  struct Vector2 {
+    + Zero : Vector2
+    + X : double
+    + Y : double
+    + Length : double
+    + Perpendicular : Vector2
+    + Normalized() : Vector2
+  }
+
+  enum CurveKind {
+  }
+
+  class EdgeCurve {
+    + EdgeId : string
+    + Kind : CurveKind
+    + Start : Vector2
+    + End : Vector2
+    + Control1 : Vector2
+    + Control2 : Vector2
+    + PointAt(t) : Vector2
+    + TangentAt(t) : Vector2
+    + LabelAnchors() : IReadOnlyList<(Vector2 Point, Vector2 Normal)>
+  }
+
+  class EdgeCurveBuilder {
+    + DefaultParallelSpacing : double
+    + DefaultSelfLoopSize : double
+    + Build(graph, positionOf, vertexRadius, parallelSpacing, selfLoopSize) : IReadOnlyDictionary<string, EdgeCurve>
+  }
+
+  struct LabelBox {
+    + X : double
+    + Y : double
+    + Width : double
+    + Height : double
+    + Right : double
+    + Bottom : double
+    + Center : Vector2
+    + Inflate(padding) : LabelBox
+    + Intersects(other) : bool
+  }
+
+  class LabelLayout {
+    + DefaultPadding : double
+    + Place(candidates, width, height, occupied, padding) : int
+    + Centered(center, width, height) : LabelBox
+    + Collides(box, occupied, padding) : bool
+  }
+
+  struct ViewportTransform {
+    + Identity : ViewportTransform
+    + Scale : double
+    + OffsetX : double
+    + OffsetY : double
+    + ToScreen(nx, ny, width, height) : Vector2
+    + ToWorld(screen, width, height) : Vector2
+    + Pan(dx, dy) : ViewportTransform
+    + ZoomAt(factor, screenAnchor, width, height, minScale, maxScale) : ViewportTransform
+  }
+}
+
+' ============================================================
 ' Tầng trình bày (Avalonia + MVVM)
 ' ============================================================
 package "Presentation" as ui {
@@ -378,6 +444,10 @@ package "Presentation" as ui {
   class GraphCanvas {
     + Render(context) : void
     + ViewModel : GraphViewModel
+    + Zoom : double
+    + FitToView() : void
+    + ZoomAt(anchor, factor) : void
+    + PanBy(dx, dy) : void
   }
 
   class PlaybackController {
@@ -385,6 +455,10 @@ package "Presentation" as ui {
     + Start(advance) : void
     + Stop() : void
     + Dispose() : void
+  }
+
+  class GraphRenderer {
+    + Draw(context, graph, layout, snapshot, view, width, height, pulse) : void
   }
 
   class App {
@@ -424,6 +498,22 @@ IGraphAlgorithm <|.. FordFulkersonAlgorithm
 IHeuristic <|.. ZeroHeuristic
 IHeuristic <|.. EuclideanHeuristic
 AStarAlgorithm o-- IHeuristic : được tiêm
+
+' ---------- Hình học vẽ ----------
+' Renderer không biết thuật toán: nó chỉ đọc Graph + LayoutResult + TimelineSnapshot và
+' hỏi EdgeCurve/ LabelLayout. Nhờ vậy thêm bố trí hay đổi zoom không đụng nghiệp vụ.
+EdgeCurveBuilder ..> EdgeCurve : tạo
+EdgeCurveBuilder ..> Graph : đọc cạnh
+EdgeCurve --> CurveKind : phân loại nét vẽ
+LabelLayout ..> LabelBox : xếp hộp nhãn
+EdgeCurve --> Vector2 : toạ độ điểm
+ViewportTransform ..> Vector2 : đổi hệ toạ độ
+GraphRenderer ..> EdgeCurveBuilder : dựng cạnh
+GraphRenderer ..> LabelLayout : đặt nhãn
+GraphRenderer ..> ViewportTransform : đổi world → screen
+GraphRenderer ..> TimelineSnapshot : đọc trạng thái
+GraphCanvas o-- ViewportTransform : giữ khung nhìn
+GraphCanvas ..> GraphRenderer : uỷ quyền vẽ
 FordFulkersonAlgorithm ..> ResidualNetwork : chạy trên
 AlgorithmFactory ..> IGraphAlgorithm : tạo
 HeuristicFactory ..> IHeuristic : tạo
