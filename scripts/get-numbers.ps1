@@ -49,7 +49,9 @@ try {
             Add-Pair "commit của" ("{0} = {1}" -f $Matches[2].Trim(), $Matches[1])
         }
     }
-    $dirties = (git status --porcelain | Measure-Object -Line).Lines
+    # Bỏ chính numbers.txt ra khỏi phép đếm: -Save ghi tệp này nên nó luôn "chưa commit"
+    # ngay sau khi chạy, và con số 1 đó là của chính báo cáo chứ không phải của cây làm việc.
+    $dirties = (git status --porcelain | Where-Object { $_ -notmatch 'docs/evidence/numbers\.txt$' } | Measure-Object -Line).Lines
     Add-Pair "tệp chưa commit" $dirties
     $branch = git ls-remote --heads origin 2>$null | Select-String -Pattern 'refs/heads/demo/grid-layout'
     Add-Pair "nhánh demo/grid-layout" $(if ($branch) { "có" } else { "chưa có" })
