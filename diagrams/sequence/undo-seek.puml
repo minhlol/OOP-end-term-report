@@ -1,0 +1,73 @@
+﻿' GraphLab — H5: tua lui (undo) và kéo thanh tua (seek) (nhóm 69)
+' Thứ tự dưới đây khớp mã nguồn đã commit:
+'   src/GraphLab.App/MainWindow.axaml.cs            → OnStepBack, OnPlay, OnTimelineSliderChanged
+'   src/GraphLab.App/ViewModels/GraphViewModel.cs   → StepBack, Seek, Advance, OnTimelineChanged
+'   src/GraphLab.Core/Steps/StepRecorder.cs         → StepBack, StepForward, SeekTo, Snapshot, Notify
+'   src/GraphLab.Core/Steps/IGraphStep.cs           → Undo
+'   src/GraphLab.App/Controls/PlaybackController.cs → timer gọi Advance mỗi nhịp
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Người dùng" as User
+participant "MainWindow" as MW
+participant "PlaybackController" as PLAY
+participant "GraphViewModel" as VM
+participant "StepRecorder" as REC
+participant "IGraphStep" as STEP
+participant "IStepObserver" as OBS
+participant "GraphCanvas" as CV
+
+== Tua một bước lùi ==
+User -> MW : bấm "◀ Bước trước"
+MW -> VM : StepBack()
+VM -> REC : StepBack()
+
+REC -> STEP : Undo()
+note right of STEP
+  BR10: bước tự giữ dữ liệu "before" của đúng
+  phần tử nó đổi; không suy ra phép ngược.
+end note
+
+REC -> OBS : OnTimelineChanged(Snapshot())
+OBS -> CV : InvalidateVisual()
+MW -> MW : SyncSlider()
+
+== Kéo thanh tua tới chỉ số bất kỳ ==
+User -> MW : kéo TimelineSlider
+MW -> VM : Seek(index)
+VM -> REC : SeekTo(index)
+
+loop Cursor > index
+  REC -> STEP : Undo()
+end
+loop Cursor < index
+  REC -> STEP : Apply()
+end
+
+REC -> OBS : OnTimelineChanged(Snapshot())
+OBS -> CV : InvalidateVisual()
+
+== Phát lại ==
+User -> MW : bấm "Phát"
+MW -> VM : TogglePlay()
+MW -> PLAY : Start(VM.Advance)
+
+loop mỗi nhịp đồng hồ (≈350 ms) cho tới khi hết bước
+  PLAY -> VM : Advance()
+  VM -> REC : StepForward()
+  REC -> STEP : Apply()
+  REC -> OBS : OnTimelineChanged(Snapshot())
+  OBS -> CV : InvalidateVisual()
+  VM --> PLAY : true / false
+end
+
+PLAY -> MW : Finished
+MW -> VM : TogglePlay()
+note right of PLAY
+  Đồng hồ thuộc tầng View; logic timeline vẫn
+  nằm ở StepRecorder trong Core.
+end note
+
+@enduml
