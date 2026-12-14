@@ -22,7 +22,7 @@
         không có đường dẫn tuyệt đối.
 
 [PASS] 7. Git: ≥10 commit/người, ≥20 tổng
-        phân bố: minhlol=54, Đoàn Việt Hùng=10
+        phân bố: minhlol=56, Đoàn Việt Hùng=10
 
 [PASS] 8. Mọi ảnh được tham chiếu trong báo cáo tồn tại
         đã kiểm 14 tham chiếu ảnh.

@@ -34,7 +34,7 @@ class Program
     /// <summary>
     /// Vẽ <em>cả cửa sổ chính</em> ra PNG mà không hiện cửa sổ nào — dùng để soát bố cục
     /// giao diện và để chụp lại hình minh hoạ mà không làm phiền người đang dùng máy.
-    /// Cú pháp: --render-window &lt;out.png&gt; [rộng] [cao]
+    /// Cú pháp: --render-window &lt;out.png&gt; [rộng] [cao] [số bước]
     /// </summary>
     private static void RenderWindowToPng(string[] args)
     {

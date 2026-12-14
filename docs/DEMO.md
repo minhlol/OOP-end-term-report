@@ -25,7 +25,8 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
    tô nền xanh nhạt nối bằng nét đứt.
 3. Bấm **◀ Bước trước** 3–4 lần: nhãn tự quay về giá trị cũ. Nói rõ: *"đây là
    hoàn tác thật — mỗi bước lưu giá trị trước và sau, không phải vẽ lại từ đầu."*
-4. Kéo thanh timeline về giữa → **Phát** → tua tiếp từ đúng chỗ đó.
+4. Kéo thanh timeline về giữa → **Phát** → tua tiếp từ đúng chỗ đó. Thanh vận chuyển
+   nằm ngay dưới canvas; `Space` phát/tạm dừng, `←`/`→` lùi/tiến một bước.
 5. Kết quả ở panel phải: **chi phí A → E = 11**, đường `A → C → B → D → E`.
 6. Cuộn chuột để phóng quanh con trỏ, kéo chuột để di chuyển, nháy đúp hoặc bấm
    **Vừa khung** để trở lại. Nói rõ: *"chỉ vị trí đỉnh đi qua hệ toạ độ; cỡ chữ và

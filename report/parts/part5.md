@@ -187,9 +187,24 @@ Nhánh này gọi **đúng** `GraphViewModel.Run()` rồi `GraphCanvas.Render()`
 - Sinh lại được sau mỗi lần sửa mã, không phải chụp tay lại.
 - Test được cả phần vẽ mà không cần mở cửa sổ.
 
-Giao diện chính gồm: menu Tệp/Trợ giúp, thanh công cụ (thuật toán, heuristic, nguồn, đích,
-bố trí, Chạy, Bước trước, Bước sau, Phát, **Vừa khung**), canvas, panel kết quả (bước, tóm
-tắt, số đo, thanh tua), thanh trạng thái.
+Thêm một nhánh `--render-window <out.png> [rộng] [cao] [số_bước]` vẽ **cả cửa sổ** chứ
+không riêng canvas: cửa sổ được tạo, đặt ngoài màn hình (`ShowInTaskbar = false`,
+`Position = (-32000, -32000)`), cho hiện một lần để Fluent dựng xong mẫu điều khiển, rồi
+chụp `window.Content` vào `RenderTargetBitmap` và đóng lại — không có cửa sổ nào bật lên màn
+hình. Ảnh dùng để soát bố cục sau khi xếp lại giao diện mà không cần mở cửa sổ trên máy.
+
+Giao diện chính xếp theo ba dải ngang. Trên cùng là menu Tệp/Trợ giúp, rồi **thanh thiết
+lập** có nhãn nhỏ đặt trên từng ô chọn: nhóm *bài toán* (thuật toán, heuristic, nguồn, đích),
+nhóm *cách nhìn* (bố trí), và nút chính **Chạy** ở cuối thanh. Giữa là **khung vẽ** cùng
+**thanh vận chuyển** nằm ngay dưới nó (◀ Bước trước, Bước sau ▶, Phát, thanh tua, chỉ số
+bước `i/n`, **Vừa khung**) để điều khiển timeline ở sát nơi kết quả hiện ra; bên phải là
+panel **Kết quả** (số đo lớn ở trên, tóm tắt bước đang xem ở dưới). Dưới cùng là thanh
+trạng thái, xuống tối đa hai dòng cho thông điệp lỗi dài.
+
+Phím tắt của vòng làm việc chính: `Ctrl+O` mở, `Ctrl+S` lưu, `Ctrl+0` vừa khung, `Space`
+phát/tạm dừng, `←`/`→` lùi/tiến một bước (bỏ qua khi tiêu điểm ở ô chọn hoặc thanh tua, vì
+ở đó phím đã có nghĩa riêng). Menu in sẵn `Ctrl+O`/`Ctrl+S`, và giờ nó **đúng là phím tắt
+chạy được**, không chỉ là chữ trang trí.
 
 **Bốn việc phần vẽ phải làm đúng** (mỗi việc có ca kiểm thử riêng trong
 `RenderingGeometryTests`, vì chúng là phép tính thuần, không cần giao diện):
