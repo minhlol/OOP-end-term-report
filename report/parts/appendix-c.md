@@ -1,4 +1,4 @@
-Số liệu dưới đây **chép từ `.trx`**, không đếm `[Fact]` trong mã nguồn. Tệp sinh bằng:
+Số liệu dưới đây được chép từ `.trx`, không đếm `[Fact]` trong mã nguồn. Tệp được sinh bằng:
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
@@ -18,7 +18,7 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 
 ## B.2. Phân bố theo tệp kiểm thử
 
-Số ca là số **lần thực thi**, nên một `[Theory]` có nhiều dòng dữ liệu được tính nhiều ca
+Số ca là số lần thực thi, nên một `[Theory]` có nhiều dòng dữ liệu được tính nhiều ca
 (ví dụ `BR03_NonFiniteWeightIsRejected` chạy với `NaN`, `+∞`, `−∞`).
 
 | Tệp | Số ca | Người phụ trách | Nội dung chính |
@@ -43,8 +43,8 @@ Số ca là số **lần thực thi**, nên một `[Theory]` có nhiều dòng d
 
 ## B.3. Phủ quy tắc nghiệp vụ
 
-Cổng 2 của `scripts/check_evidence.py` đọc tên phương thức kiểm thử, tìm mã `BRnn`, và
-xác nhận **12/12** quy tắc có ít nhất một ca. Bảng dưới đây ghi ca đại diện:
+Cổng 2 của `scripts/check_evidence.py` đọc tên phương thức kiểm thử, tìm mã `BRnn` và xác
+nhận 12/12 quy tắc có ít nhất một ca. Bảng dưới đây ghi ca đại diện:
 
 | BR | Phát biểu ngắn | Ca đại diện |
 |---|---|---|
@@ -83,26 +83,26 @@ Tám cổng của `check_evidence.py`:
 | 7 | Git | ≥20 commit, ≥10 mỗi người |
 | 8 | Hình | Mọi ảnh được tham chiếu tồn tại |
 
-**Điều các cổng này không chứng minh**: cổng 1 là kiểm tĩnh — một phương thức tồn tại
+**Điều các cổng này không chứng minh**: cổng 1 là kiểm tĩnh, nên một phương thức tồn tại
 nhưng ném `NotImplementedException` vẫn đạt; cổng 4 không kiểm ngữ nghĩa quan hệ UML;
 cổng 3 không chứng minh các ca kiểm thử có ý nghĩa. Những phần đó được kiểm tay và ghi
 lại ở mục V.7 §2.4 (rà 90 quan hệ, sửa 5 chỗ — ghi chép rà tay của nhóm, không có log tự
 động) và V.3 (mỗi ca kiểm một giá trị cụ thể).
 
-Chạy `python scripts/check_evidence.py` tại HEAD (`30f0936`):
+Chạy `python scripts/check_evidence.py` tại HEAD (`21018f2`):
 
 ```
-[PASS] 1. Điểm vào code của use case là thành viên thật  (96 tham chiếu)
+[PASS] 1. Điểm vào code của use case là thành viên thật  (97 tham chiếu)
 [PASS] 2. BR01–BR12 mỗi quy tắc có ít nhất một ca kiểm thử  (12/12)
 [PASS] 3. Số ca kiểm thử và phân chia, lấy từ .trx  (116 ca; 69/47)
 [PASS] 4. Sơ đồ lớp khớp mã nguồn (68 kiểu / 206 thành viên / 90 quan hệ)
 [PASS] 5. GraphLab.Core không phụ thuộc Avalonia  (0 vi phạm)
 [PASS] 6. Không có đường dẫn tuyệt đối trong src/  (0 vi phạm)
-[PASS] 7. Git: ≥10 commit/người, ≥20 tổng (minhlol=62, Đoàn Việt Hùng=10)
+[PASS] 7. Git: ≥10 commit/người, ≥20 tổng (minhlol=66, Đoàn Việt Hùng=10)
 [PASS] 8. Mọi ảnh được tham chiếu đều tồn tại  (14 ảnh)
 ```
 
 **Tám cổng đạt.** Cổng 7 đạt vì lý do thật: lịch sử đã được gộp về một tên cho mỗi người
 (`minhlol`, `Đoàn Việt Hùng`) và Hùng đã có commit thật thứ 10 (xem Phụ lục D.3). Nhóm
-không sửa script để cổng xanh và không tạo commit rỗng cho đủ số; kể cả khi lịch sử trước
+không sửa script để cổng xanh và không tạo commit rỗng cho đủ số, kể cả khi lịch sử trước
 đó có lúc in ra một dòng `PASS` nhờ tên bị chia đôi (D.3 ghi lại đúng chuyện đó).

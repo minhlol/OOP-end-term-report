@@ -17,10 +17,10 @@
 
 (Số thành viên của từng giao diện ở bảng "Giao diện nhỏ", mục IV.3.)
 
-Minh hoạ tách **đặc tả** khỏi **cài đặt**: `GraphViewModel.Run` không biết nó đang chạy
-Dijkstra hay Ford–Fulkerson; nó chỉ biết `IGraphAlgorithm`. Ba thuật toán có cấu trúc dữ
-liệu khác hẳn nhau (hàng đợi ưu tiên so với DFS trên mạng thặng dư) mà nơi gọi không
-phải có một dòng `if` nào.
+Ví dụ cho việc tách đặc tả khỏi cài đặt: `GraphViewModel.Run` không biết nó đang chạy
+Dijkstra hay Ford–Fulkerson, mà chỉ biết `IGraphAlgorithm`. Ba thuật toán có cấu trúc dữ
+liệu khác hẳn nhau (hàng đợi ưu tiên so với DFS trên mạng thặng dư), nhưng nơi gọi
+không phải có một dòng `if` nào.
 
 ### Đóng gói — che trạng thái, kiểm tại biên
 
@@ -33,18 +33,19 @@ phải có một dòng `if` nào.
 | `StepRecorder` | `_steps`, `_observers`, `Cursor` — con trỏ chỉ đổi được qua `StepForward`/`StepBack`/`SeekTo` | Không có setter công khai cho `Cursor` |
 | `GraphService` | `Current` có setter **private** | Chỉ đổi ở nhánh thành công của `Load` (BR9) |
 
-**Điểm đáng nêu:** `Graph` trả `IReadOnlyList<Vertex>` chứ không trả `List<Vertex>`. Nếu
-trả `List`, người dùng có thể thêm đỉnh vòng qua `Graph.AddVertex` và phá vỡ bất biến id
-duy nhất mà `AddVertex` bảo vệ. Đóng gói ở đây là điều kiện để BR1 có giá trị.
+`Graph` trả về `IReadOnlyList<Vertex>` chứ không trả `List<Vertex>`. Nếu trả `List`, bất
+kỳ đoạn mã nào cũng có thể thêm trực tiếp vào danh sách mà không qua `Graph.AddVertex`,
+tạo ra id trùng và làm bất biến id duy nhất của BR1 mất hiệu lực. Danh sách chỉ đọc là
+điều kiện để bất biến đó đứng vững.
 
-**Đóng gói không đồng nghĩa với "mọi thứ private".** `VisualizationState` có setter
-công khai (`SetVertex`, `SetEdge`) vì nó **là** đối tượng nhận của Command: các lớp bước
-phải ghi được vào nó. Cái được che ở đây là **ai** giữ tham chiếu tới nó: chỉ
-`StepRecorder` sở hữu `VisualizationState`, và tầng vẽ chỉ đọc qua `Snapshot()`.
+Đóng gói không có nghĩa là mọi thứ đều private. `VisualizationState` có setter công khai
+(`SetVertex`, `SetEdge`) vì các lớp bước cần ghi vào nó — nó là đối tượng nhận của
+Command. Thứ được giữ kín là ai giữ tham chiếu tới nó: chỉ `StepRecorder` sở hữu
+`VisualizationState`, còn tầng vẽ chỉ đọc bản sao qua `Snapshot()`.
 
 ### Nơi kiểm quy tắc — nguyên tắc đã dùng
 
-Nguyên tắc (đã nêu ở I.5): hàm dựng chỉ giữ **bất biến cục bộ**; quy tắc phụ thuộc ngữ
+Nguyên tắc đã nêu ở I.5: hàm dựng chỉ giữ bất biến cục bộ, còn quy tắc phụ thuộc ngữ
 cảnh nằm ở nơi có đủ ngữ cảnh. Bảng dưới cho từng quy tắc.
 
 | Quy tắc | Nơi kiểm | Vì sao không ở hàm dựng |
@@ -56,9 +57,9 @@ cảnh nằm ở nơi có đủ ngữ cảnh. Bảng dưới cho từng quy tắ
 | BR7 (hình học heuristic) | `EuclideanHeuristic.ValidateFor` | Cần biết **mọi** đỉnh và mọi cạnh |
 | BR9 (không thay đồ thị khi lỗi) | `GraphService.Load` | Cần biết **trạng thái đang mở** |
 
-Một `Graph` rỗng là hợp lệ **trong lúc dựng**, chỉ không hợp lệ **khi chạy thuật toán** —
-đó là lý do `Validate()` tồn tại như một phương thức riêng, không phải một phép kiểm
-trong hàm dựng.
+Một `Graph` rỗng là hợp lệ trong lúc dựng và chỉ không hợp lệ khi chạy thuật toán; đó là
+lý do `Validate()` tồn tại như một phương thức riêng thay vì một phép kiểm trong hàm
+dựng.
 
 ## IV.2. Kế thừa, đa hình và khả năng thay thế
 
@@ -88,7 +89,7 @@ Cộng thêm `IGraphAlgorithm` (giao diện) với ba cài đặt, và `Observab
 
 ### Nguyên lý thay thế được (LSP) — kiểm bằng test
 
-Ba ca kiểm thử khẳng định trực tiếp:
+Ba ca kiểm thử dưới đây kiểm trực tiếp điều đó:
 
 | Ca kiểm thử | Khẳng định |
 |---|---|
@@ -96,18 +97,18 @@ Ba ca kiểm thử khẳng định trực tiếp:
 | `AStar_WithZeroHeuristicMatchesDijkstra` | Hai cài đặt khác nhau của cùng giao diện cho **cùng kết quả** khi heuristic bằng 0 — thay thế được mà không đổi hành vi quan sát được |
 | `Factory_CreatesEverySupportedAlgorithm` | Cùng một biến kiểu `IGraphAlgorithm` chạy được cả ba thuật toán |
 
-Phạm vi của khẳng định phải nói đúng: thay thế được **trong hợp đồng kế thừa**, không
-phải ở mọi thao tác trên đồ thị. Thuật toán luồng đòi thêm tiền điều kiện riêng — mọi
-cạnh phải là `FlowEdge` (BR5) — và `ResidualNetwork.From` **kiểm** tiền điều kiện đó
-trước khi dựng mạng thặng dư, thay vì ép kiểu ngầm. Các ca kiểm thử trên chứng minh hợp
-đồng lớp cha được giữ nguyên; chúng không chứng minh rằng mọi thao tác đồ thị chấp nhận
-mọi kiểu con.
+Phạm vi của khẳng định cần nói đúng: thay thế được trong hợp đồng kế thừa, không phải ở
+mọi thao tác trên đồ thị. Thuật toán luồng đòi thêm một tiền điều kiện riêng là mọi cạnh
+phải là `FlowEdge` (BR5), và `ResidualNetwork.From` kiểm tiền điều kiện đó trước khi
+dựng mạng thặng dư chứ không ép kiểu ngầm. Các ca kiểm thử trên chứng minh hợp đồng lớp
+cha được giữ nguyên; chúng không chứng minh rằng mọi thao tác đồ thị chấp nhận mọi kiểu
+con.
 
-**Phản ví dụ đã sửa.** Bản nháp đầu cho `AStarAlgorithm : DijkstraAlgorithm` — sai ngữ
-nghĩa (mục II.3). Đổi sang lớp cơ sở trừu tượng `ShortestPathAlgorithmBase` để quan hệ
-nói đúng điều đúng: cả hai **là** thuật toán tìm đường, khác nhau ở **cách chọn khoá ưu
-tiên**. Vì vậy `DijkstraAlgorithm` chỉ còn 9 dòng: nó khai `Kind`, `DisplayName` và dùng
-`Priority = g` mặc định của lớp cơ sở.
+**Phản ví dụ đã sửa.** Bản nháp đầu cho `AStarAlgorithm : DijkstraAlgorithm`, quan hệ
+sai ngữ nghĩa (mục II.3). Đổi sang lớp cơ sở trừu tượng `ShortestPathAlgorithmBase` để
+cả hai là thuật toán tìm đường và chỉ khác nhau ở cách chọn khoá ưu tiên. Vì vậy
+`DijkstraAlgorithm` chỉ còn 9 dòng: nó khai `Kind`, `DisplayName` và dùng `Priority = g`
+mặc định của lớp cơ sở.
 
 ### Đa hình thể hiện ở đâu
 
@@ -133,8 +134,8 @@ tiên**. Vì vậy `DijkstraAlgorithm` chỉ còn 9 dòng: nó khai `Kind`, `Dis
 | `GraphService` | Điều phối một use case I/O | Nếu repository tự chọn định dạng: thêm định dạng phải sửa từng repository |
 | `ResultViewModel` | Hiển thị kết quả | Nếu gộp vào `GraphViewModel`: hai lý do đổi trong một lớp |
 
-Bằng chứng gián tiếp: mỗi lớp trên có **một** nhóm ca kiểm thử tương ứng, và mỗi ca
-kiểm thử dựng đúng lớp đó mà không cần các lớp khác (trừ lớp cơ sở).
+Bằng chứng gián tiếp: mỗi lớp trên có một nhóm ca kiểm thử tương ứng, và mỗi ca dựng
+đúng lớp đó mà không cần các lớp khác, trừ lớp cơ sở.
 
 ### Quy ước mã (áp dụng nhất quán toàn dự án)
 
@@ -148,11 +149,11 @@ kiểm thử dựng đúng lớp đó mà không cần các lớp khác (trừ l
 | Mã quy tắc xuất hiện trong thông điệp ngoại lệ | `"BR12: Dijkstra yêu cầu trọng số không âm"` |
 | Không dùng `var` cho kiểu nguyên thuỷ; dùng cho kiểu hiển nhiên từ vế phải | `var label = new DistanceLabel(v)` |
 
-Quy ước này do nhóm tự đặt (giáo trình không quy định bộ quy ước cụ thể) và được giữ
-nhất quán trên **68 kiểu trong 69 tệp nguồn** — đó là điều dòng 15 yêu cầu.
+Quy ước do nhóm tự đặt, vì giáo trình không quy định bộ quy ước cụ thể, và được giữ
+nhất quán trên 68 kiểu trong 69 tệp nguồn.
 
-**Mã quy tắc trong thông điệp ngoại lệ** là quyết định có chủ ý: nó làm cho việc kiểm
-"BR nào được cài ở đâu" trở thành việc **grep được**, và cổng 2 dựa vào chính nó.
+Mã quy tắc trong thông điệp ngoại lệ là một quyết định có chủ ý: nó làm cho việc kiểm
+"BR nào được cài ở đâu" trở thành việc grep được, và cổng 2 dựa vào đó.
 
 ### Giao diện nhỏ
 
@@ -165,9 +166,9 @@ nhất quán trên **68 kiểu trong 69 tệp nguồn** — đó là điều dò
 | `IHeuristic` | 4 | `Id`, `DisplayName`, `Estimate`, `ValidateFor` |
 | `ILayoutStrategy` | 3 | `Id`, `DisplayName`, `Compute` |
 
-Không giao diện nào vượt 4 thành viên. Kiểm thử dựng đối tượng giả (ví dụ
-`CollectingObserver` trong `StepRecorderTests`) chỉ phải cài một phương thức — đó là
-lợi ích thực dụng của giao diện nhỏ.
+Không giao diện nào vượt 4 thành viên. Ở phía kiểm thử, đối tượng giả (ví dụ
+`CollectingObserver` trong `StepRecorderTests`) chỉ phải cài một phương thức; đó là lợi
+ích thực dụng của giao diện nhỏ.
 
 ## IV.4. Phụ thuộc qua giao diện
 
@@ -184,7 +185,7 @@ lợi ích thực dụng của giao diện nhỏ.
 
 ### Bằng chứng: đổi nơi lưu trữ chỉ đổi một dòng
 
-`GraphService.RepositoryFor` là **nơi duy nhất** biết định dạng:
+`GraphService.RepositoryFor` là nơi duy nhất biết định dạng:
 
 ```csharp
 public static IGraphRepository RepositoryFor(string path) =>
@@ -193,24 +194,24 @@ public static IGraphRepository RepositoryFor(string path) =>
         : new CsvGraphRepository();
 ```
 
-Muốn thêm định dạng thứ ba (ví dụ XML): thêm một lớp cài `IGraphRepository`, thêm một
+Muốn thêm định dạng thứ ba, ví dụ XML, thì thêm một lớp cài `IGraphRepository` và một
 nhánh trong đúng hàm này. `GraphService.Load`, `GraphService.Save`, `GraphViewModel`,
-`MainWindow` và **không ca kiểm thử nào** phải sửa.
+`MainWindow` và không ca kiểm thử nào phải sửa.
 
-Cùng lập luận với `AlgorithmFactory`, `HeuristicFactory`, `LayoutFactory` — bốn chỗ duy
-nhất trong toàn dự án có `new` cho tầng miền.
+Cùng lập luận đó áp dụng cho `AlgorithmFactory`, `HeuristicFactory` và `LayoutFactory`:
+đây là bốn chỗ duy nhất trong dự án có `new` cho tầng miền.
 
 ### Trường hợp cố ý **không** dùng giao diện
 
 `FordFulkersonAlgorithm` phụ thuộc trực tiếp vào lớp `ResidualNetwork`, không qua giao
-diện. Lý do: `ResidualNetwork` không có cài đặt thứ hai và **không nên** có — nó mã hoá
-định lý max-flow min-cut, và một "giao diện mạng thặng dư" sẽ cho phép tồn tại cài đặt
-sai định lý. Trừu tượng hoá chỉ có giá trị khi có ≥2 cài đặt thật.
+diện. `ResidualNetwork` không có cài đặt thứ hai và không nên có: nó mã hoá định lý
+max-flow min-cut, nên một "giao diện mạng thặng dư" sẽ cho phép tồn tại một cài đặt sai
+định lý. Trừu tượng hoá chỉ có giá trị khi có từ hai cài đặt thật trở lên.
 
-Tương tự, `StepRecorder` phụ thuộc lớp `VisualizationState` cụ thể vì đó là **receiver**
-duy nhất của các bước; thêm receiver thứ hai sẽ là thêm một trục thay đổi không có nhu cầu.
+Tương tự, `StepRecorder` phụ thuộc lớp `VisualizationState` cụ thể vì đó là receiver duy
+nhất của các bước; thêm receiver thứ hai sẽ là thêm một trục thay đổi không có nhu cầu.
 
-**Trừu tượng hoá có chi phí**, và không trừu tượng hoá một thứ chỉ có một cài đặt là
-quyết định đúng, không phải thiếu sót.
+Trừu tượng hoá có chi phí, nên không trừu tượng hoá một thứ chỉ có một cài đặt là quyết
+định có lý do chứ không phải thiếu sót.
 
 Phân công ai cài giao diện nào ở bảng cuối Phụ lục D (D.1).

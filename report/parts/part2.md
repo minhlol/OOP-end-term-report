@@ -15,23 +15,23 @@
 | 3. Miền — `GraphLab.Core/{Model, Algorithms, Steps, Layout, Rendering}` | Thực thể, thuật toán, bước hoàn tác, bố trí, hình học vẽ | 3 |
 | 4. Lưu trữ — `GraphLab.Core/Persistence` | Đọc/ghi CSV và JSON | 3 |
 
-Chiều phụ thuộc: **1 → 2 → 3**, **2 → 4**, **4 → 3**. Không có chiều ngược: tầng miền
-không biết tầng ứng dụng tồn tại, tầng lưu trữ không biết tầng ứng dụng.
+Chiều phụ thuộc: 1 → 2 → 3, 2 → 4, 4 → 3. Không có chiều ngược: tầng miền không biết
+tầng ứng dụng tồn tại, tầng lưu trữ cũng không.
 
 **Vì sao hình học vẽ nằm ở tầng miền.** `GraphLab.Core/Rendering` chứa `Vector2`,
-`EdgeCurve`, `LabelLayout`, `ViewportTransform` — phép tính vị trí cạnh, vị trí nhãn và
-đổi hệ toạ độ. Chúng **không** dùng kiểu nào của Avalonia, nên kiểm thử được bằng số
-thuần (12 ca trong `RenderingGeometryTests`). Lớp vẽ ở tầng 1 chỉ còn việc dịch `Vector2`
-sang `Point` rồi gọi `DrawingContext`. Nếu đặt phần này ở tầng 1 thì "nhãn có đè nhau
-không" và "zoom có giữ đúng điểm dưới con trỏ không" chỉ kiểm được bằng mắt.
+`EdgeCurve`, `LabelLayout` và `ViewportTransform`, tức phép tính vị trí cạnh, vị trí
+nhãn và đổi hệ toạ độ. Chúng không dùng kiểu nào của Avalonia nên kiểm thử được bằng số
+thuần (12 ca trong `RenderingGeometryTests`). Lớp vẽ ở tầng 1 chỉ còn dịch `Vector2` sang
+`Point` rồi gọi `DrawingContext`. Nếu đặt phần này ở tầng 1 thì hai câu hỏi "nhãn có đè
+nhau không" và "zoom có giữ đúng điểm dưới con trỏ không" chỉ kiểm được bằng mắt.
 
-**Vị trí đặt giao diện.** `IGraphRepository` khai báo **trong tầng lưu trữ** và
-`GraphService` (tầng 2) phụ thuộc **giao diện** đó — đây là chiều 2 → 4, không phải
-"tầng ứng dụng nằm trong tầng lưu trữ". Đặt `IGraphRepository` ở tầng ứng dụng sẽ đảo
-chiều thành 4 → 2, và khi đó tầng lưu trữ buộc phải biết tầng ứng dụng.
+**Vị trí đặt giao diện.** `IGraphRepository` được khai báo trong tầng lưu trữ, và
+`GraphService` (tầng 2) phụ thuộc vào giao diện đó — chiều phụ thuộc là 2 → 4. Đặt
+`IGraphRepository` ở tầng ứng dụng sẽ đảo chiều thành 4 → 2, và tầng lưu trữ khi đó buộc
+phải biết tầng ứng dụng.
 
-Ranh giới này được kiểm tự động bởi cổng 5 (mục I.6): Core không có một tham chiếu nào
-tới Avalonia, và 116 ca kiểm thử chạy mà không khởi tạo Avalonia.
+Ranh giới này được kiểm tự động bởi cổng 5 (mục I.6): Core không có tham chiếu nào tới
+Avalonia, và 116 ca kiểm thử chạy mà không khởi tạo Avalonia.
 
 ## II.2. Sơ đồ lớp
 
@@ -39,23 +39,23 @@ tới Avalonia, và 116 ca kiểm thử chạy mà không khởi tạo Avalonia.
 
 *Hình H3 — sơ đồ lớp tổng thể: 68 kiểu, 206 thành viên, 90 quan hệ. Nguồn `diagrams/class-diagram.puml`.*
 
-Sơ đồ lớp chuẩn của báo cáo. Mọi mục sau đây trích "Hình H3", không vẽ lại.
+Sơ đồ lớp chuẩn của báo cáo. Các mục sau đây trích "Hình H3", không vẽ lại.
 
-Sơ đồ vẽ **đủ 68 kiểu** trong mã nguồn, chia 9 gói: Domain (15 thực thể), Support (5 kiểu
-hỗ trợ), Algorithms (10), Steps (9), Layout (6), Rendering (7), Persistence & Service (5),
-Error (3), Presentation (8). Tổng cộng **206 thành viên** và **90 quan hệ**.
+Sơ đồ vẽ đủ 68 kiểu trong mã nguồn, chia 9 gói: Domain (15 thực thể), Support (5 kiểu hỗ
+trợ), Algorithms (10), Steps (9), Layout (6), Rendering (7), Persistence & Service (5),
+Error (3), Presentation (8). Tổng cộng 206 thành viên và 90 quan hệ.
 
-**Sơ đồ này đồng bộ với mã theo ba chiều, và cả ba đều kiểm tự động** (cổng 4):
+Sơ đồ đồng bộ với mã theo ba chiều, và cả ba đều được cổng 4 kiểm tự động:
 
-1. **Tập kiểu**: mọi kiểu trong `src/` phải có mặt trong sơ đồ, và ngược lại — kiểm
-   theo **tên kiểu**, không theo số lượng (kiểm số lượng sẽ bỏ sót trường hợp một lớp
-   thiếu và một lớp thừa bù nhau).
-2. **Thành viên**: mỗi thành viên khai trong sơ đồ phải tồn tại **bên trong thân lớp**
-   tương ứng trong mã (không chỉ là chuỗi xuất hiện trong tệp).
-3. **Hai đầu quan hệ**: mỗi mũi tên phải trỏ tới kiểu có thật.
+1. Tập kiểu: mọi kiểu trong `src/` phải có mặt trong sơ đồ và ngược lại. Cổng so theo
+   tên kiểu chứ không theo số lượng, vì kiểm số lượng sẽ bỏ sót trường hợp một lớp thiếu
+   và một lớp thừa bù nhau.
+2. Thành viên: mỗi thành viên khai trong sơ đồ phải tồn tại bên trong thân lớp tương
+   ứng trong mã, không chỉ là một chuỗi xuất hiện trong tệp.
+3. Hai đầu quan hệ: mỗi mũi tên phải trỏ tới kiểu có thật.
 
-Điều cổng 4 **không** kiểm: ngữ nghĩa quan hệ. Nhóm đã rà tay 90 quan hệ và sửa năm chỗ
-sai ở bản nháp đầu:
+Cổng 4 không kiểm ngữ nghĩa của quan hệ. Nhóm đã rà tay 90 quan hệ và sửa năm chỗ sai ở
+bản nháp đầu:
 
 | Sai | Đúng | Vì sao |
 |---|---|---|
@@ -67,17 +67,17 @@ sai ở bản nháp đầu:
 
 ### Vì sao 68 kiểu, không phải ít hơn
 
-Số lớp chỉ đáng bàn khi mỗi lớp có một lý do đổi riêng. Tiêu chí giữ một lớp: nó làm
-được ít nhất một trong năm việc — (1) tách một lý do đổi độc lập; (2) đặt ranh giới kiến
-trúc giữa hai tầng; (3) gói một bất biến có nghĩa; (4) cho phép thay thế hoặc kiểm thử;
-(5) chặn một phụ thuộc sai chiều giữa các tầng. Lớp chỉ bọc lớp khác mà không thêm việc
-nào trong năm việc trên là ứng viên để bỏ.
+Một lớp chỉ đáng giữ khi nó có lý do thay đổi riêng. Nhóm dùng năm tiêu chí: lớp phải
+làm được ít nhất một việc — tách một lý do đổi độc lập; đặt ranh giới kiến trúc giữa
+hai tầng; gói một bất biến có nghĩa; cho phép thay thế hoặc kiểm thử; hoặc chặn một phụ
+thuộc sai chiều giữa các tầng. Lớp chỉ bọc lớp khác mà không thêm việc nào trong năm
+việc trên là ứng viên để bỏ.
 
 Chỗ nào gộp được thì đã gộp: `AbstractStep` không tồn tại (5 lớp bước cài thẳng
-`IGraphStep`); `Node` trong hàng đợi là một tuple, không phải lớp (`PriorityEntry` đã bị
-bỏ theo đúng tiêu chí trên).
+`IGraphStep`); `Node` trong hàng đợi là một tuple chứ không phải lớp (`PriorityEntry` đã
+bị bỏ theo đúng tiêu chí trên).
 
-Bảng dưới nói theo nhóm cơ chế: bỏ nhóm đó thì trách nhiệm gì biến mất.
+Bảng dưới đây cho biết mỗi nhóm cơ chế giữ trách nhiệm gì.
 
 | Nhóm cơ chế | Trách nhiệm mất đi nếu bỏ nhóm |
 |---|---|
@@ -92,8 +92,8 @@ Bảng dưới nói theo nhóm cơ chế: bỏ nhóm đó thì trách nhiệm g�
 
 ## II.3. Quan hệ giữa các lớp
 
-Bảng dưới đây là bảng **ký pháp ↔ cài đặt**: mỗi quan hệ có ít nhất một ví dụ thật
-trong mã, và cách C# thể hiện nó.
+Bảng dưới đây đối chiếu ký pháp UML với cách cài đặt: mỗi quan hệ có ít nhất một ví dụ
+thật trong mã, kèm cách C# thể hiện nó.
 
 | Quan hệ | Ký pháp UML | Ví dụ trong dự án | Cài trong C# |
 |---|---|---|---|
@@ -106,29 +106,32 @@ trong mã, và cách C# thể hiện nó.
 
 ### Vì sao `Graph` ◆── `Vertex` là hợp thành, không phải kết tập
 
-Tiêu chí phân biệt là **vòng đời**, không phải "có danh sách hay không". Ba bằng chứng
-trong mã:
+Điều phân biệt hợp thành với kết tập ở đây là vòng đời của đối tượng, không phải việc
+lớp có giữ danh sách hay không. Trong mã có ba dấu hiệu:
 
-1. `Graph.AddVertex` **tạo** đối tượng `Vertex` và giữ nó; người dùng không đưa
-   `Vertex` từ ngoài vào.
-2. `Graph.AddEdge` từ chối cạnh có đầu mút không phải **chính đối tượng** đỉnh mà đồ thị
-   sở hữu (kiểm `ReferenceEquals`, BR2). Nhờ vậy một `Vertex` không thể thuộc hai đồ thị
-   — bộ phận không thể tách khỏi toàn thể một cách tuỳ ý.
-3. Bỏ `Graph` là bỏ luôn toàn bộ đỉnh: không ai khác giữ tham chiếu tới chúng.
+1. `Graph.AddVertex` tạo ra đối tượng `Vertex` rồi tự giữ lấy; không có đường nào để
+   đưa một `Vertex` có sẵn từ ngoài vào đồ thị.
+2. `Graph.AddEdge` từ chối cạnh có đầu mút không phải chính đối tượng đỉnh mà đồ thị
+   đang sở hữu (kiểm bằng `ReferenceEquals`, BR2). Vì vậy một `Vertex` không thể nằm
+   trong hai đồ thị cùng lúc.
+3. `Graph` là nơi duy nhất tạo đỉnh, và không có thao tác nào để gỡ một `Vertex` ra
+   khỏi đồ thị. Mã bên ngoài vẫn giữ được tham chiếu tới đỉnh qua `Graph.Vertices`,
+   nhưng đỉnh không có đời sống riêng: nó chỉ được tạo, nối cạnh và bỏ cùng đồ thị
+   sở hữu.
 
-Ngược lại `GraphPath` ◇── `Vertex` là kết tập: `GraphPath` chỉ **giữ tham chiếu** tới đỉnh
-đã tồn tại; đỉnh sống độc lập với đường đi, và cùng một đỉnh xuất hiện trong nhiều
+Với `GraphPath` ◇── `Vertex` thì khác: `GraphPath` chỉ giữ tham chiếu tới đỉnh đã có sẵn.
+Đỉnh vẫn tồn tại khi đường đi không còn, và một đỉnh có thể xuất hiện trong nhiều
 `GraphPath`.
 
 ### Vì sao `ShortestPathAlgorithmBase` là lớp trừu tượng, không phải giao diện
 
-Có ba thuật toán nhưng chỉ **hai** chia sẻ khung vòng lặp (Dijkstra và A\*); Ford–Fulkerson
-có cấu trúc hoàn toàn khác. Về cơ chế, lớp cơ sở trừu tượng này là **Template Method**:
-`Solve()` cố định khung vòng lặp, hai lớp con chỉ điền hai điểm biến thiên (`Priority`,
-`Prepare`). Cách này tránh chép vòng lặp hai lần và không nhét Ford–Fulkerson vào một khung
-không liên quan. Một thiết kế chỉ có giao diện vẫn làm được, nhưng phải thêm một cơ chế
-khác (lớp trợ giúp hoặc phương thức dùng chung) để chia sẻ phần cài đặt — tức thêm một
-cộng sự không có lý do đổi riêng.
+Có ba thuật toán nhưng chỉ hai thuật toán chia sẻ khung vòng lặp (Dijkstra và A\*);
+Ford–Fulkerson có cấu trúc hoàn toàn khác. Về cơ chế, lớp cơ sở trừu tượng này là một
+Template Method: `Solve()` cố định khung vòng lặp, hai lớp con chỉ điền hai điểm biến
+thiên (`Priority`, `Prepare`). Cách này tránh chép vòng lặp hai lần và không nhét
+Ford–Fulkerson vào một khung không liên quan. Một thiết kế chỉ có giao diện vẫn làm
+được, nhưng phải thêm một cơ chế khác (lớp trợ giúp hoặc phương thức dùng chung) để
+chia sẻ phần cài đặt, tức thêm một cộng sự không có lý do đổi riêng.
 
 ```
 IGraphAlgorithm
@@ -138,13 +141,13 @@ IGraphAlgorithm
    └── FordFulkersonAlgorithm
 ```
 
-Bản nháp đầu cho `AStarAlgorithm : DijkstraAlgorithm`, sai ngữ nghĩa ("A\* là một
-Dijkstra" không đúng) và là phản ví dụ về nguyên lý thay thế được. Đổi sang lớp cơ sở
-trừu tượng, `DijkstraAlgorithm` chỉ còn 9 dòng.
+Bản nháp đầu cho `AStarAlgorithm : DijkstraAlgorithm`. Quan hệ đó sai về ngữ nghĩa
+("A\* là một Dijkstra" không đúng) và là phản ví dụ cho nguyên lý thay thế được. Đổi
+sang lớp cơ sở trừu tượng, `DijkstraAlgorithm` chỉ còn 9 dòng.
 
 ## II.4. Bốn sơ đồ tương tác
 
-Cả bốn phản ánh **đúng thứ tự gọi hàm khi chạy**. Tên phương thức trên sơ đồ là tên
+Cả bốn sơ đồ phản ánh đúng thứ tự gọi hàm khi chạy; tên phương thức trên sơ đồ là tên
 thật trong mã.
 
 ### H4 — Chạy Dijkstra từ lúc bấm nút tới lần vẽ lại (UC4 + UC5)
@@ -153,11 +156,11 @@ thật trong mã.
 
 *Hình H4 — chạy Dijkstra từ nút bấm tới lần vẽ lại. Nguồn `diagrams/sequence/run-dijkstra.puml`.*
 
-Thứ tự then chốt: `Solve()` **kiểm dữ liệu trước** (`graph.Validate()` → BR1,
-`parameters.ValidateFor()` → BR6), rồi mới vào vòng lặp. Mọi bước đều đi qua
+Thứ tự then chốt: `Solve()` kiểm dữ liệu trước (`graph.Validate()` → BR1,
+`parameters.ValidateFor()` → BR6) rồi mới vào vòng lặp. Mọi bước đều đi qua
 `StepRecorder.Record`, nên timeline và trạng thái hiển thị không thể lệch nhau.
 
-`Settle()` sinh **hai** bước cho mỗi đỉnh được chốt — một `VertexStateStep` (nhãn + cờ đã
+`Settle()` sinh hai bước cho mỗi đỉnh được chốt: một `VertexStateStep` (nhãn và cờ đã
 chốt) và một `MetricUpdateStep` (số đỉnh đã chốt). Vì vậy `TotalSteps` lớn hơn số đỉnh
 chốt, và thanh tua dài hơn số đỉnh.
 
@@ -167,11 +170,11 @@ chốt, và thanh tua dài hơn số đỉnh.
 
 *Hình H5 — tua lui và kéo thanh tua. Nguồn `diagrams/sequence/undo-seek.puml`.*
 
-Sơ đồ này chứng minh **đường tua lui không đi qua `Solve()`**. Timeline là **bản ghi**
-của một lần chạy, không phải lần chạy lại: tính tất định chỉ cần đúng một lần (lúc ghi),
-và điều kiện còn lại là từng cặp `Apply()/Undo()` phải đúng (BR10). Đây cũng là điểm yếu
-cố hữu của thiết kế: nếu một `Undo()` sai, chương trình không ném ngoại lệ nào — nó chỉ
-tua lại sai. Vì vậy `StepRecorder` và 5 lớp bước chiếm phần lớn ca kiểm thử (11 ca).
+Sơ đồ này cho thấy đường tua lui không đi qua `Solve()`. Timeline là bản ghi của một lần
+chạy, không phải lần chạy lại: tính tất định chỉ cần đúng một lần (lúc ghi), và điều
+kiện còn lại là từng cặp `Apply()/Undo()` phải đúng (BR10). Đây cũng là điểm yếu cố hữu
+của thiết kế. Nếu một `Undo()` sai, chương trình không ném ngoại lệ nào mà chỉ tua lại
+sai; vì vậy `StepRecorder` và 5 lớp bước chiếm phần lớn ca kiểm thử (11 ca).
 
 ### H6 — Ford–Fulkerson trên mạng thặng dư (UC4)
 
@@ -179,14 +182,14 @@ tua lại sai. Vì vậy `StepRecorder` và 5 lớp bước chiếm phần lớn
 
 *Hình H6 — Ford–Fulkerson trên mạng thặng dư. Nguồn `diagrams/sequence/ford-fulkerson.puml`.*
 
-Hai chi tiết quan trọng:
+Hai chi tiết đáng chú ý:
 
-1. `ResidualNetwork.From` kiểm **BR5** ngay ở hàm dựng, trước khi thuật toán chạy — nhờ
-   vậy vòng lặp không phải kiểm lại "cạnh này có sức chứa không".
-2. Trước vòng lặp, thuật toán ghi **nhãn `0/sức chứa` cho mọi cạnh**. Nếu thiếu, cạnh
-   chưa từng được đẩy luồng sẽ không có nhãn và canvas vẽ trọng số `0` — vô nghĩa trên
-   mạng luồng. Lỗi này có thật trong bản nháp đầu, phát hiện bằng ca kiểm thử
-   `FordFulkerson_FlowConservation_HoldsOnEveryEdgeLabel`.
+1. `ResidualNetwork.From` kiểm BR5 ngay ở hàm dựng, trước khi thuật toán chạy, nên vòng
+   lặp không phải kiểm lại xem từng cạnh có sức chứa hay không.
+2. Trước vòng lặp, thuật toán ghi nhãn `0/sức chứa` cho mọi cạnh. Nếu thiếu bước này,
+   cạnh chưa từng được đẩy luồng sẽ không có nhãn và canvas vẽ trọng số `0`, vô nghĩa
+   trên mạng luồng. Lỗi này có thật trong bản nháp đầu và được phát hiện bằng ca kiểm
+   thử `FordFulkerson_FlowConservation_HoldsOnEveryEdgeLabel`.
 
 ### H7 — Hoạt động: nạp tệp có xử lý lỗi (UC1)
 
@@ -196,15 +199,15 @@ Hai chi tiết quan trọng:
 
 Sơ đồ này thể hiện hai quy tắc:
 
-- **BR8**: lỗi được **gom** vào danh sách `ValidationIssue` kèm số dòng, ném một lần
-  sau khi đọc hết tệp — không dừng ở lỗi đầu tiên, để người dùng sửa được cả tệp trong
-  một lượt.
-- **BR9**: nhánh lỗi **không có phép gán nào** vào `GraphService.Current`. Đồ thị đang
-  mở chỉ bị thay ở nhánh thành công, sau khi đã dựng xong đồ thị tạm.
+- **BR8**: lỗi được gom vào danh sách `ValidationIssue` kèm số dòng và ném một lần sau
+  khi đọc hết tệp, không dừng ở lỗi đầu tiên, để người dùng sửa được cả tệp trong một
+  lượt.
+- **BR9**: nhánh lỗi không có phép gán nào vào `GraphService.Current`. Đồ thị đang mở
+  chỉ bị thay ở nhánh thành công, sau khi đồ thị tạm đã dựng xong.
 
 ## II.5. Đối chiếu use case với lớp
 
-Bảng này là cầu nối giữa Phần I và Phần II: mỗi use case do những lớp nào thực hiện.
+Bảng này nối Phần I với Phần II: mỗi use case do những lớp nào thực hiện.
 
 | Use case | Lớp tham gia chính | Lớp sinh ra kết quả |
 |---|---|---|

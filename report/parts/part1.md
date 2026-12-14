@@ -6,13 +6,13 @@
 
 ## I.1. Bài toán và phạm vi
 
-Dijkstra, A\* và Ford–Fulkerson là ba thuật toán có vòng lặp trạng thái phức tạp nhất
-trong chương trình đại học: mỗi bước chúng thay đổi nhãn, chốt đỉnh hoặc đẩy luồng,
-và chính chuỗi thay đổi đó mới là thứ cần hiểu — không phải kết quả cuối.
+Ba thuật toán Dijkstra, A\* và Ford–Fulkerson đều có vòng lặp trạng thái không đơn giản:
+mỗi bước chúng thay đổi nhãn, chốt đỉnh hoặc đẩy luồng. Chuỗi thay đổi này quan trọng
+ngang với kết quả cuối, nhưng một công cụ chỉ hiển thị kết quả thì không cho thấy nó.
 
-Đề tài đặt ra một bài toán hẹp hơn bài toán "cài đặt thuật toán": **làm cho từng bước
-của ba thuật toán trở thành một đối tượng quan sát được, tua lui được và phát lại
-được**, trên cùng một đồ thị đã nạp. Từ đó có ba câu hỏi thiết kế:
+Đề tài vì vậy đặt ra một bài toán hẹp hơn "cài đặt thuật toán": làm cho từng bước chạy
+trở thành một đối tượng quan sát được, tua lui được và phát lại được, trên cùng một đồ
+thị đã nạp. Từ đó có ba câu hỏi thiết kế:
 
 1. Lưu trạng thái trung gian của thuật toán thế nào để vừa hoàn tác được, vừa giải
    thích được vì sao trạng thái đổi?
@@ -44,10 +44,10 @@ của ba thuật toán trở thành một đối tượng quan sát được, tu
 
 ### Tác nhân
 
-Hệ thống có **đúng hai tác nhân**. Không thêm tác nhân thứ ba vì một tác nhân phải có
-mục tiêu hoặc quyền khác biệt, và bài toán một người dùng không tạo ra quyền nào như
-vậy. "Bộ máy thuật toán" hay "cơ sở dữ liệu" là thành phần **bên trong** hệ thống,
-không phải tác nhân.
+Hệ thống có đúng hai tác nhân. Nhóm không thêm tác nhân thứ ba vì một tác nhân phải có
+mục tiêu hoặc quyền khác với những tác nhân còn lại, trong khi bài toán một người dùng
+không tạo ra quyền nào như vậy. "Bộ máy thuật toán" hay "cơ sở dữ liệu" là thành phần
+bên trong hệ thống, không phải tác nhân.
 
 | Tác nhân | Vai trò | Quyền trên use case |
 |---|---|---|
@@ -67,12 +67,12 @@ không phải tác nhân.
 | UC7 | Đổi kiểu bố trí | Nhìn đồ thị theo cách dễ đọc hơn | Hùng |
 | UC8 | Xuất kết quả | Đưa kết quả ra ngoài để dùng tiếp | Minh |
 
-**Sơ đồ use case không dùng `<<include>>` hay `<<extend>>`.** Cả tám use case là tám
-**mục tiêu người dùng độc lập**: UC6 không "bao gồm" UC5 (phát lại tự động không phải
-là người dùng bấm từng bước), và UC8 không "mở rộng" UC4 (xuất kết quả xảy ra **sau
-khi** UC4 kết thúc). Những phụ thuộc nội bộ có thật được thể hiện bằng sơ đồ tuần tự ở
-Phần II, là nơi đúng để vẽ chúng. Thêm một mũi tên `<<include>>` chỉ vì giáo trình có
-dạy ký pháp đó sẽ đưa một khẳng định sai vào mô hình.
+Sơ đồ use case không dùng `<<include>>` hay `<<extend>>`. Cả tám use case là những mục
+tiêu độc lập của người dùng: UC6 không bao gồm UC5, vì phát lại tự động không phải là
+người dùng bấm từng bước; UC8 cũng không mở rộng UC4, vì xuất kết quả diễn ra sau khi
+UC4 đã kết thúc. Những phụ thuộc nội bộ có thật được thể hiện bằng sơ đồ tuần tự ở
+Phần II. Thêm một mũi tên `<<include>>` chỉ vì giáo trình có dạy ký pháp đó sẽ đưa vào
+mô hình một quan hệ không tồn tại.
 
 ![Hình H1 — sơ đồ use case: tám oval độc lập, hai tác nhân](../figures/usecase.png){height=15cm}
 
@@ -80,10 +80,9 @@ dạy ký pháp đó sẽ đưa một khẳng định sai vào mô hình.
 
 ## I.3. Đặc tả tám use case
 
-Mỗi use case đặc tả theo 11 trường. Trường **Điểm vào code** là cặp `Lớp.Phương thức`
+Mỗi use case đặc tả theo 11 trường. Trường **Điểm vào code** ghi cặp `Lớp.Phương thức`
 tồn tại thật trong mã nguồn; cổng 1 của `scripts/check_evidence.py` kiểm tự động rằng
-tên đó là **thành viên thật bên trong thân lớp**, không chỉ là một chuỗi xuất hiện
-trong tệp.
+tên đó là thành viên bên trong thân lớp chứ không chỉ là một chuỗi xuất hiện trong tệp.
 
 ### UC1 — Mở đồ thị từ tệp
 
@@ -215,16 +214,16 @@ trong tệp.
 
 ## I.4. Mười lăm lớp thực thể
 
-Tiêu chí "lớp thực thể" đã dùng: **khái niệm của miền bài toán, có ngữ nghĩa nghiệp vụ
-hoặc có vòng đời, và được dùng bởi ít nhất một quy tắc nghiệp vụ hoặc một kết quả**.
-Các kiểu không có vòng đời và không mang hành vi nghiệp vụ (ví dụ `TimelineSnapshot`,
-`AlgorithmKind`) xếp vào nhóm **kiểu hỗ trợ**, không tính vào 15.
+Nhóm dùng tiêu chí sau cho "lớp thực thể": khái niệm của miền bài toán, có ngữ nghĩa
+nghiệp vụ hoặc có vòng đời, và được dùng bởi ít nhất một quy tắc nghiệp vụ hoặc một kết
+quả. Các kiểu không có vòng đời và không mang hành vi nghiệp vụ (ví dụ `TimelineSnapshot`,
+`AlgorithmKind`) xếp vào nhóm kiểu hỗ trợ và không tính vào 15.
 
-Ba con số trong báo cáo được đọc tách biệt: **15 lớp thực thể** (ba bảng dưới), **5 kiểu
-hỗ trợ** (bảng cuối mục này) — tức 20 kiểu miền — và **68 kiểu** mà sơ đồ lớp H3 vẽ, gồm
-cả giao diện, thuật toán, bố trí, lưu trữ, service, ViewModel, control và hình học vẽ.
-Con số 68 là số kiểu của **cài đặt**, không phải số lớp thực thể, và không được dùng để
-trả lời dòng 2 của bảng chấm.
+Báo cáo dùng ba con số tách biệt nhau: 15 lớp thực thể (ba bảng dưới), 5 kiểu hỗ trợ
+(bảng cuối mục này), tức 20 kiểu miền, và 68 kiểu trong sơ đồ lớp H3 — gồm cả giao diện,
+thuật toán, bố trí, lưu trữ, service, ViewModel, control và hình học vẽ. Con số 68 là số
+kiểu của phần cài đặt, không phải số lớp thực thể, và không dùng để trả lời dòng 2 của
+bảng chấm.
 
 Năm lớp dễ bị coi là "không phải thực thể" — `GraphEdge`, `AlgorithmParameters`,
 `AlgorithmRun`, `GraphPath`, `DistanceLabel` — được giải thích ở đoạn "Vì sao đây là thực
@@ -243,13 +242,12 @@ thể" dưới mỗi bảng.
 **Ý nghĩa thuộc tính.**
 
 - `Graph.IsDirected` quyết định `Neighbours` trả một hay hai chiều, và là tiền điều kiện
-  của BR5. Không suy ra được từ dữ liệu cạnh, nên phải lưu tường minh.
-- `Vertex.AlgorithmicX/Y` là toạ độ **của bài toán**, bất biến sau khi nạp, chỉ dùng cho
-  heuristic Euclid. Toạ độ hiển thị nằm ở `LayoutResult`. Tách hai hệ là điều kiện để
-  đổi bố trí không đổi chi phí A\* (BR7 và UC7).
-- Ba mức cạnh thêm dần một thứ mỗi mức: định danh → trọng số → sức chứa. `GraphEdge`
-  không thừa: đó là kiểu mà `EdgeStateStep` dùng, vì tô sáng một cạnh không cần biết
-  trọng số.
+  của BR5. Giá trị này không suy ra được từ dữ liệu cạnh nên phải lưu tường minh.
+- `Vertex.AlgorithmicX/Y` là toạ độ của bài toán, không đổi sau khi nạp, chỉ dùng cho
+  heuristic Euclid. Toạ độ hiển thị nằm ở `LayoutResult`. Hai hệ toạ độ tách riêng là
+  điều kiện để đổi bố trí mà không đổi chi phí A\* (BR7 và UC7).
+- Ba mức cạnh thêm dần một thứ: định danh, rồi trọng số, rồi sức chứa. `GraphEdge` vẫn
+  cần, vì đó là kiểu mà `EdgeStateStep` dùng — tô sáng một cạnh không cần biết trọng số.
 
 ### Nhóm tham số và kết quả (5 lớp)
 
@@ -261,16 +259,16 @@ thể" dưới mỗi bảng.
 | 9 | `MaxFlowRun` | Kết quả luồng cực đại | `MaxFlow`, `Augmentations`, `Cut` | `: AlgorithmRun`, hợp thành 14, 15 |
 | 10 | `GraphPath` | Đường đi: dãy đỉnh + tổng chi phí | `Vertices`, `TotalCost`, `IsEmpty` | Kết tập `Vertex` |
 
-**Vì sao đây là thực thể, không phải DTO:**
+Ba lớp dưới đây là thực thể chứ không phải DTO:
 
-- `AlgorithmParameters` **có hành vi nghiệp vụ**: `ValidateFor` cài BR6 và BR5 — nó là
-  nơi duy nhất quyết định "bộ tham số này có hợp lệ cho thuật toán này không". Một DTO
+- `AlgorithmParameters` có hành vi nghiệp vụ: `ValidateFor` cài BR6 và BR5, và là nơi
+  duy nhất quyết định một bộ tham số có hợp lệ cho thuật toán hay không. Một DTO thì
   không ném ngoại lệ.
-- `AlgorithmRun` và hai lớp con **có vòng đời và đa hình**: nơi nhận chỉ cần kiểu cơ sở
-  là hiển thị được mọi kết quả (`Summary` là thuộc tính trừu tượng). Đây là chỗ thể hiện
-  nguyên lý thay thế được ở tầng kết quả (mục IV.2).
-- `GraphPath` **có bất biến**: tổng chi phí phải khớp dãy đỉnh, và `Empty` là phần tử
-  trung tính của phép "không có đường". Nó là khái niệm của miền, không phải túi dữ liệu.
+- `AlgorithmRun` và hai lớp con có vòng đời và được dùng qua đa hình: nơi nhận chỉ cần
+  kiểu cơ sở là hiển thị được mọi kết quả, vì `Summary` là thuộc tính trừu tượng. Đây là
+  chỗ nguyên lý thay thế được thể hiện ở tầng kết quả (mục IV.2).
+- `GraphPath` có bất biến: tổng chi phí phải khớp dãy đỉnh, và `Empty` là phần tử trung
+  tính cho trường hợp không có đường. Đó là khái niệm của miền, không phải túi dữ liệu.
 
 ### Nhóm thuật toán và luồng (5 lớp)
 
@@ -282,22 +280,19 @@ thể" dưới mỗi bảng.
 | 14 | `Augmentation` | Một đường tăng luồng | `VertexIds`, `Amount`, `TotalAfter` | — |
 | 15 | `MinimumCut` | Lát cắt cực tiểu | `SourceSide`, `SinkSide`, `Capacity` | — |
 
-**Vì sao đây là thực thể:**
-
-- `DistanceLabel` **có vòng đời rõ ràng**: sinh khi bắt đầu tìm kiếm, biến đổi liên tục
-  (`G` giảm khi tìm được đường tốt hơn), bị "chốt" một lần, rồi bị bỏ. Nó **không** thuộc
-  đồ thị đã nạp — đây là ranh giới giữa "trạng thái thực thi" (đối tượng của một lần
-  chạy) và "trạng thái trực quan" (`VisualizationState`, do `StepRecorder` sở hữu —
+- `DistanceLabel` có vòng đời rõ ràng: sinh ra khi bắt đầu tìm kiếm, thay đổi liên tục
+  (`G` giảm khi tìm được đường tốt hơn), được "chốt" một lần rồi bị bỏ. Nó không thuộc
+  đồ thị đã nạp, và đây là ranh giới giữa trạng thái thực thi (đối tượng của một lần
+  chạy) với trạng thái trực quan (`VisualizationState`, do `StepRecorder` sở hữu —
   mục III.2).
-- `ResidualNetwork` **có bất biến do hàm dựng thiết lập** (`From` kiểm BR5) và vòng đời
-  gắn với một lần chạy. Nó không phải ảnh chụp của đồ thị: nó có số cung gấp đôi và
-  mang đại lượng (sức chứa dư) mà đồ thị gốc không có.
-- `ResidualArc` là **đơn vị mà `FlowStateStep` hoàn tác** — không có nó thì không có
-  hoàn tác luồng. `Twin` mã hoá quan hệ xuôi↔ngược của cùng một cạnh gốc.
-- `Augmentation` và `MinimumCut` là **kết quả nghiệp vụ có ngữ nghĩa riêng**: một
-  `Augmentation` là một bước quyết định của thuật toán; một `MinimumCut` là câu trả lời
-  cho định lý max-flow min-cut, và hệ thống có ca kiểm thử khẳng định
-  `Capacity == MaxFlow`.
+- `ResidualNetwork` có bất biến do hàm dựng thiết lập (`From` kiểm BR5) và vòng đời gắn
+  với một lần chạy. Nó không phải ảnh chụp của đồ thị: số cung gấp đôi, và mỗi cung
+  mang đại lượng là sức chứa dư mà đồ thị gốc không có.
+- `ResidualArc` là đơn vị mà `FlowStateStep` hoàn tác; không có nó thì không có hoàn tác
+  luồng. `Twin` mã hoá quan hệ xuôi↔ngược của cùng một cạnh gốc.
+- `Augmentation` và `MinimumCut` có ngữ nghĩa nghiệp vụ riêng: `Augmentation` là một
+  bước quyết định của thuật toán, còn `MinimumCut` là câu trả lời cho định lý max-flow
+  min-cut. Hệ thống có ca kiểm thử khẳng định `Capacity == MaxFlow`.
 
 ### Năm kiểu hỗ trợ (không tính vào 15)
 
@@ -309,20 +304,20 @@ thể" dưới mỗi bảng.
 | `TimelineSnapshot` | Kiểu truyền dữ liệu bất biến giữa recorder và observer |
 | `AlgorithmKind` | Enum ba giá trị, chỉ dùng để kiểm tham số (BR6) và chọn cài đặt |
 
-`LayoutResult` không nằm trong năm kiểu này: theo sơ đồ lớp H3 nó thuộc gói **Layout**
+`LayoutResult` không nằm trong năm kiểu này: theo sơ đồ lớp H3 nó thuộc gói Layout
 (mục II.2), tức là một trong 48 kiểu cài đặt còn lại.
 
-Tổng: **15 lớp thực thể + 5 kiểu hỗ trợ = 20 kiểu miền**. 48 kiểu còn lại của cài đặt
-(giao diện, thuật toán, bố trí, repository, service, ViewModel, control và hình học vẽ)
-được vẽ đủ trong sơ đồ lớp ở Phần II; tiêu chí giữ lớp ở mục II.2.
+Vậy tổng cộng có 15 lớp thực thể + 5 kiểu hỗ trợ = 20 kiểu miền. 48 kiểu còn lại của phần
+cài đặt (giao diện, thuật toán, bố trí, repository, service, ViewModel, control và hình
+học vẽ) được vẽ đủ trong sơ đồ lớp ở Phần II; tiêu chí giữ lớp ở mục II.2.
 
 ## I.5. Mười hai quy tắc nghiệp vụ
 
-Mỗi quy tắc có **một chỗ cài đặt xác định** và **một ca kiểm thử** mang mã của nó
-(cổng 2 của `check_evidence.py` kiểm tự động điều này).
+Mỗi quy tắc có một chỗ cài đặt xác định và một ca kiểm thử mang mã của nó; cổng 2 của
+`check_evidence.py` kiểm tự động điều này.
 
-Nguyên tắc đặt chỗ kiểm: **hàm dựng chỉ giữ bất biến cục bộ; quy tắc phụ thuộc ngữ
-cảnh nằm ở nơi có đủ ngữ cảnh.**
+Nguyên tắc đặt chỗ kiểm: hàm dựng chỉ giữ bất biến cục bộ, còn quy tắc phụ thuộc ngữ
+cảnh nằm ở nơi có đủ ngữ cảnh.
 
 | Mã | Phát biểu | Nơi cài | Ngoại lệ | Ca kiểm thử |
 |---|---|---|---|---|
@@ -341,39 +336,39 @@ cảnh nằm ở nơi có đủ ngữ cảnh.**
 
 ### Bốn quy tắc cần giải thích thêm
 
-**BR3 và BR12 — bất biến của cạnh không phải bất biến của thuật toán.** Ban đầu nhóm để
-`WeightedEdge` từ chối trọng số âm. Nhưng cạnh âm là dữ liệu hợp lệ; chỉ Dijkstra và A\*
-không xử lý được (cả hai chốt đỉnh vĩnh viễn nên chỉ đúng khi trọng số không âm). Vì
-vậy BR3 thu về "trọng số phải hữu hạn", còn điều kiện không âm thành BR12, do chính
-thuật toán kiểm (`ShortestPathAlgorithmBase.EnsureNonNegativeWeights`) và nêu đích danh
-cạnh vi phạm. Nguyên tắc: **bất biến nằm ở lớp sở hữu đủ ngữ cảnh**, và ngữ cảnh "thuật
-toán nào" chỉ có ở lớp thuật toán.
+**BR3 và BR12 — bất biến của cạnh và bất biến của thuật toán.** Ban đầu nhóm để
+`WeightedEdge` từ chối trọng số âm. Quy tắc đó sai chỗ, vì cạnh âm là dữ liệu hợp lệ;
+chỉ Dijkstra và A\* không xử lý được (cả hai chốt đỉnh vĩnh viễn nên chỉ đúng khi trọng
+số không âm). BR3 vì vậy chỉ còn đòi "trọng số phải hữu hạn", còn điều kiện không âm
+chuyển thành BR12 do lớp thuật toán kiểm
+(`ShortestPathAlgorithmBase.EnsureNonNegativeWeights`), kèm thông điệp nêu đích danh
+cạnh vi phạm. Bất biến nằm ở lớp có đủ ngữ cảnh, và ngữ cảnh "thuật toán nào" chỉ có ở
+lớp thuật toán.
 
-**BR5 — một vị từ, hai biên.** Quy tắc kiểm ở hai nơi: `AlgorithmParameters.ValidateFor`
-(báo sớm, thông điệp thân thiện) và `ResidualNetwork.From` (biên tin cậy cấu trúc — gọi
-thẳng `From` vẫn không qua được). Cả hai gọi chung `ResidualNetwork.EnsureFlowCapable`,
-nên không thể lệch hành vi. Kiểm sớm cho thông điệp tốt; kiểm ở hàm dựng cho bất biến
-của kiểu.
+**BR5 — một vị từ, hai biên.** Quy tắc được kiểm ở hai nơi: `AlgorithmParameters.ValidateFor`
+(báo sớm, thông điệp thân thiện) và `ResidualNetwork.From` (biên tin cậy về cấu trúc —
+gọi thẳng `From` vẫn không qua được). Cả hai gọi chung
+`ResidualNetwork.EnsureFlowCapable`, nên hành vi không thể lệch nhau: chỗ đầu cho thông
+điệp tốt, chỗ sau giữ bất biến của kiểu.
 
-**BR7 — từ chối, không thay thế.** Hình học không thoả thì
-`EuclideanHeuristic.ValidateFor` ném ngoại lệ **trước khi** thuật toán ghi bước đầu
-tiên. Nhóm cố ý **không** tự rơi về `ZeroHeuristic`: làm vậy thì một lần chạy gắn nhãn
-"A\* + Euclid" thực chất chạy bằng `h = 0`, và kết luận "A\* cắt được đỉnh" thành sai
-mà không ai biết. Muốn dùng `h = 0` thì chọn tường minh. Ca kiểm thử
+**BR7 — từ chối, không thay thế.** Khi hình học không thoả,
+`EuclideanHeuristic.ValidateFor` ném ngoại lệ trước khi thuật toán ghi bước đầu tiên.
+Nhóm cố ý không tự rơi về `ZeroHeuristic`: nếu làm vậy, một lần chạy gắn nhãn "A\* +
+Euclid" thực chất chạy bằng `h = 0`, và kết luận "A\* cắt được đỉnh" sẽ thành sai mà
+không ai biết. Muốn dùng `h = 0` thì chọn tường minh. Ca kiểm thử
 `BR07_RejectionHappensBeforeAnyStepIsRecorded` khẳng định `recorder.Count == 0`.
 
 **BR2 — so sánh tham chiếu, không so sánh id.** `Graph.AddEdge` kiểm
-`ReferenceEquals(from, edge.From)` chứ không so `Id`: cạnh phải trỏ tới **chính đối
-tượng `Vertex` mà đồ thị đang sở hữu**. Lý do: `Neighbours` và
-`DistanceLabel.Predecessor` dựa vào định danh đối tượng, nên cạnh trỏ tới đỉnh "ngoài"
-sẽ làm đồ thị không còn cấu trúc kín. Ca kiểm thử `BR02_EdgeWithForeignVertexOfSameIdIsRejected`
-dựng đúng tình huống này.
+`ReferenceEquals(from, edge.From)` chứ không so `Id`: cạnh phải trỏ tới chính đối tượng
+`Vertex` mà đồ thị đang sở hữu. Lý do là `Neighbours` và `DistanceLabel.Predecessor` dựa
+vào định danh đối tượng; một cạnh trỏ tới đỉnh "ngoài" sẽ làm đồ thị mất tính đóng. Ca
+kiểm thử `BR02_EdgeWithForeignVertexOfSameIdIsRejected` dựng đúng tình huống này.
 
 ## I.6. Ranh giới giao diện và nghiệp vụ
 
-Ranh giới được **kiểm bằng máy**, không bằng lời khai: cổng 5 của
+Ranh giới này được kiểm bằng máy chứ không bằng lời khai: cổng 5 của
 `scripts/check_evidence.py` đọc mọi tệp `.cs` trong `GraphLab.Core` và báo lỗi nếu thấy
-`Avalonia`, `GraphLab.App` hoặc `CommunityToolkit.Mvvm`. Kết quả hiện tại: **0 vi phạm**.
+`Avalonia`, `GraphLab.App` hoặc `CommunityToolkit.Mvvm`. Kết quả hiện tại: 0 vi phạm.
 
 | Tầng | Thư mục | Biết gì | **Không** biết gì |
 |---|---|---|---|
@@ -394,7 +389,7 @@ MainWindow.OnRun
 ```
 
 Không có mũi tên nào từ `Core` quay lại `App`. Nhờ vậy `GraphLab.Tests` kiểm được toàn
-bộ logic mà không dựng giao diện: **116 ca kiểm thử chạy mà không khởi tạo Avalonia**.
-Chế độ dòng lệnh `--render` cũng đi đúng đường này (`GraphViewModel.Run` rồi
-`GraphCanvas.Render` ra PNG — chi tiết ở mục V.2), nên ảnh trong báo cáo là ảnh của
+bộ logic mà không dựng giao diện: 116 ca kiểm thử chạy mà không khởi tạo Avalonia. Chế
+độ dòng lệnh `--render` cũng đi đúng đường này (`GraphViewModel.Run` rồi
+`GraphCanvas.Render` ra PNG, chi tiết ở mục V.2), nên ảnh trong báo cáo là ảnh của
 chính chương trình.

@@ -1,20 +1,20 @@
 # Tóm tắt
 
-GraphLab là ứng dụng desktop trực quan hoá **từng bước chạy** của ba thuật toán trên
-đồ thị: Dijkstra, A\* và Ford–Fulkerson. Điểm khác biệt so với một công cụ vẽ đồ thị
-thông thường là mỗi thay đổi trạng thái trong lúc thuật toán chạy được ghi thành một
-đối tượng hoàn tác được, nên người dùng tua lui, tua tới và phát lại toàn bộ quá trình
-như một đoạn phim — và mỗi bước tự mô tả hành động của nó.
+GraphLab là ứng dụng desktop trực quan hoá từng bước chạy của ba thuật toán trên đồ
+thị: Dijkstra, A\* và Ford–Fulkerson. Khác với một công cụ vẽ đồ thị thông thường, mỗi
+thay đổi trạng thái trong lúc thuật toán chạy ở đây được ghi thành một đối tượng hoàn
+tác được, nên người dùng tua lui, tua tới và phát lại toàn bộ quá trình như một đoạn
+phim; mỗi bước cũng tự mô tả hành động của nó.
 
-Đồ án được xây dựng trên bốn mẫu thiết kế (Command, Observer, Strategy, Factory) và một
-kiến trúc bốn tầng trong đó tầng miền không tham chiếu giao diện. Ba thuật toán chia sẻ
-một mô hình đồ thị duy nhất: `GraphEdge → WeightedEdge → FlowEdge`, với Ford–Fulkerson
-dựng mạng thặng dư riêng cho mỗi lần chạy thay vì sửa đồ thị đã nạp.
+Đồ án dùng bốn mẫu thiết kế (Command, Observer, Strategy, Factory) và một kiến trúc bốn
+tầng trong đó tầng miền không tham chiếu giao diện. Ba thuật toán chia sẻ một mô hình đồ
+thị duy nhất, `GraphEdge → WeightedEdge → FlowEdge`; Ford–Fulkerson dựng mạng thặng dư
+riêng cho mỗi lần chạy thay vì sửa đồ thị đã nạp.
 
-Kết quả: **116 ca kiểm thử** (0 thất bại, chia 69/47 giữa hai thành viên), **12 quy tắc
-nghiệp vụ** mỗi quy tắc có ca kiểm thử riêng, sơ đồ lớp **68 kiểu** đồng bộ với mã theo
-ba chiều (kiểu, thành viên, hai đầu quan hệ), và một tệp thực thi duy nhất chạy được
-trên máy không cài .NET.
+Kết quả gồm 116 ca kiểm thử (0 thất bại, chia 69/47 giữa hai thành viên), 12 quy tắc
+nghiệp vụ có ca kiểm thử riêng, sơ đồ lớp 68 kiểu đồng bộ với mã theo ba chiều (kiểu,
+thành viên, hai đầu quan hệ), và một tệp thực thi duy nhất chạy được trên máy không cài
+.NET.
 
 {{PAGEBREAK}}
 
@@ -53,8 +53,9 @@ trên máy không cài .NET.
 # Phụ lục A — Đối chiếu 20 dòng yêu cầu
 
 Bảng dưới đây ánh xạ từng dòng của bảng chấm tới minh chứng trong báo cáo và mã nguồn.
-Cột **Mức** phân biệt ba tình trạng: *đầy đủ* (chứng minh ngay trong báo cáo),
-*một phần* (có cài đặt nhưng không trọn như văn bản đề bài), và ghi rõ lý do.
+Cột **Mức** phân biệt hai tình trạng: *đầy đủ* (chứng minh ngay trong báo cáo) và *một
+phần* (có cài đặt nhưng không trọn như văn bản đề bài); chỗ nào "một phần" thì ghi rõ lý
+do.
 
 | # | Yêu cầu | Minh chứng | Mức |
 |---|---|---|---|
@@ -76,12 +77,13 @@ Cột **Mức** phân biệt ba tình trạng: *đầy đủ* (chứng minh ngay
 | 16 | Phụ thuộc qua interface, mở rộng không sửa cũ | IV.4: bảng phụ thuộc; đổi định dạng = 1 dòng; 4 factory | Đầy đủ |
 | 17 | Đóng gói 1 tệp thực thi, chạy trên máy khác | V.1: `dist/GraphLab.App.exe` 47.5 MB, self-contained, chạy từ thư mục copy; cổng 6 | Đầy đủ |
 | 18 | Dữ liệu mẫu + ≥20 test case | V.3: 116 ca (69/47) lấy từ `.trx`; 11 bộ dữ liệu mỗi bộ một vai trò | Đầy đủ |
-| 19 | Ngoại lệ, cấu hình, Git ≥20 commit chia đều | V.4 ngoại lệ đầy đủ; cấu hình: **không cần** (lý do ở V.4); Git: 72 commit, `minhlol` 62 / Hùng 10 — cổng 7 đạt (Phụ lục D.3) | Đầy đủ |
+| 19 | Ngoại lệ, cấu hình, Git ≥20 commit chia đều | V.4 ngoại lệ đầy đủ; cấu hình: **không cần** (lý do ở V.4); Git: 76 commit, `minhlol` 66 / Hùng 10 — cổng 7 đạt (Phụ lục D.3) | Đầy đủ |
 | 20 | Báo cáo, README, kịch bản demo, Git, thuyết trình | Báo cáo + `docs/DEMO.md` + `docs/QA-BANK.md` (40 câu); Git: xem dòng 19 | Đầy đủ |
 
-**Về hai dòng 19–20.** Chúng từng bị đánh "một phần" khi lịch sử Git mới có 9 commit của
-Hùng; sau commit thứ 10 (`3d4611e`) chúng chuyển sang "đầy đủ". Chi tiết cách con số này
-đạt được — kể cả lần lịch sử bị chia hai tên hiển thị và việc gộp lại — ghi ở Phụ lục D.3.
+**Về hai dòng 19–20.** Hai dòng này từng bị đánh "một phần" khi lịch sử Git mới có 9
+commit của Hùng; sau commit thứ 10 (`3d4611e`) chúng chuyển sang "đầy đủ". Cách con số
+này đạt được, kể cả lần lịch sử bị chia hai tên hiển thị và việc gộp lại, được ghi ở
+Phụ lục D.3.
 
 {{PAGEBREAK}}
 

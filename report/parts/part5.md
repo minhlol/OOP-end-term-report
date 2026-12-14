@@ -50,14 +50,14 @@ OOP-end-term report/
 }
 ```
 
-Máy phát triển có **ba** SDK (8.0.416, 10.0.101, 10.0.404). Không ghim thì hai máy có
-thể build bằng SDK khác nhau, sinh `obj/` khác nhau, và lỗi "máy tôi chạy được" xuất
-hiện. `version` là **sàn**, không phải bản chính xác: `rollForward: latestPatch` chấp
-nhận mọi bản vá trong cùng dải `10.0.4xx` nhưng **không** nhảy sang 10.0.101 hay
-8.0.416 — hai dải đó khác feature band nên có thể khác hành vi biên dịch.
+Máy phát triển có ba SDK (8.0.416, 10.0.101, 10.0.404). Không ghim thì hai máy có thể
+build bằng SDK khác nhau, sinh `obj/` khác nhau và gặp lỗi "máy tôi chạy được". Giá trị
+`version` là sàn chứ không phải bản chính xác: `rollForward: latestPatch` chấp nhận mọi
+bản vá trong cùng dải `10.0.4xx` nhưng không nhảy sang 10.0.101 hay 8.0.416, vì hai dải
+đó khác feature band và có thể khác hành vi biên dịch.
 
-Chọn .NET 10 vì **.NET 8 đã hết hỗ trợ ngày 10/11/2026** — không phải lựa chọn thẩm mỹ.
-Avalonia 12.2.1 khai dependency cho cả `net8.0` và `net10.0`.
+Chọn .NET 10 vì .NET 8 đã hết hỗ trợ ngày 10/11/2026. Avalonia 12.2.1 khai dependency
+cho cả `net8.0` và `net10.0`.
 
 ### Đóng gói — một tệp chạy được
 
@@ -79,11 +79,11 @@ Ba tính chất đã kiểm:
 | **Không** có đường dẫn tuyệt đối | Cổng 6 quét `src/` tìm `C:\`, `D:\`, `/home/` — 0 kết quả |
 
 **Đường dẫn dữ liệu tương đối.** Chương trình tìm dữ liệu mẫu bằng cách đi ngược lên từ
-thư mục của tệp chạy tìm `data/graphs/` (hàm dựng `MainWindow` gọi bước này). Nếu không
-thấy, nó mở với đồ thị rỗng thay vì lỗi, nên chạy được từ bất kỳ thư mục nào.
+thư mục tệp chạy cho tới khi gặp `data/graphs/` (hàm dựng `MainWindow` gọi bước này).
+Không thấy thì nó mở với đồ thị rỗng thay vì báo lỗi, nên chạy được từ bất kỳ thư mục nào.
 
 `PublishSingleFile` gom `GraphLab.App.dll` cùng các native library của Avalonia vào một
-tệp; thiếu `IncludeNativeLibrariesForSelfExtract` thì phần native vẫn nằm rời và exe copy
+tệp. Thiếu `IncludeNativeLibrariesForSelfExtract` thì phần native vẫn nằm rời và exe copy
 một mình sẽ không chạy.
 
 ### Mười một bộ dữ liệu có vai trò kiểm chứng
@@ -102,10 +102,10 @@ một mình sẽ không chạy.
 | `disconnected.csv` | Tam giác, cặp rời, đỉnh cô lập | `A→F` → "không có đường đi"; `D→E = 1` |
 | `mesh-6x6.csv` | Lưới 6×6, 36 đỉnh 60 cạnh, `w = d` | A\* hợp lệ trên đồ thị lớn hơn: `00→05` Dijkstra chốt 16, A\* chốt 6; `00→55 = 1000` |
 
-Sáu bộ thêm sau (`directed-weighted` trở đi) mỗi bộ nhắm một nhánh mà năm bộ đầu chưa
-chạm tới: BR5 theo *từng cạnh*, BR12, cạnh song song/cạnh tự thân, BR7 *thiếu toạ độ*,
-đồ thị không liên thông, và một đồ thị đủ lớn để thử zoom/pan. Chúng cũng là dữ liệu để
-ca `AllSampleDatasetsLoad_ExceptTheDeliberatelyBrokenOne` quét qua.
+Sáu bộ thêm sau (`directed-weighted` trở đi) mỗi bộ nhắm vào một nhánh mà năm bộ đầu
+chưa chạm tới: BR5 theo từng cạnh, BR12, cạnh song song và cạnh tự thân, BR7 thiếu toạ
+độ, đồ thị không liên thông, và một đồ thị đủ lớn để thử zoom/pan. Chúng cũng là dữ liệu
+để ca `AllSampleDatasetsLoad_ExceptTheDeliberatelyBrokenOne` quét qua.
 
 ## V.2. Giao diện và hình ảnh
 
@@ -121,7 +121,7 @@ ca `AllSampleDatasetsLoad_ExceptTheDeliberatelyBrokenOne` quét qua.
 
 *Hình H8c — bước kết quả: đường `A → C → B → D → E` nối nét đứt, chi phí 11.*
 
-Ba ảnh H8a–H8c là **cùng một lần chạy** Dijkstra trên `small-weighted`, ba mốc thời gian
+Ba ảnh H8a–H8c là cùng một lần chạy Dijkstra trên `small-weighted`, ở ba mốc thời gian
 khác nhau của cùng một timeline.
 
 ![Hình H8d — Ford–Fulkerson trên flow-directed, luồng cực đại 23](../figures/ui-ford-fulkerson.png){width=80%}
@@ -140,13 +140,13 @@ khác số đỉnh chốt.*
 
 ![Hình H8g — cùng lưới, cùng cặp đỉnh, bố trí theo lực](../figures/ui-force-grid.png){width=80%}
 
-*Hình H8g — cùng lưới, cùng cặp đỉnh, nhưng bố trí **theo lực** (`force`): cạnh ngắn và
-đều, cấu trúc lưới đọc ra được. Kết quả thuật toán không đổi — bố trí chỉ là cách nhìn.*
+*Hình H8g — cùng lưới, cùng cặp đỉnh, bố trí theo lực (`force`): các cạnh ngắn và đều
+hơn, cấu trúc lưới dễ đọc. Kết quả thuật toán không đổi.*
 
-**Ba chiến lược bố trí.** Bố trí ảnh hưởng tới *cách đọc* hình, không ảnh hưởng kết quả
-thuật toán. Hai thước đo lấy từ lý thuyết graph drawing: **số giao cắt** (crossing
-number) và **độ dài cạnh trung bình** — cả hai tính được bằng số thuần trên
-`LayoutResult`, nên `LayoutQualityTests` kiểm được:
+**Ba chiến lược bố trí.** Bố trí ảnh hưởng tới cách đọc hình chứ không ảnh hưởng kết quả
+thuật toán. Hai thước đo được dùng lấy từ lý thuyết graph drawing: số giao cắt (crossing
+number) và độ dài cạnh trung bình. Cả hai tính được bằng số thuần trên `LayoutResult`,
+nên `LayoutQualityTests` kiểm được:
 
 | Bố trí | Cách đặt | Dùng khi |
 |---|---|---|
@@ -154,14 +154,14 @@ number) và **độ dài cạnh trung bình** — cả hai tính được bằng
 | `layered` | mỗi mức BFS một hàng, trong hàng xếp theo **trọng tâm** của hàng trên | đồ thị có hướng, thấy được quan hệ “trên → dưới” |
 | `force` | lực đẩy giữa mọi cặp đỉnh, lực hút dọc mỗi cạnh (Fruchterman–Reingold, tất định) | đồ thị không có toạ độ; cấu trúc tự bộc lộ |
 
-Đo trên `grid-consistent` (20 đỉnh, 31 cạnh): thứ tự quanh vòng **theo id** cho **50**
-giao cắt, thứ tự theo lượt duyệt sâu còn **17**, độ dài cạnh trung bình giảm từ 0,381
-xuống 0,333; trên `flow-directed` (10 cạnh) 7 còn **0**. Duyệt **rộng** thay vì duyệt sâu
-cho **97** giao cắt — tệ hơn cả thứ tự id, nên thử nghiệm đó bị loại. Bố trí lực khởi
-đầu trên vòng tròn theo thứ tự id, chạy 120 vòng lặp, biên độ giảm dần, rồi co mỗi trục
-về `[0,06; 0,94]` — không có yếu tố ngẫu nhiên nên cùng đồ thị cho cùng kết quả từng bit.
+Đo trên `grid-consistent` (20 đỉnh, 31 cạnh): thứ tự quanh vòng theo id cho 50 giao cắt,
+thứ tự theo lượt duyệt sâu còn 17, độ dài cạnh trung bình giảm từ 0,381 xuống 0,333.
+Trên `flow-directed` (10 cạnh), con số tương ứng là 7 và 0. Duyệt rộng thay vì duyệt sâu
+cho 97 giao cắt, tệ hơn cả thứ tự id, nên thử nghiệm đó bị loại. Bố trí lực khởi đầu
+trên vòng tròn theo thứ tự id, chạy 120 vòng lặp, biên độ giảm dần, rồi co mỗi trục về
+`[0,06; 0,94]`; không có yếu tố ngẫu nhiên nên cùng đồ thị cho cùng kết quả từng bit.
 
-**Ảnh sinh bằng lệnh, không chụp màn hình.** Điểm vào `Program` có nhánh:
+**Ảnh sinh bằng lệnh, không chụp màn hình.** Điểm vào `Program` có nhánh sau:
 
 ```powershell
 GraphLab.App.exe --render out.png small-weighted.csv `
@@ -180,53 +180,53 @@ GraphLab.App.exe --render out.png grid-consistent.csv `
   astar 1 00 04 1 force --scale 2                           # H8g
 ```
 
-Nhánh này gọi **đúng** `GraphViewModel.Run()` rồi `GraphCanvas.Render()` vào một
-`RenderTargetBitmap` — không có đường tắt riêng cho báo cáo, nên ảnh trong báo cáo luôn
-khớp chương trình đang nộp, và sinh lại được sau mỗi lần sửa mã. Tham số phân đoạn được
-đọc theo **invariant culture** (dấu `.`); nếu đọc theo culture hiện tại thì trên máy đặt
-dấu `,` giá trị `0.5` bị hiểu thành `5` rồi kẹp về khung cuối (lỗi này ghi ở V.5).
+Nhánh này gọi đúng `GraphViewModel.Run()` rồi `GraphCanvas.Render()` vào một
+`RenderTargetBitmap`, không có đường tắt riêng cho báo cáo, nên ảnh trong báo cáo luôn
+khớp chương trình đang nộp và sinh lại được sau mỗi lần sửa mã. Tham số phân đoạn được
+đọc theo invariant culture (dấu `.`); nếu đọc theo culture hiện tại thì trên máy đặt dấu
+`,` giá trị `0.5` bị hiểu thành `5` rồi kẹp về khung cuối (lỗi này ghi ở V.5).
 
-**Độ phân giải in.** Ảnh 900×600 đem in ở bề rộng trang A4 thì nét chữ mảnh bị giãn
-ra và mờ. Tham số `--scale 2` vẽ cùng khung nhìn đó ở 1800×1200: khung vẽ được đo và xếp
-ở kích thước cũ rồi vẽ qua phép co giãn, nên phép tính bố trí, cỡ chữ theo điểm ảnh và
-vùng nhìn **không đổi** — chỉ số điểm ảnh tăng gấp đôi. Cùng một dòng lệnh không có
-`--scale` cho ra ảnh 900×600; thêm ảnh 1× và ảnh 2× thu nhỏ lại thì lệch trung bình dưới
+**Độ phân giải in.** Ảnh 900×600 đem in ở bề rộng trang A4 thì nét chữ mảnh bị giãn và
+mờ. Tham số `--scale 2` vẽ cùng khung nhìn đó ở 1800×1200: khung vẽ được đo và xếp ở
+kích thước cũ rồi vẽ qua phép co giãn, nên phép tính bố trí, cỡ chữ theo điểm ảnh và
+vùng nhìn không đổi — chỉ số điểm ảnh tăng gấp đôi. Cùng một dòng lệnh không có `--scale`
+cho ra ảnh 900×600; đem hai ảnh 1× và 2× thu nhỏ về cùng cỡ thì lệch trung bình dưới
 1,3/255 mỗi kênh màu, tức hai ảnh là cùng một hình. Sơ đồ PlantUML dùng chung bảng màu
-trong `diagrams/graphlab-style.iuml` và vẽ ở `-Sdpi=200` (riêng sơ đồ lớp vốn đã
-8 400×2 800 điểm ảnh nên giữ dpi 100). Cả 7 sơ đồ lẫn 7 ảnh giao diện sinh lại bằng
+trong `diagrams/graphlab-style.iuml` và vẽ ở `-Sdpi=200`; riêng sơ đồ lớp vốn đã
+8 400×2 800 điểm ảnh nên giữ dpi 100. Cả 7 sơ đồ lẫn 7 ảnh giao diện sinh lại bằng
 `scripts/render-figures.ps1`.
 
 Còn một nhánh `--render-window <out.png> [rộng] [cao] [số_bước] [play] [thuật_toán]` vẽ
-**cả cửa sổ**: cửa sổ được tạo ngoài màn hình, cho hiện một lần để Fluent dựng xong mẫu
-điều khiển, chụp `window.Content` vào `RenderTargetBitmap` rồi đóng lại. Hai tham số cuối
-dùng để soát hai đường hay hỏng: `play` bấm thật nút **Phát** rồi để đồng hồ chạy vài
-nhịp; `astar` chọn sẵn thuật toán đó để xem ô heuristic có hiện ra không.
+cả cửa sổ: cửa sổ được tạo ngoài màn hình, cho hiện một lần để Fluent dựng xong mẫu điều
+khiển, chụp `window.Content` vào `RenderTargetBitmap` rồi đóng lại. Hai tham số cuối
+dùng để soát hai đường hay hỏng: `play` bấm thật nút Phát rồi để đồng hồ chạy vài nhịp;
+`astar` chọn sẵn thuật toán đó để xem ô heuristic có hiện ra không.
 
-Giao diện chính xếp theo ba dải ngang. Trên cùng là menu Tệp/Trợ giúp, rồi **thanh thiết
-lập** có nhãn trên từng ô: nhóm *bài toán* (thuật toán, heuristic, nguồn, đích), nhóm
-*cách nhìn* (bố trí), và nút **Chạy**. Ô **Heuristic** chỉ hiện khi thuật toán là A\*
+Giao diện chính xếp theo ba dải ngang. Trên cùng là menu Tệp/Trợ giúp, rồi thanh thiết
+lập có nhãn trên từng ô: nhóm bài toán (thuật toán, heuristic, nguồn, đích), nhóm cách
+nhìn (bố trí) và nút Chạy. Ô Heuristic chỉ hiện khi thuật toán là A\*
 (`GraphViewModel.ShowHeuristic`), vì `AlgorithmFactory` bỏ qua tham số này với Dijkstra và
-Ford–Fulkerson. Giữa là **khung vẽ** cùng **thanh vận chuyển** ngay dưới (◀ Bước trước,
-Bước sau ▶, Phát, thanh tua, chỉ số bước `i/n`, **Vừa khung**); bên phải là panel **Kết
-quả** (số đo lớn ở trên, tóm tắt bước đang xem ở dưới). Dưới cùng là thanh trạng thái,
-xuống tối đa hai dòng cho thông điệp lỗi dài.
+Ford–Fulkerson. Giữa là khung vẽ cùng thanh vận chuyển ngay bên dưới (◀ Bước trước, Bước
+sau ▶, Phát, thanh tua, chỉ số bước `i/n`, Vừa khung); bên phải là panel Kết quả (số đo
+lớn ở trên, tóm tắt bước đang xem ở dưới). Dưới cùng là thanh trạng thái, xuống tối đa
+hai dòng cho thông điệp lỗi dài.
 
-Nút **Phát** đổi chữ thành **Tạm dừng** khi đang phát (`GraphViewModel.PlayLabel`), và
-ba nút bước cùng thanh tua tự tắt theo trạng thái timeline (`CanPlay`, `CanStepBack`,
-`CanStepForward`) nên không bấm được vào thứ không có tác dụng. Mọi lần **Chạy**, mở đồ
-thị hay kéo thanh tua đều dừng đồng hồ phát lại trước, để nó không phát tiếp lần chạy mới
-hay kéo ngược thao tác người dùng. Lỗi nạp/lưu hiện ở **cả** thanh trạng thái lẫn panel
-kết quả, vì panel là chỗ người dùng đang nhìn. Cửa sổ có `MinWidth`/`MinHeight` để thanh
+Nút Phát đổi chữ thành Tạm dừng khi đang phát (`GraphViewModel.PlayLabel`), và ba nút
+bước cùng thanh tua tự tắt theo trạng thái timeline (`CanPlay`, `CanStepBack`,
+`CanStepForward`) nên không bấm được vào thứ không có tác dụng. Mọi lần Chạy, mở đồ thị
+hay kéo thanh tua đều dừng đồng hồ phát lại trước, để nó không phát tiếp lần chạy mới
+hoặc kéo ngược thao tác người dùng. Lỗi nạp/lưu hiện ở cả thanh trạng thái lẫn panel kết
+quả, vì panel là chỗ người dùng đang nhìn. Cửa sổ có `MinWidth`/`MinHeight` để thanh
 thiết lập không bị cắt; panel kết quả cuộn được khi tóm tắt dài.
 
 Phím tắt: `Ctrl+O` mở, `Ctrl+S` lưu, `Ctrl+0` vừa khung, `Space` phát/tạm dừng, `←`/`→`
-lùi/tiến một bước, `+`/`-` phóng, `Ctrl`+mũi tên di chuyển khung. Các phím này nhường
-cho ô chọn, thanh tua và nút đang có tiêu điểm — ở đó chúng đã có nghĩa riêng; **Chạy** là
-nút mặc định nên `Enter` chạy được. Mỗi ô chọn và khung vẽ có tên trợ năng (AutomationProperties)
-để trình đọc màn hình gọi đúng tên.
+lùi/tiến một bước, `+`/`-` phóng, `Ctrl`+mũi tên di chuyển khung. Các phím này nhường cho
+ô chọn, thanh tua và nút đang có tiêu điểm, vì ở đó chúng đã có nghĩa riêng; Chạy là nút
+mặc định nên `Enter` chạy được. Mỗi ô chọn và khung vẽ có tên trợ năng
+(AutomationProperties) để trình đọc màn hình gọi đúng tên.
 
-**Bốn việc phần vẽ phải làm đúng** (mỗi việc có ca kiểm thử trong
-`RenderingGeometryTests`, vì chúng là phép tính thuần, không cần giao diện):
+**Bốn việc phần vẽ phải làm đúng.** Mỗi việc có ca kiểm thử trong
+`RenderingGeometryTests`, vì chúng là phép tính thuần và không cần giao diện:
 
 | Việc | Cách làm |
 |---|---|
@@ -237,8 +237,8 @@ nút mặc định nên `Enter` chạy được. Mỗi ô chọn và khung vẽ 
 
 **Zoom và pan** nằm trong `ViewportTransform` (tầng miền, kiểm bằng số): cuộn chuột phóng
 quanh vị trí con trỏ nên điểm đang xem không trôi, kéo chuột để di chuyển, nháy đúp hoặc
-bấm **Vừa khung** để trở lại. Chỉ **vị trí** đi qua phép đổi hệ toạ độ; cỡ chữ, bán kính
-đỉnh và độ cong cạnh là hằng số pixel — nhờ vậy phóng to không làm nhãn phình ra.
+bấm Vừa khung để trở lại. Chỉ vị trí đi qua phép đổi hệ toạ độ; cỡ chữ, bán kính đỉnh và
+độ cong cạnh là hằng số pixel, nhờ vậy phóng to không làm nhãn phình ra.
 
 ## V.3. Kiểm thử
 
@@ -249,11 +249,11 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 # Passed! - Failed: 0, Passed: 116, Skipped: 0, Total: 116
 ```
 
-Cổng 3 của `check_evidence.py` đọc **tệp `.trx`** (không đếm `[Fact]` trong mã) và lấy
-thuộc tính `Owner` từ mỗi ca. Lý do: một `[Theory]` có 4 dòng `InlineData` là **4 ca thực
-thi**, và đếm `[Fact]` sẽ báo sai.
+Cổng 3 của `check_evidence.py` đọc tệp `.trx` (không đếm `[Fact]` trong mã) và lấy thuộc
+tính `Owner` từ mỗi ca. Lý do là một `[Theory]` có 4 dòng `InlineData` là 4 ca thực thi,
+nên đếm `[Fact]` sẽ báo sai.
 
-Kết quả hiện tại: **116 ca, 0 thất bại — Minh 69, Hùng 47.**
+Kết quả hiện tại: 116 ca, 0 thất bại — Minh 69, Hùng 47.
 
 ### Phân bố theo mô-đun
 
@@ -263,7 +263,7 @@ Kết quả hiện tại: **116 ca, 0 thất bại — Minh 69, Hùng 47.**
 | **Hùng** | `LayoutTests` (11), `FordFulkersonTests` (9), `DijkstraTests` (7), `AStarTests` (7), `RenderingGeometryTests` (5), `AlgorithmFactoryTests` (4), `GraphServiceTests` (4) | **47** |
 | Hùng — nhánh `demo/grid-layout` | `GridLayoutTests` (4) | **+4 → 120** |
 
-Con số trên là **116 ca trên `master`**; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
+Con số trên là 116 ca trên `master`; bốn ca `GridLayoutTests` chỉ tồn tại trên nhánh
 `demo/grid-layout`, nên tổng khi áp patch là 120. Cả hai con số đều lấy từ `.trx`.
 
 Hai người đều vượt mục tiêu 14 ca/người.
@@ -295,7 +295,7 @@ Hai người đều vượt mục tiêu 14 ca/người.
 | "Bố trí này đẹp hơn bố trí kia" | không kiểm bằng mắt: `LayoutQualityTests` đếm **số giao cắt** và **độ dài cạnh trung bình** của `LayoutResult` rồi so hai cách xếp (xem V.2) |
 
 **Điều bộ kiểm thử không chứng minh:** rằng các ca kiểm thử có ý nghĩa. Nhóm giới hạn rủi
-ro này bằng cách mỗi ca phải kiểm một **giá trị cụ thể** (11, 23, 400, dòng 5) chứ không
+ro này bằng cách mỗi ca phải kiểm một giá trị cụ thể (11, 23, 400, dòng 5) chứ không
 chỉ kiểm "không ném ngoại lệ".
 
 ## V.4. Xử lý ngoại lệ và cấu hình
@@ -309,7 +309,7 @@ chỉ kiểm "không ném ngoại lệ".
 | `GraphFormatException` | Tệp không tồn tại, sai cú pháp JSON, thiếu header CSV | `MainWindow.OnOpen` |
 
 `ValidationException` mang theo `IReadOnlyList<ValidationIssue>`; mỗi issue có `Message`
-và `Line` (nullable). Nhờ vậy tầng giao diện hiển thị được **nhiều** lỗi cùng lúc với số
+và `Line` (nullable). Nhờ vậy tầng giao diện hiển thị được nhiều lỗi cùng lúc kèm số
 dòng, thay vì chỉ lỗi đầu tiên.
 
 ### Chiến lược bắt ngoại lệ
@@ -321,12 +321,12 @@ dòng, thay vì chỉ lỗi đầu tiên.
 | `GraphViewModel.Run` | Bắt `GraphLabException` và `ArgumentException`, đặt `StatusText` **và** `ResultViewModel.ShowError` | Đây là biên giữa nghiệp vụ và giao diện — lý do hiện ở cả thanh trạng thái (tối đa 2 dòng, có tooltip) lẫn panel kết quả, chỗ người dùng đang nhìn |
 | `MainWindow` | Bắt `Exception` cho I/O, hiện thông điệp | Lỗi hệ điều hành (quyền ghi) không phải lỗi nghiệp vụ |
 
-**Không có `catch` rỗng nào trong mã nguồn.** Kiểm bằng cách đọc: 8 khối `catch`, tất cả
-đều hoặc đặt `StatusText`, hoặc chuyển thành kiểu ngoại lệ khác có thông điệp.
+Không có khối `catch` rỗng nào trong mã nguồn. Kiểm bằng cách đọc: có 8 khối `catch`, tất
+cả đều hoặc đặt `StatusText`, hoặc chuyển thành kiểu ngoại lệ khác có thông điệp.
 
 ### Cấu hình
 
-Dự án **không** có tệp cấu hình bên ngoài. Lý do và hệ quả:
+Dự án không có tệp cấu hình bên ngoài. Lý do và hệ quả:
 
 | Thứ thường nằm trong config | Ở dự án này |
 |---|---|
@@ -335,20 +335,23 @@ Dự án **không** có tệp cấu hình bên ngoài. Lý do và hệ quả:
 | Tham số thuật toán | Người dùng chọn trên giao diện, không phải hằng số trong file |
 | Nhịp phát lại | Hằng số 350 ms trong `PlaybackController` — đổi thì sửa một chỗ |
 
-Đây là quyết định có chủ ý, không phải thiếu sót. Thêm `appsettings.json` cho bốn giá
-trị không ai đổi sẽ tạo thêm một bề mặt lỗi (tệp thiếu, JSON sai) mà không giải quyết
-vấn đề nào. Điều dòng 19 thực sự cần là **"không gán cứng đường dẫn"** — và điều đó được
-kiểm bằng cổng 6. Cấu hình dùng để tách thứ thay đổi theo môi trường; ở đây chỉ có một
-thứ như vậy là đường dẫn dữ liệu, và nó đã được tính tương đối.
+Việc không có tệp cấu hình là quyết định có chủ ý. Bốn giá trị trên đều không thay đổi
+theo môi trường, nên thêm `appsettings.json` chỉ tạo thêm một chỗ có thể lỗi (tệp thiếu,
+JSON sai) mà không giải quyết vấn đề gì. Yêu cầu của dòng 19 là không gán cứng đường dẫn,
+và điều đó được kiểm bằng cổng 6. Cấu hình sinh ra để tách những gì thay đổi theo môi
+trường; ở dự án này chỉ có đường dẫn dữ liệu như vậy, và nó được tính tương đối từ vị trí
+tệp chạy.
 
 ## V.5. Quản lý mã nguồn
 
 ### Quy ước
 
-- Nhánh chính `master`; nhánh tính năng `feature/<việc>` khi một việc kéo dài nhiều ngày,
-  hợp nhất bằng `--no-ff`. Trong đợt này phần lớn commit là một tệp báo cáo độc lập nên
-  đi thẳng `master`; chỉ nhánh mở rộng `demo/grid-layout` được giữ riêng làm bằng chứng.
-- Thông điệp: `type(scope): mô tả` — `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
+- Nhánh chính là `master`; nhánh tính năng `feature/<việc>` dùng khi một việc kéo dài
+  nhiều ngày và hợp nhất bằng `--no-ff`. Trong đợt này phần lớn commit chỉ là một tệp báo
+  cáo độc lập nên đi thẳng `master`; nhánh mở rộng `demo/grid-layout` được giữ riêng làm
+  bằng chứng.
+- Thông điệp commit theo dạng `type(scope): mô tả`, với `feat`, `fix`, `docs`, `test`,
+  `refactor`, `chore`.
 - Trước khi commit: `dotnet build` xanh và `dotnet test` xanh.
 
 ### Chín lỗi thật đã sửa (có ca kiểm thử hồi quy)
@@ -365,18 +368,18 @@ thứ như vậy là đường dẫn dữ liệu, và nó đã được tính t�
 | Nút **Phát** vẫn ghi "Phát" khi đang phát | Người dùng không biết bấm lần nữa là tạm dừng | `Content` viết cứng trong `.axaml`, không bind theo `IsPlaying` | `PlayLabel_FollowsIsPlaying_AndRunStopsPlayback` |
 | Timeline rỗng mà **Phát** / **Bước sau** vẫn bấm được | Bấm xong không có gì xảy ra; `TogglePlay` bật cờ lên rồi đồng hồ tắt ngay ở nhịp đầu | không bind `IsEnabled`, và `TogglePlay` không chặn khi Recorder chưa có bước nào | `TogglePlay_WithoutSteps_LeavesIsPlayingFalse`, `StepButtons_AreDisabledAtTimelineEnds` |
 
-Mỗi lỗi đều có ca kiểm thử **sẽ đỏ nếu lỗi quay lại**. Riêng lỗi `--render` không có ca
-tự động: nó nằm ở nhánh dòng lệnh của tầng trình bày, nơi bộ kiểm thử cố ý không chạm tới.
+Mỗi lỗi đều có ca kiểm thử sẽ đỏ nếu lỗi quay lại. Riêng lỗi `--render` không có ca tự
+động: nó nằm ở nhánh dòng lệnh của tầng trình bày, nơi bộ kiểm thử cố ý không chạm tới.
 
-Ba lỗi giao diện nữa chỉ kiểm được bằng mắt (chúng nằm ở `.axaml` và ở hàm dựng cửa sổ).
-Một, hệ điều hành ở chế độ Tối làm Fluent đổi màu chữ thành trắng trên nền sáng viết cứng;
-vá bằng cách ghim biến thể **Sáng**. Hai, `dotnet run` không thấy dữ liệu mẫu vì chỉ tìm
-cạnh tệp chạy; vá bằng cách tìm ngược lên gốc repo. Ba, khi bấm **Phát** thì số bước nhảy
-nhưng thanh tua đứng im (cửa sổ chỉ nghe `TotalSteps` để đồng bộ thanh tua, còn lúc phát
-chỉ `CurrentIndex` đổi), và hết bước thì `TogglePlay` thấy đã ở cuối nên tua về 0 rồi bật
-lại cờ đang phát; vá bằng cách nghe cả `CurrentIndex` và sửa điều kiện dừng. Cả ba được
-soát bằng ảnh `--render-window out.png 1100 680 2 play` (ảnh cho `12/18` với thanh tua
-đúng vị trí).
+Ba lỗi giao diện nữa chỉ kiểm được bằng mắt, vì chúng nằm ở `.axaml` và ở hàm dựng cửa
+sổ. Thứ nhất, hệ điều hành ở chế độ Tối làm Fluent đổi màu chữ thành trắng trên nền sáng
+viết cứng; cách vá là ghim biến thể Sáng. Thứ hai, `dotnet run` không thấy dữ liệu mẫu vì
+chỉ tìm cạnh tệp chạy; cách vá là tìm ngược lên gốc repo. Thứ ba, khi bấm Phát thì số bước
+nhảy nhưng thanh tua đứng im (cửa sổ chỉ nghe `TotalSteps` để đồng bộ thanh tua, còn lúc
+phát chỉ `CurrentIndex` đổi), và hết bước thì `TogglePlay` thấy đã ở cuối nên tua về 0 rồi
+bật lại cờ đang phát; cách vá là nghe cả `CurrentIndex` và sửa điều kiện dừng. Cả ba được
+soát bằng ảnh `--render-window out.png 1100 680 2 play`, ảnh cho `12/18` với thanh tua
+đúng vị trí.
 
 ### Phân công theo mô-đun
 
@@ -387,8 +390,8 @@ soát bằng ảnh `--render-window out.png 1100 680 2 play` (ảnh cho `12/18` 
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
-Trên `master`, tính đến commit sửa lỗi thanh tua (`60a34b4`), lịch sử có **68 commit** (không
-tính merge): `minhlol` 58 và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Phụ lục D.3).
+Trên `master` tại HEAD (`21018f2`), lịch sử có 76 commit (không tính merge): `minhlol` 66
+và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Phụ lục D.3).
 
 ## V.6. Kết luận và hạn chế
 
@@ -404,26 +407,26 @@ tính merge): `minhlol` 58 và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Ph�
 
 ### Hạn chế đã biết
 
-1. **Chưa có thuật toán nào chạy được với cạnh âm.** Cạnh âm là dữ liệu hợp lệ (BR3),
-   nhưng cả hai thuật toán tìm đường đều chốt đỉnh vĩnh viễn, nên BR12 **từ chối** thay vì
-   trả lời sai (lý do ở I.5). Thêm một thuật toán xử lý được cạnh âm là việc tương lai.
+1. **Chưa có thuật toán nào xử lý được cạnh âm.** Cạnh âm là dữ liệu hợp lệ (BR3), nhưng
+   cả hai thuật toán tìm đường đều chốt đỉnh vĩnh viễn, nên BR12 từ chối thay vì trả lời
+   sai (lý do ở I.5). Thêm một thuật toán như vậy là việc của tương lai.
 2. **Id cạnh do `Graph` cấp, không do tệp quyết định.** Cạnh song song đã biểu diễn được:
    `Graph.NextEdgeId` cấp `A->B`, rồi `A->B#2`, `A->B#3`… Nhưng id đó là **sinh tự động**,
    nên id đỉnh vẫn bị cấm chứa `->` và `,`, và một id cạnh sửa tay trong tệp sẽ không được
    giữ nguyên qua vòng đọc–ghi; muốn id tường minh thì phải đổi định dạng dữ liệu.
-3. **A\* chỉ tối ưu khi BR7 thoả.** Hình học không nhất quán thì hệ thống **từ chối** chứ
+3. **A\* chỉ tối ưu khi BR7 thoả.** Hình học không nhất quán thì hệ thống từ chối chứ
    không tự thay bằng `h = 0`; nếu người dùng chọn tường minh `ZeroHeuristic` thì A\* suy
-   biến thành Dijkstra và **không** cắt được đỉnh.
+   biến thành Dijkstra và không cắt được đỉnh.
 4. **Không có đồ thị động.** Thêm/xoá đỉnh khi đang chạy sẽ buộc mỗi bước phải mô tả cả
    thay đổi cấu trúc, không chỉ thay đổi trạng thái — thay đổi bản chất timeline.
 5. **Lỗi `Undo()` không tự báo.** Nếu một bước hoàn tác sai, chương trình chỉ tua sai chứ
    không ném ngoại lệ. `FlowStateStep` có kiểm trạng thái trước/sau nên bắt được trường
    hợp lệch, nhưng các bước chỉ đổi hiển thị thì không. Đây là giá phải trả của thiết kế
    "timeline là bản ghi".
-6. **Số commit theo người.** Cổng 7 cần ≥10 commit mỗi người. Tại mốc `60a34b4` lịch sử
-   có `minhlol` 58 và `Đoàn Việt Hùng` 10 — cổng 7 đạt. Điều kiện thật là mỗi người ≥ 10
-   commit **dưới một tên duy nhất**, nên trước đó nhóm đã gộp hai tên hiển thị của Minh về
-   một (Phụ lục D.3).
+6. **Số commit theo người.** Cổng 7 cần ≥10 commit mỗi người. Tại HEAD `21018f2`, lịch sử
+   có `minhlol` 66 và `Đoàn Việt Hùng` 10 — cổng 7 đạt. Điều kiện thật là mỗi người ≥ 10
+   commit dưới một tên duy nhất, nên trước đó nhóm đã gộp hai tên hiển thị của Minh về một
+   (Phụ lục D.3).
 
 ### Hướng phát triển
 
