@@ -1,16 +1,3 @@
-diff --git a/src/GraphLab.App/ViewModels/GraphViewModel.cs b/src/GraphLab.App/ViewModels/GraphViewModel.cs
-index 0fd41a2..a0bc52b 100644
---- a/src/GraphLab.App/ViewModels/GraphViewModel.cs
-+++ b/src/GraphLab.App/ViewModels/GraphViewModel.cs
-@@ -56,7 +56,7 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
- 
-     public IReadOnlyList<string> AlgorithmIds => AlgorithmFactory.SupportedIds;
- 
--    public IReadOnlyList<string> LayoutIds { get; } = new[] { "radial", "layered" };
-+    public IReadOnlyList<string> LayoutIds { get; } = LayoutFactory.SupportedIds;
- 
-     public IReadOnlyList<string> HeuristicIds => HeuristicFactory.SupportedIds;
- 
 diff --git a/src/GraphLab.Core/Layout/GridLayout.cs b/src/GraphLab.Core/Layout/GridLayout.cs
 new file mode 100644
 index 0000000..ef0d30c
@@ -60,20 +47,26 @@ index 0000000..ef0d30c
 +    }
 +}
 diff --git a/src/GraphLab.Core/Layout/LayoutFactory.cs b/src/GraphLab.Core/Layout/LayoutFactory.cs
-index a3ca794..0f59181 100644
+index 501a07d..510dd90 100644
 --- a/src/GraphLab.Core/Layout/LayoutFactory.cs
 +++ b/src/GraphLab.Core/Layout/LayoutFactory.cs
-@@ -8,6 +8,11 @@ public static class LayoutFactory
-     public static ILayoutStrategy Create(string? id) => (id ?? "radial").ToLowerInvariant() switch
+@@ -1,4 +1,4 @@
+-using System;
++﻿using System;
+ using System.Collections.Generic;
+ 
+ namespace GraphLab.Core.Layout;
+@@ -14,9 +14,10 @@ public static class LayoutFactory
      {
          "layered" => new LayeredLayout(),
+         "force" => new ForceDirectedLayout(),
 +        "grid" => new GridLayout(),
          _ => new RadialLayout(),
      };
-+
-+    /// <summary>Danh sách cho combo box: thêm bố trí mới chỉ phải sửa hai chỗ trong tệp này.</summary>
-+    public static System.Collections.Generic.IReadOnlyList<string> SupportedIds { get; } =
-+        new[] { "radial", "layered", "grid" };
+ 
+     public static IReadOnlyList<string> SupportedIds { get; } =
+-        new[] { "radial", "layered", "force" };
++        new[] { "radial", "layered", "force", "grid" };
  }
 diff --git a/tests/GraphLab.Tests/Layout/GridLayoutTests.cs b/tests/GraphLab.Tests/Layout/GridLayoutTests.cs
 new file mode 100644

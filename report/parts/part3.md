@@ -169,20 +169,24 @@ Muốn thêm Bellman–Ford: viết `BellmanFordAlgorithm : IGraphAlgorithm` (ho
 
 ### Phép đo 2 — thêm một bố trí (đã làm thật)
 
-Nhóm đã thực hiện phép đo này chứ không chỉ nói. Bản mở rộng nằm ở `docs/demo/`:
+Nhóm đã thực hiện phép đo này chứ không chỉ nói, **ba lần** (lần thứ ba là bố trí lực ở
+mục V.2). Bản mở rộng nằm ở `docs/demo/` và trên nhánh `demo/grid-layout`:
 
 | Tệp | Loại | Số dòng |
 |---|---|---|
 | `src/GraphLab.Core/Layout/GridLayout.cs` | **mới** — một lớp cài `ILayoutStrategy` | +42 |
-| `src/GraphLab.Core/Layout/LayoutFactory.cs` | sửa — thêm `case` + `SupportedIds` | +5 |
-| `src/GraphLab.App/ViewModels/GraphViewModel.cs` | sửa — đọc danh sách bố trí từ `LayoutFactory` thay vì mảng cứng | ±1 |
+| `src/GraphLab.Core/Layout/LayoutFactory.cs` | sửa — thêm một nhánh `case` và một id trong `SupportedIds` | +3 −2 |
 | `tests/GraphLab.Tests/Layout/GridLayoutTests.cs` | **mới** — 4 ca | +74 |
 
-**Tổng: 4 tệp, +122 −1. Không có ca kiểm thử cũ nào phải sửa** (96 → 100 ca, tất cả xanh).
+**Tổng: 3 tệp, +119 −2. Không có ca kiểm thử cũ nào phải sửa** (105 → 109 ca, tất cả
+xanh) — kể cả ca kiểm "factory liệt kê đúng những gì nó tạo được", vì ca đó đối chiếu hai
+chiều chứ không ghim số lượng.
 
 Câu kết luận có thể bảo vệ: *"Chi phí thêm một bố trí là một lớp và một dòng đăng ký.
 Nếu `GraphViewModel` viết `switch (layoutId)` thì mỗi lần thêm bố trí phải sửa ViewModel,
-và mỗi bố trí mới là một nhánh phải kiểm thử lại thủ công."*
+và mỗi bố trí mới là một nhánh phải kiểm thử lại thủ công."* Bố trí `force` ở mục V.2 đi
+đúng con đường đó: thêm một lớp, một dòng trong factory, và giao diện tự có thêm lựa chọn —
+`GraphViewModel.LayoutIds` đọc từ `LayoutFactory.SupportedIds`, không giữ mảng cứng.
 
 ### Phép đo 3 — chi phí của chính Command (mặt trái)
 
