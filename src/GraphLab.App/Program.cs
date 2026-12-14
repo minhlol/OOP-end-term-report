@@ -1,10 +1,12 @@
 ﻿using Avalonia;
 using Avalonia.Media.Imaging;
+using Avalonia.VisualTree;
 using GraphLab.App.Controls;
 using GraphLab.App.ViewModels;
 using GraphLab.Core.Model;
 using System;
 using System.IO;
+using System.Linq;
 
 namespace GraphLab.App;
 
@@ -34,7 +36,7 @@ class Program
     /// <summary>
     /// Vẽ <em>cả cửa sổ chính</em> ra PNG mà không hiện cửa sổ nào — dùng để soát bố cục
     /// giao diện và để chụp lại hình minh hoạ mà không làm phiền người đang dùng máy.
-    /// Cú pháp: --render-window &lt;out.png&gt; [rộng] [cao] [số bước]
+    /// Cú pháp: --render-window &lt;out.png&gt; [rộng] [cao] [số bước] [play]
     /// </summary>
     private static void RenderWindowToPng(string[] args)
     {
@@ -56,14 +58,30 @@ class Program
         content.Measure(new Size(width, height));
         content.Arrange(new Rect(0, 0, width, height));
 
-        // Tuỳ chọn: --render-window out.png w h [số bước] — chạy thuật toán rồi tiến N bước,
-        // để chụp cả trạng thái đang có kết quả chứ không chỉ trạng thái vừa mở.
+        // Tuỳ chọn: --render-window out.png w h [số bước] [play] — chạy thuật toán rồi tiến N
+        // bước, để chụp cả trạng thái đang có kết quả chứ không chỉ trạng thái vừa mở. Thêm
+        // chữ "play" thì bấm thật nút Phát rồi để đồng hồ chạy vài nhịp, để soát cả đường
+        // phát lại (thanh tua có chạy theo con trỏ hay không) mà không mở cửa sổ nào.
         if (args.Length > 4 && int.TryParse(args[4], out var steps) && window.DataContext is GraphViewModel viewModel)
         {
             viewModel.Run();
             for (var i = 0; i < steps; i++)
             {
                 viewModel.StepForward();
+            }
+
+            if (args.Length > 5 && args[5] == "play")
+            {
+                var play = window.GetVisualDescendants()
+                    .OfType<Avalonia.Controls.Button>()
+                    .FirstOrDefault(b => (b.Content as string) == "Phát");
+                play?.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+
+                for (var i = 0; i < 10; i++)
+                {
+                    System.Threading.Thread.Sleep(350);
+                    Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+                }
             }
 
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();

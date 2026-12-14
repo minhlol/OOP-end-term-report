@@ -352,12 +352,18 @@ Mỗi lỗi đều có ca kiểm thử **sẽ đỏ nếu lỗi quay lại** —
 sửa" chứ không phải "đã vá". Lỗi `--render` là ngoại lệ duy nhất: nó nằm ở nhánh dòng lệnh
 của tầng trình bày, nơi bộ kiểm thử cố ý không chạm tới, nên chỉ kiểm được bằng mắt.
 
-Hai lỗi giao diện nữa không có ca kiểm thử tự động (chúng nằm ở `.axaml` và ở hàm dựng cửa
+Ba lỗi giao diện nữa không có ca kiểm thử tự động (chúng nằm ở `.axaml` và ở hàm dựng cửa
 sổ, ngoài phần logic mà bộ kiểm thử chạm tới): hệ điều hành ở chế độ Tối làm Fluent đổi
 màu chữ thành trắng trên các nền sáng viết cứng, cả thanh công cụ và bảng kết quả không
-đọc được (vá: ghim biến thể **Sáng**); và chạy `dotnet run` thì không thấy dữ liệu mẫu vì
-chỉ tìm cạnh tệp chạy (vá: tìm ngược lên gốc repo như nhánh `--render` vẫn làm). Cả hai
-được kiểm lại bằng cách chụp chính cửa sổ đang chạy và đọc số trên đó.
+đọc được (vá: ghim biến thể **Sáng**); chạy `dotnet run` thì không thấy dữ liệu mẫu vì
+chỉ tìm cạnh tệp chạy (vá: tìm ngược lên gốc repo như nhánh `--render` vẫn làm); và bấm
+**Phát** thì số bước nhảy (`12/18`) trong khi **thanh tua đứng im ở ô đầu** — cửa sổ chỉ
+nghe `TotalSteps` để đồng bộ thanh tua, mà lúc phát thì chỉ có `CurrentIndex` đổi. Vá: nghe
+cả `CurrentIndex`. Cùng chỗ đó lộ thêm lỗi thứ hai: phát hết bước thì `Finished` gọi
+`TogglePlay`, mà `TogglePlay` thấy đã ở cuối sẽ tua về 0 rồi bật lại cờ đang phát. Cả ba
+được kiểm bằng cách bấm thật nút **Phát** trên cửa sổ dựng ngoài màn hình
+(`--render-window out.png 1100 680 2 play`, ảnh cho `12/18` với thanh tua đúng vị trí) và
+đọc số trên ảnh.
 
 ### Phân công theo mô-đun
 
@@ -368,8 +374,8 @@ chỉ tìm cạnh tệp chạy (vá: tìm ngược lên gốc repo như nhánh `
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
-Trên `master` tại HEAD (`c0ca388`), lịch sử có **63 commit** (không tính merge): `minhlol` 53
-và `Đoàn Việt Hùng` 10 — cổng 7 đạt (Phụ lục E.3).
+Trên `master` tại HEAD, lịch sử có **68 commit** (không tính merge): `minhlol` 58 và
+`Đoàn Việt Hùng` 10 — cổng 7 đạt (Phụ lục E.3).
 
 ## V.6. Kết luận và hạn chế
 

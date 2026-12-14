@@ -45,13 +45,25 @@ public partial class MainWindow : Window
             _viewModel.SetStatus($"Đã nạp {_viewModel.Graph}");
             _viewModel.PropertyChanged += (_, e) =>
             {
-                if (e.PropertyName == nameof(GraphViewModel.TotalSteps))
+                // Con trỏ đổi trong lúc phát thì không có thông báo TotalSteps nào cả, nên
+                // phải nghe cả hai: nghe mỗi TotalSteps là thanh tua đứng im khi bấm Phát.
+                if (e.PropertyName is nameof(GraphViewModel.TotalSteps) or nameof(GraphViewModel.CurrentIndex))
                 {
                     SyncSlider();
                 }
             };
 
-            _playback.Finished += (_, _) => _viewModel.TogglePlay();
+            // Phát hết bước: Advance() đã đặt IsPlaying = false nên không được gọi TogglePlay
+            // thẳng (nó thấy IsAtEnd sẽ tua về 0 rồi bật cờ lên lại, kẹt ở trạng thái "đang phát").
+            _playback.Finished += (_, _) =>
+            {
+                if (_viewModel.IsPlaying)
+                {
+                    _viewModel.TogglePlay();
+                }
+
+                SyncSlider();
+            };
         }
         catch (Exception ex)
         {
