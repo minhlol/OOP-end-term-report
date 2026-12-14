@@ -1,0 +1,80 @@
+﻿' GraphLab — H6: Ford–Fulkerson trên mạng thặng dư (nhóm 69)
+' Thứ tự dưới đây khớp mã nguồn đã commit:
+'   src/GraphLab.App/ViewModels/GraphViewModel.cs      → Run
+'   src/GraphLab.Core/Algorithms/AlgorithmFactory.cs   → Create
+'   src/GraphLab.Core/Algorithms/FordFulkersonAlgorithm.cs → Solve, FindAugmentingPath,
+'                                                          BuildChanges, ShowFlowOnEdges, ComputeMinCut
+'   src/GraphLab.Core/Model/ResidualNetwork.cs         → From, EnsureFlowCapable
+'   src/GraphLab.Core/Model/AlgorithmParameters.cs     → ValidateFor (gọi EnsureFlowCapable, BR5)
+'   src/GraphLab.Core/Steps/StepRecorder.cs            → Record
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+
+participant "GraphViewModel" as VM
+participant "AlgorithmFactory" as AF
+participant "FordFulkersonAlgorithm" as FF
+participant "AlgorithmParameters" as P
+participant "Graph" as G
+participant "ResidualNetwork" as RN
+participant "StepRecorder" as REC
+
+VM -> AF : Create("ford-fulkerson")
+AF --> VM : IGraphAlgorithm
+
+VM -> FF : Solve(graph, parameters, recorder)
+activate FF
+
+FF -> G : Validate()
+
+FF -> P : ValidateFor(graph, FordFulkerson)
+P -> RN : EnsureFlowCapable(graph)
+note right of RN
+  BR5: một vị từ duy nhất — đồ thị có hướng
+  và mọi cạnh đều là FlowEdge. Kiểm sớm ở tham số,
+  kiểm lại ở hàm dựng mạng thặng dư.
+end note
+
+FF -> RN : From(graph)
+note right of RN
+  Mạng thặng dư dựng mới cho mỗi lần chạy:
+  đồ thị đã nạp không bị sửa, nên chạy lại
+  Dijkstra/A* trên cùng đồ thị vẫn đúng.
+end note
+
+FF -> REC : Record(EdgeStateStep("0/capacity", ...)) cho mọi cạnh
+note right of FF
+  Bước khởi tạo để cạnh luôn có nhãn "luồng/sức chứa";
+  thiếu bước này cạnh chưa đẩy luồng sẽ hiện trọng số.
+end note
+
+loop tới khi không còn đường tăng luồng
+  FF -> FF : FindAugmentingPath(outgoing, source, sink)
+  note right of FF
+    DFS trên các cung còn sức chứa dư dương.
+  end note
+  FF -> FF : BuildChanges(path, bottleneck)
+  FF -> REC : Record(new FlowStateStep(changes))
+  FF -> REC : Record(new MetricUpdateStep("Luồng", before, after))
+  FF -> FF : ShowFlowOnEdges(graph, network, path, recorder)
+  note right of FF
+    Xét cả cung ngược: đẩy trên cung ngược là huỷ luồng
+    của cạnh gốc, nên nhãn cạnh đó cũng phải cập nhật.
+  end note
+  FF -> REC : Record(EdgeStateStep("used/capacity", ...))
+end
+
+FF -> FF : ComputeMinCut(graph, outgoing, source)
+FF -> REC : Record(new MetricUpdateStep("Min-cut", ..., cut.Capacity))
+note right of FF
+  Lát cắt cực tiểu = các cạnh gốc đi từ phía còn
+  tới được nguồn trên mạng thặng dư cuối sang phía kia.
+end note
+
+FF --> VM : MaxFlowRun(totalFlow, augmentations, cut)
+deactivate FF
+
+VM -> VM : StatusText = run.Summary
+
+@enduml
