@@ -12,15 +12,13 @@ và chính chuỗi thay đổi đó mới là thứ cần hiểu — không ph�
 
 Đề tài đặt ra một bài toán hẹp hơn bài toán "cài đặt thuật toán": **làm cho từng bước
 của ba thuật toán trở thành một đối tượng quan sát được, tua lui được và phát lại
-được**, trên cùng một đồ thị đã nạp.
+được**, trên cùng một đồ thị đã nạp. Từ đó có ba câu hỏi thiết kế:
 
-Ba câu hỏi thiết kế mà bài toán này buộc phải trả lời:
-
-1. Trạng thái trung gian của thuật toán được lưu thế nào để vừa hoàn tác được vừa
-   giải thích được vì sao trạng thái đổi?
-2. Làm sao để đổi thuật toán, đổi cách bố trí mà không sửa giao diện?
-3. Làm sao để ba thuật toán dùng chung một mô hình đồ thị, trong khi chỉ Ford–Fulkerson
-   cần sức chứa và chỉ A\* cần toạ độ?
+1. Lưu trạng thái trung gian của thuật toán thế nào để vừa hoàn tác được, vừa giải
+   thích được vì sao trạng thái đổi?
+2. Đổi thuật toán hoặc cách bố trí mà không phải sửa giao diện bằng cách nào?
+3. Ba thuật toán dùng chung một mô hình đồ thị ra sao, khi chỉ Ford–Fulkerson cần
+   sức chứa và chỉ A\* cần toạ độ?
 
 ### Trong phạm vi
 
@@ -46,9 +44,9 @@ Ba câu hỏi thiết kế mà bài toán này buộc phải trả lời:
 
 ### Tác nhân
 
-Hệ thống có **đúng hai tác nhân**. Cố ý không thêm tác nhân thứ ba: một tác nhân phải
-có mục tiêu hoặc quyền khác biệt, và bài toán một người dùng không tạo ra quyền nào
-như vậy. "Bộ máy thuật toán" hay "cơ sở dữ liệu" là thành phần **bên trong** hệ thống,
+Hệ thống có **đúng hai tác nhân**. Không thêm tác nhân thứ ba vì một tác nhân phải có
+mục tiêu hoặc quyền khác biệt, và bài toán một người dùng không tạo ra quyền nào như
+vậy. "Bộ máy thuật toán" hay "cơ sở dữ liệu" là thành phần **bên trong** hệ thống,
 không phải tác nhân.
 
 | Tác nhân | Vai trò | Quyền trên use case |
@@ -69,15 +67,14 @@ không phải tác nhân.
 | UC7 | Đổi kiểu bố trí | Nhìn đồ thị theo cách dễ đọc hơn | Hùng |
 | UC8 | Xuất kết quả | Đưa kết quả ra ngoài để dùng tiếp | Minh |
 
-**Sơ đồ use case không dùng `<<include>>` hay `<<extend>>`.** Lý do: cả tám use case là
-tám **mục tiêu người dùng độc lập** — UC6 không "bao gồm" UC5 (phát lại tự động không
-phải người dùng bấm từng bước), và UC8 không "mở rộng" UC4 (xuất kết quả xảy ra **sau
-khi** UC4 kết thúc, không nằm trong luồng của UC4). Những phụ thuộc nội bộ có thật giữa
-các use case được thể hiện bằng sơ đồ tuần tự ở Phần II, là nơi đúng để vẽ chúng.
-Vẽ một mũi tên `<<include>>` chỉ vì giáo trình có dạy ký pháp đó là thêm một khẳng định
-sai vào mô hình.
+**Sơ đồ use case không dùng `<<include>>` hay `<<extend>>`.** Cả tám use case là tám
+**mục tiêu người dùng độc lập**: UC6 không "bao gồm" UC5 (phát lại tự động không phải
+là người dùng bấm từng bước), và UC8 không "mở rộng" UC4 (xuất kết quả xảy ra **sau
+khi** UC4 kết thúc). Những phụ thuộc nội bộ có thật được thể hiện bằng sơ đồ tuần tự ở
+Phần II, là nơi đúng để vẽ chúng. Thêm một mũi tên `<<include>>` chỉ vì giáo trình có
+dạy ký pháp đó sẽ đưa một khẳng định sai vào mô hình.
 
-![Hình H1 — sơ đồ use case: tám oval độc lập, hai tác nhân](../figures/usecase.png){height=17cm}
+![Hình H1 — sơ đồ use case: tám oval độc lập, hai tác nhân](../figures/usecase.png){height=15cm}
 
 *Nguồn `diagrams/usecase.puml`, sinh bằng PlantUML.*
 
@@ -231,7 +228,7 @@ trả lời dòng 2 của bảng chấm.
 
 Năm lớp dễ bị coi là "không phải thực thể" — `GraphEdge`, `AlgorithmParameters`,
 `AlgorithmRun`, `GraphPath`, `DistanceLabel` — được giải thích ở đoạn "Vì sao đây là thực
-thể" dưới mỗi bảng; cột Quan hệ trả lời trực tiếp vì sao chúng có tư cách thực thể.
+thể" dưới mỗi bảng.
 
 ### Nhóm cấu trúc đồ thị (5 lớp)
 
@@ -249,10 +246,10 @@ thể" dưới mỗi bảng; cột Quan hệ trả lời trực tiếp vì sao c
   của BR5. Không suy ra được từ dữ liệu cạnh, nên phải lưu tường minh.
 - `Vertex.AlgorithmicX/Y` là toạ độ **của bài toán**, bất biến sau khi nạp, chỉ dùng cho
   heuristic Euclid. Toạ độ hiển thị nằm ở `LayoutResult`. Tách hai hệ là điều kiện để
-  đổi bố trí không đổi chi phí A\* (xem BR7 và UC7).
-- `GraphEdge`/`WeightedEdge`/`FlowEdge` là ba mức mà mỗi mức thêm đúng một thứ:
-  định danh → trọng số → sức chứa. `GraphEdge` không thừa: nó là kiểu mà tầng hiển thị
-  dùng (`EdgeStateStep`) vì tô sáng một cạnh không cần biết trọng số.
+  đổi bố trí không đổi chi phí A\* (BR7 và UC7).
+- Ba mức cạnh thêm dần một thứ mỗi mức: định danh → trọng số → sức chứa. `GraphEdge`
+  không thừa: đó là kiểu mà `EdgeStateStep` dùng, vì tô sáng một cạnh không cần biết
+  trọng số.
 
 ### Nhóm tham số và kết quả (5 lớp)
 
@@ -270,8 +267,8 @@ thể" dưới mỗi bảng; cột Quan hệ trả lời trực tiếp vì sao c
   nơi duy nhất quyết định "bộ tham số này có hợp lệ cho thuật toán này không". Một DTO
   không ném ngoại lệ.
 - `AlgorithmRun` và hai lớp con **có vòng đời và đa hình**: nơi nhận chỉ cần kiểu cơ sở
-  là hiển thị được mọi kết quả (`Summary` là thuộc tính trừu tượng). Đây là chỗ thể
-  hiện nguyên lý thay thế được ở tầng kết quả (mục IV.2).
+  là hiển thị được mọi kết quả (`Summary` là thuộc tính trừu tượng). Đây là chỗ thể hiện
+  nguyên lý thay thế được ở tầng kết quả (mục IV.2).
 - `GraphPath` **có bất biến**: tổng chi phí phải khớp dãy đỉnh, và `Empty` là phần tử
   trung tính của phép "không có đường". Nó là khái niệm của miền, không phải túi dữ liệu.
 
@@ -288,19 +285,19 @@ thể" dưới mỗi bảng; cột Quan hệ trả lời trực tiếp vì sao c
 **Vì sao đây là thực thể:**
 
 - `DistanceLabel` **có vòng đời rõ ràng**: sinh khi bắt đầu tìm kiếm, biến đổi liên tục
-  (`G` giảm khi tìm được đường tốt hơn), bị "chốt" một lần, rồi bị bỏ. Thuật toán không
-  thể chạy nếu thiếu nó, và nó **không** thuộc đồ thị đã nạp — đây chính là ranh giới
-  giữa "trạng thái thực thi" (đối tượng của một lần chạy) và "trạng thái trực quan"
-  (`VisualizationState`, do `StepRecorder` sở hữu — mục III.2).
+  (`G` giảm khi tìm được đường tốt hơn), bị "chốt" một lần, rồi bị bỏ. Nó **không** thuộc
+  đồ thị đã nạp — đây là ranh giới giữa "trạng thái thực thi" (đối tượng của một lần
+  chạy) và "trạng thái trực quan" (`VisualizationState`, do `StepRecorder` sở hữu —
+  mục III.2).
 - `ResidualNetwork` **có bất biến do hàm dựng thiết lập** (`From` kiểm BR5) và vòng đời
   gắn với một lần chạy. Nó không phải ảnh chụp của đồ thị: nó có số cung gấp đôi và
   mang đại lượng (sức chứa dư) mà đồ thị gốc không có.
 - `ResidualArc` là **đơn vị mà `FlowStateStep` hoàn tác** — không có nó thì không có
   hoàn tác luồng. `Twin` mã hoá quan hệ xuôi↔ngược của cùng một cạnh gốc.
 - `Augmentation` và `MinimumCut` là **kết quả nghiệp vụ có ngữ nghĩa riêng**: một
-  `Augmentation` không phải "ba con số", nó là một bước quyết định của thuật toán; một
-  `MinimumCut` là câu trả lời cho định lý max-flow min-cut, và hệ thống có ca kiểm thử
-  khẳng định `Capacity == MaxFlow`.
+  `Augmentation` là một bước quyết định của thuật toán; một `MinimumCut` là câu trả lời
+  cho định lý max-flow min-cut, và hệ thống có ca kiểm thử khẳng định
+  `Capacity == MaxFlow`.
 
 ### Năm kiểu hỗ trợ (không tính vào 15)
 
@@ -315,10 +312,9 @@ thể" dưới mỗi bảng; cột Quan hệ trả lời trực tiếp vì sao c
 `LayoutResult` không nằm trong năm kiểu này: theo sơ đồ lớp H3 nó thuộc gói **Layout**
 (mục II.2), tức là một trong 48 kiểu cài đặt còn lại.
 
-Tổng: **15 lớp thực thể + 5 kiểu hỗ trợ = 20 kiểu miền**. Báo cáo **không** gọi con số
-20 là "20 lớp thực thể"; 48 kiểu còn lại của cài đặt (giao diện, thuật toán, bố trí,
-repository, service, ViewModel, control và hình học vẽ) được vẽ đủ trong sơ đồ lớp ở
-Phần II và bàn về tiêu chí giữ lớp ở mục II.2.
+Tổng: **15 lớp thực thể + 5 kiểu hỗ trợ = 20 kiểu miền**. 48 kiểu còn lại của cài đặt
+(giao diện, thuật toán, bố trí, repository, service, ViewModel, control và hình học vẽ)
+được vẽ đủ trong sơ đồ lớp ở Phần II; tiêu chí giữ lớp ở mục II.2.
 
 ## I.5. Mười hai quy tắc nghiệp vụ
 
@@ -346,35 +342,32 @@ cảnh nằm ở nơi có đủ ngữ cảnh.**
 ### Bốn quy tắc cần giải thích thêm
 
 **BR3 và BR12 — bất biến của cạnh không phải bất biến của thuật toán.** Ban đầu nhóm để
-`WeightedEdge` từ chối trọng số âm. Khi bộ dữ liệu mẫu và renderer cần vẽ đồ thị có trọng
-số âm, quy tắc đó trở thành sai chỗ: **cạnh âm là dữ liệu hợp lệ**, chỉ có Dijkstra và A\*
-là không xử lý được (cả hai chốt đỉnh vĩnh viễn nên chỉ đúng khi trọng số không âm). Vì
-vậy BR3 thu về đúng phạm vi của nó — "trọng số phải hữu hạn" — còn điều kiện không âm
-chuyển thành BR12, do chính thuật toán kiểm (`ShortestPathAlgorithmBase.EnsureNonNegativeWeights`)
-và ném thông điệp chỉ đích danh cạnh vi phạm. Đây là ví dụ của nguyên tắc: **bất biến nên
-nằm ở lớp sở hữu đủ ngữ cảnh**, và ngữ cảnh "thuật toán nào" chỉ có ở lớp thuật toán.
+`WeightedEdge` từ chối trọng số âm. Nhưng cạnh âm là dữ liệu hợp lệ; chỉ Dijkstra và A\*
+không xử lý được (cả hai chốt đỉnh vĩnh viễn nên chỉ đúng khi trọng số không âm). Vì
+vậy BR3 thu về "trọng số phải hữu hạn", còn điều kiện không âm thành BR12, do chính
+thuật toán kiểm (`ShortestPathAlgorithmBase.EnsureNonNegativeWeights`) và nêu đích danh
+cạnh vi phạm. Nguyên tắc: **bất biến nằm ở lớp sở hữu đủ ngữ cảnh**, và ngữ cảnh "thuật
+toán nào" chỉ có ở lớp thuật toán.
 
-**BR5 — một vị từ, hai biên.** Quy tắc này được kiểm ở hai nơi: `AlgorithmParameters.ValidateFor`
-(báo sớm, thông điệp thân thiện với người dùng) và `ResidualNetwork.From` (biên tin cậy
-cấu trúc — nếu ai đó gọi thẳng `From`, hàm dựng vẫn không cho qua). Hai nơi **gọi cùng
-một hàm** `ResidualNetwork.EnsureFlowCapable`, nên chúng không thể lệch nhau về hành vi.
-Lý do không kiểm duy nhất một nơi: kiểm sớm cho thông điệp tốt, kiểm ở hàm dựng cho bất
-biến của kiểu.
+**BR5 — một vị từ, hai biên.** Quy tắc kiểm ở hai nơi: `AlgorithmParameters.ValidateFor`
+(báo sớm, thông điệp thân thiện) và `ResidualNetwork.From` (biên tin cậy cấu trúc — gọi
+thẳng `From` vẫn không qua được). Cả hai gọi chung `ResidualNetwork.EnsureFlowCapable`,
+nên không thể lệch hành vi. Kiểm sớm cho thông điệp tốt; kiểm ở hàm dựng cho bất biến
+của kiểu.
 
-**BR7 — từ chối, không thay thế.** Hình học không thoả thì `EuclideanHeuristic.ValidateFor`
-ném ngoại lệ **trước khi** thuật toán ghi bước đầu tiên. Nhóm cố ý **không** tự động rơi
-về `ZeroHeuristic`: nếu làm vậy, một lần chạy được gắn nhãn "A\* + Euclid" lại thực chất
-chạy bằng `h = 0`, và kết luận "A\* cốt ít đỉnh hơn Dijkstra" sẽ thành sai mà không ai
-biết. Muốn dùng `h = 0` thì người dùng chọn tường minh, và khi đó báo cáo không được
-nói A\* cắt được đỉnh. Ca kiểm thử `BR07_RejectionHappensBeforeAnyStepIsRecorded` khẳng
-định `recorder.Count == 0` sau khi bị từ chối.
+**BR7 — từ chối, không thay thế.** Hình học không thoả thì
+`EuclideanHeuristic.ValidateFor` ném ngoại lệ **trước khi** thuật toán ghi bước đầu
+tiên. Nhóm cố ý **không** tự rơi về `ZeroHeuristic`: làm vậy thì một lần chạy gắn nhãn
+"A\* + Euclid" thực chất chạy bằng `h = 0`, và kết luận "A\* cắt được đỉnh" thành sai
+mà không ai biết. Muốn dùng `h = 0` thì chọn tường minh. Ca kiểm thử
+`BR07_RejectionHappensBeforeAnyStepIsRecorded` khẳng định `recorder.Count == 0`.
 
 **BR2 — so sánh tham chiếu, không so sánh id.** `Graph.AddEdge` kiểm
-`ReferenceEquals(from, edge.From)` chứ không so `Id`. Cạnh phải trỏ tới **chính đối
-tượng `Vertex` mà đồ thị đang sở hữu**, không phải một đối tượng khác tình cờ có cùng
-id. Lý do: `Neighbours` và `DistanceLabel.Predecessor` dựa vào định danh đối tượng, nên
-một cạnh trỏ tới đỉnh "ngoài" sẽ làm đồ thị không còn là một cấu trúc kín. Ca kiểm thử
-`BR02_EdgeWithForeignVertexOfSameIdIsRejected` dựng đúng tình huống này.
+`ReferenceEquals(from, edge.From)` chứ không so `Id`: cạnh phải trỏ tới **chính đối
+tượng `Vertex` mà đồ thị đang sở hữu**. Lý do: `Neighbours` và
+`DistanceLabel.Predecessor` dựa vào định danh đối tượng, nên cạnh trỏ tới đỉnh "ngoài"
+sẽ làm đồ thị không còn cấu trúc kín. Ca kiểm thử `BR02_EdgeWithForeignVertexOfSameIdIsRejected`
+dựng đúng tình huống này.
 
 ## I.6. Ranh giới giao diện và nghiệp vụ
 
@@ -391,19 +384,17 @@ Chiều gọi lệnh khi chạy một lần Dijkstra:
 
 ```
 MainWindow.OnRun
-  → GraphViewModel.Run                     (tầng trình bày giữ trạng thái UI)
-    → AlgorithmFactory.Create              (chọn cài đặt theo id)
-      → DijkstraAlgorithm.Solve            (nghiệp vụ; không biết ViewModel tồn tại)
-        → StepRecorder.Record              (mỗi bước đi qua một cửa duy nhất)
+  → GraphViewModel.Run             (tầng trình bày giữ trạng thái UI)
+    → AlgorithmFactory.Create      (chọn cài đặt theo id)
+      → DijkstraAlgorithm.Solve    (nghiệp vụ; không biết ViewModel)
+        → StepRecorder.Record      (mỗi bước qua một cửa duy nhất)
           → IStepObserver.OnTimelineChanged
-            → GraphViewModel / ResultViewModel   (hai observer độc lập)
-              → GraphCanvas.Render         (chỉ đọc snapshot và vẽ)
+            → GraphViewModel / ResultViewModel  (hai observer)
+              → GraphCanvas.Render (chỉ đọc snapshot và vẽ)
 ```
 
-Không có mũi tên nào từ `Core` quay lại `App`. Đây là điều kiện để
-`GraphLab.Tests` kiểm được toàn bộ logic mà không dựng giao diện: **112 ca kiểm thử chạy
-mà không khởi tạo Avalonia**.
-
-Hệ quả thực dụng của ranh giới này: chế độ dòng lệnh `--render` gọi đúng
-`GraphViewModel.Run` rồi vẽ canvas ra PNG — không có đường tắt riêng cho báo cáo, nên
-ảnh trong báo cáo là ảnh của chính chương trình.
+Không có mũi tên nào từ `Core` quay lại `App`. Nhờ vậy `GraphLab.Tests` kiểm được toàn
+bộ logic mà không dựng giao diện: **112 ca kiểm thử chạy mà không khởi tạo Avalonia**.
+Chế độ dòng lệnh `--render` cũng đi đúng đường này (`GraphViewModel.Run` rồi
+`GraphCanvas.Render` ra PNG — chi tiết ở mục V.2), nên ảnh trong báo cáo là ảnh của
+chính chương trình.

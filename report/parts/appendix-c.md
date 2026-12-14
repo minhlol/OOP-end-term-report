@@ -4,7 +4,7 @@ Số liệu dưới đây **chép từ `.trx`**, không đếm `[Fact]` trong m�
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 ```
 
-## C.1. Tổng hợp
+## B.1. Tổng hợp
 
 | Chỉ số | Giá trị |
 |---|---|
@@ -16,32 +16,32 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 | Thời gian | ≈ 150 ms (không khởi tạo Avalonia) |
 | Phân chia theo Owner | Minh **65/65**, Hùng **47/47** |
 
-## C.2. Phân bố theo tệp kiểm thử
+## B.2. Phân bố theo tệp kiểm thử
 
 Số ca là số **lần thực thi**, nên một `[Theory]` có nhiều dòng dữ liệu được tính nhiều ca
 (ví dụ `BR03_NonFiniteWeightIsRejected` chạy với `NaN`, `+∞`, `−∞`).
 
 | Tệp | Số ca | Người phụ trách | Nội dung chính |
 |---|---:|---|---|
-| `Algorithms/DijkstraTests.cs` | 7 | Hùng | chi phí `A→E = 11`, đích không tới được, nguồn = đích, hoàn tác/tua lại, **bỏ mục hàng đợi cũ**, tính tất định, **BR12** (cạnh âm) |
-| `Algorithms/AStarTests.cs` | 7 | Hùng | bằng Dijkstra trên lưới nhất quán, **chốt ít đỉnh hơn**, `h = 0` trùng Dijkstra, BR7 (ba ca), BR7 không ghi bước nào |
-| `Algorithms/FordFulkersonTests.cs` | 9 | Hùng | luồng 23 trên mạng CLRS, min-cut = luồng, **bảo toàn luồng trên mọi nhãn**, hoàn tác đầy đủ, BR5, BR6, tính đơn điệu của tổng luồng, **sức chứa dư ngược = luồng**, **huỷ luồng khi đẩy trên cung ngược** |
-| `Algorithms/AlgorithmFactoryTests.cs` | 4 | Hùng | tạo đủ ba thuật toán, không phân biệt hoa/thường, id lạ ném lỗi, A\* phơi heuristic đang dùng |
-| `Layout/LayoutTests.cs` | 11 | Hùng | vị trí phân biệt trong biên, tất định, đồ thị không liên thông, tầng nguồn ở trên, **đổi bố trí không đổi kết quả** — mỗi ca chạy cho cả ba bố trí (`radial`, `layered`, `force`) |
-| `Layout/LayoutQualityTests.cs` | 6 | Minh | **số giao cắt** và **độ dài cạnh** của bố trí vòng tròn so với thứ tự id, con nằm dưới đúng đỉnh cha (trọng tâm), bố trí lực kéo đỉnh kề lại gần, factory liệt kê đúng các chiến lược nó tạo được, đồ thị rỗng/một đỉnh |
-| `Service/GraphServiceTests.cs` | 4 | Hùng | BR9 (hai ca), thay đồ thị khi nạp thành công, chọn repository theo đuôi tệp |
-| `Rendering/RenderingGeometryTests.cs` | 12 | 7 Minh / 5 Hùng | cạnh thẳng cắt đúng biên, **cung song song hai phía**, vòng tự thân phía trên đỉnh, tiếp tuyến luôn là vectơ đơn vị, `Vector2` suy biến không sinh `NaN`, **xếp nhãn tránh chồng lấn** (2 ca), `ViewportTransform` khứ hồi world↔screen, **zoom giữ điểm dưới con trỏ**, chặn zoom, `Fit` chừa lề (2 ca) |
-| `Steps/StepRecorderTests.cs` | 10 | Minh | BR10 cho cả năm lớp bước, ghi bước, `SeekTo`, cắt "tương lai" sau khi tua lui, observer, huỷ đăng ký |
-| `Model/GraphInvariantsTests.cs` | 6 | Minh | BR1 (hai ca), BR2 (ba ca, gồm cạnh trỏ đỉnh *cùng id nhưng khác đối tượng*), `Neighbours` hai chiều |
-| `Model/EdgeHierarchyTests.cs` | 13 | Minh | BR3 (ba dòng dữ liệu: `NaN`, `∞`, `−∞`), **dấu và độ chính xác của trọng số** (năm dòng dữ liệu, gồm số âm), BR4 (bốn dòng), **LSP: `FlowEdge` thay được `WeightedEdge` trong hợp đồng lớp cha** (`AddEdge`, `Neighbours`, `Weight`; `ResidualNetwork.From` vẫn kiểm riêng BR5), lớp cơ sở chỉ mang định danh + hai đầu mút |
-| `Model/AlgorithmParametersTests.cs` | 5 | Minh | BR6 (bốn ca), BR5 qua tham số |
-| `Model/ResidualNetworkTests.cs` | 3 | Minh | BR5 (hai ca), dựng cung xuôi/ngược có `Twin` |
-| `Persistence/CsvRepositoryTests.cs` | 8 | Minh | BR8 (hai ca, kèm số dòng), hình dạng tệp mẫu, BR11 vòng đọc-ghi, **cạnh song song sinh id `A->B#2`**, **mọi tệp mẫu trong `data/graphs/` đều nạp được** (trừ tệp cố tình sai), **mẫu không toạ độ** |
+| `Algorithms/DijkstraTests.cs` | 7 | Hùng | chi phí `A→E = 11`, đích không tới được, nguồn = đích, hoàn tác/tua lại, bỏ mục hàng đợi cũ, tính tất định, BR12 |
+| `Algorithms/AStarTests.cs` | 7 | Hùng | bằng Dijkstra trên lưới nhất quán, chốt ít đỉnh hơn, `h = 0` trùng Dijkstra, BR7 (3 ca), BR7 không ghi bước nào |
+| `Algorithms/FordFulkersonTests.cs` | 9 | Hùng | luồng 23 trên mạng CLRS, min-cut = luồng, bảo toàn luồng trên mọi nhãn, hoàn tác, BR5, BR6, đơn điệu của tổng luồng, sức chứa dư ngược, huỷ luồng trên cung ngược |
+| `Algorithms/AlgorithmFactoryTests.cs` | 4 | Hùng | tạo đủ ba thuật toán, không phân biệt hoa/thường, id lạ ném lỗi, A\* phơi heuristic |
+| `Layout/LayoutTests.cs` | 11 | Hùng | vị trí phân biệt trong biên, tất định, không liên thông, tầng nguồn ở trên, đổi bố trí không đổi kết quả — mỗi ca chạy cho cả ba bố trí |
+| `Layout/LayoutQualityTests.cs` | 6 | Minh | số giao cắt, độ dài cạnh, con dưới đúng đỉnh cha, bố trí lực kéo đỉnh kề, factory liệt kê đúng, đồ thị rỗng/một đỉnh |
+| `Service/GraphServiceTests.cs` | 4 | Hùng | BR9 (2 ca), thay đồ thị khi nạp thành công, chọn repository theo đuôi tệp |
+| `Rendering/RenderingGeometryTests.cs` | 12 | 7 Minh / 5 Hùng | cạnh cắt biên, cung song song, vòng tự thân, tiếp tuyến đơn vị, `Vector2` suy biến, xếp nhãn tránh chồng lấn (2 ca), khứ hồi world↔screen, zoom giữ điểm dưới con trỏ, chặn zoom, `Fit` chừa lề (2 ca) |
+| `Steps/StepRecorderTests.cs` | 10 | Minh | BR10 cho cả năm lớp bước, ghi bước, `SeekTo`, cắt "tương lai", observer, huỷ đăng ký |
+| `Model/GraphInvariantsTests.cs` | 6 | Minh | BR1 (2 ca), BR2 (3 ca, gồm cạnh trỏ đỉnh cùng id nhưng khác đối tượng), `Neighbours` hai chiều |
+| `Model/EdgeHierarchyTests.cs` | 13 | Minh | BR3 (3 dòng), dấu và độ chính xác của trọng số (5 dòng, gồm số âm), BR4 (4 dòng), LSP: `FlowEdge` thay được `WeightedEdge` trong hợp đồng lớp cha (`AddEdge`, `Neighbours`, `Weight`; `ResidualNetwork.From` kiểm riêng BR5), lớp cơ sở chỉ mang định danh + hai đầu mút |
+| `Model/AlgorithmParametersTests.cs` | 5 | Minh | BR6 (4 ca), BR5 qua tham số |
+| `Model/ResidualNetworkTests.cs` | 3 | Minh | BR5 (2 ca), dựng cung xuôi/ngược có `Twin` |
+| `Persistence/CsvRepositoryTests.cs` | 8 | Minh | BR8 (2 ca, kèm số dòng), hình dạng tệp mẫu, BR11 vòng đọc-ghi, cạnh song song sinh id `A->B#2`, mọi tệp mẫu nạp được (trừ tệp cố tình sai), mẫu không toạ độ |
 | `Persistence/JsonRepositoryTests.cs` | 3 | Minh | nạp `flow-directed` ra `FlowEdge`, BR11 JSON, BR11 CSV→JSON→CSV |
-| `ViewModel/GraphViewModelTests.cs` | 3 | Minh | nạp đồ thị mới thì danh sách đỉnh được báo **trước** nguồn/đích mặc định (thứ tự mà combo box dựa vào), nguồn/đích mặc định là đỉnh đầu/cuối của đồ thị mới, combo ghi `null` về thì ép thành chuỗi rỗng |
+| `ViewModel/GraphViewModelTests.cs` | 4 | Minh | báo danh sách đỉnh trước nguồn/đích mặc định, nguồn/đích mặc định là đỉnh đầu/cuối, combo ghi `null` về thì ép thành chuỗi rỗng |
 | **Tổng** | **112** | 65 Minh / 47 Hùng | |
 
-## C.3. Phủ quy tắc nghiệp vụ
+## B.3. Phủ quy tắc nghiệp vụ
 
 Cổng 2 của `scripts/check_evidence.py` đọc tên phương thức kiểm thử, tìm mã `BRnn`, và
 xác nhận **12/12** quy tắc có ít nhất một ca. Bảng dưới đây ghi ca đại diện:
@@ -61,23 +61,48 @@ xác nhận **12/12** quy tắc có ít nhất một ca. Bảng dưới đây gh
 | BR11 | Đọc-ghi phải giữ nguyên đồ thị | `BR11_CsvToJsonThenBack_PreservesGraph` |
 | BR12 | Dijkstra/A\* từ chối cạnh âm, và không ghi bước nào | `BR12_DijkstraRejectsNegativeWeights` |
 
-## C.4. Đầu ra cổng kiểm minh chứng
+## B.4. Cách kiểm lại — đầu ra cổng kiểm minh chứng
 
-Chạy `python scripts/check_evidence.py` tại HEAD (`c0ca388`):
+Toàn bộ con số trong báo cáo lấy từ máy, không chép tay:
+
+```powershell
+dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
+python scripts/check_evidence.py --strict
+```
+
+Tám cổng của `check_evidence.py`:
+
+| # | Cổng | Kiểm gì |
+|---|---|---|
+| 1 | Điểm vào use case | Mọi `Lớp.Phương thức` trong bảng đặc tả là **thành viên thật trong thân lớp** |
+| 2 | Quy tắc nghiệp vụ | BR01–BR12 mỗi quy tắc có ≥1 ca kiểm thử mang mã |
+| 3 | Số ca kiểm thử | Đọc từ `.trx`; mọi ca **thất bại đều chặn**, kể cả không có Owner |
+| 4 | Sơ đồ lớp | Kiểu, thành viên và **hai đầu quan hệ** khớp mã |
+| 5 | Ranh giới tầng | Core không tham chiếu Avalonia / `GraphLab.App` / `CommunityToolkit.Mvvm` |
+| 6 | Đường dẫn | Không có đường dẫn tuyệt đối trong `src/` |
+| 7 | Git | ≥20 commit, ≥10 mỗi người |
+| 8 | Hình | Mọi ảnh được tham chiếu tồn tại |
+
+**Điều các cổng này không chứng minh**: cổng 1 là kiểm tĩnh — một phương thức tồn tại
+nhưng ném `NotImplementedException` vẫn đạt; cổng 4 không kiểm ngữ nghĩa quan hệ UML;
+cổng 3 không chứng minh các ca kiểm thử có ý nghĩa. Những phần đó được kiểm tay và ghi
+lại ở mục V.7 §2.4 (rà 90 quan hệ, sửa 5 chỗ — ghi chép rà tay của nhóm, không có log tự
+động) và V.3 (mỗi ca kiểm một giá trị cụ thể).
+
+Chạy `python scripts/check_evidence.py` tại HEAD (`30f0936`):
 
 ```
-[PASS] 1. Điểm vào code của use case là thành viên thật  (93 tham chiếu)
+[PASS] 1. Điểm vào code của use case là thành viên thật  (96 tham chiếu)
 [PASS] 2. BR01–BR12 mỗi quy tắc có ít nhất một ca kiểm thử  (12/12)
 [PASS] 3. Số ca kiểm thử và phân chia, lấy từ .trx  (112 ca; 65/47)
-[PASS] 4. Sơ đồ lớp khớp mã nguồn  (68 kiểu / 206 thành viên / 90 quan hệ)
+[PASS] 4. Sơ đồ lớp khớp mã nguồn (68 kiểu / 206 thành viên / 90 quan hệ)
 [PASS] 5. GraphLab.Core không phụ thuộc Avalonia  (0 vi phạm)
 [PASS] 6. Không có đường dẫn tuyệt đối trong src/  (0 vi phạm)
-[PASS] 7. Git: ≥10 commit/người, ≥20 tổng  (minhlol=53, Đoàn Việt Hùng=10)
+[PASS] 7. Git: ≥10 commit/người, ≥20 tổng (minhlol=62, Đoàn Việt Hùng=10)
 [PASS] 8. Mọi ảnh được tham chiếu đều tồn tại  (14 ảnh)
 ```
 
-**Tám cổng đạt.** Cổng 7 đạt vì lý do thật, không phải nhờ tên tác giả bị chia: lịch sử đã
-được gộp về một tên cho mỗi người (`minhlol`, `Đoàn Việt Hùng`) và Hùng đã có commit thật
-thứ 10 (xem Phụ lục E.3). Nhóm không sửa script để cổng xanh và không tạo commit rỗng cho
-đủ số; hai thứ đó vẫn là điều kiện của nhóm, kể cả khi lịch sử trước đó có lúc in ra một
-dòng `PASS` nhờ tên bị chia đôi (E.3 ghi lại đúng chuyện đó).
+**Tám cổng đạt.** Cổng 7 đạt vì lý do thật: lịch sử đã được gộp về một tên cho mỗi người
+(`minhlol`, `Đoàn Việt Hùng`) và Hùng đã có commit thật thứ 10 (xem Phụ lục D.3). Nhóm
+không sửa script để cổng xanh và không tạo commit rỗng cho đủ số; kể cả khi lịch sử trước
+đó có lúc in ra một dòng `PASS` nhờ tên bị chia đôi (D.3 ghi lại đúng chuyện đó).

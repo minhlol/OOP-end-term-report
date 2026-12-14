@@ -10,11 +10,14 @@ Bảng hẹp hơn ngưỡng thì để nguyên, để Word/LaTeX tự căn theo 
 
 from __future__ import annotations
 
+import math
 import re
 
 MIN_DASHES = 3
 TOTAL_DASHES = 60
 MAX_CELL = 60
+WORD_FACTOR = 1.15
+MAX_WORD_DASHES = 14
 
 
 def _split_row(line: str) -> list[str]:
@@ -79,6 +82,18 @@ def balance_tables(body: str, columns: int = 72) -> str:
 
         total = sum(widths)
         dashes = [max(5, round(TOTAL_DASHES * w / total)) for w in widths]
+
+        # Cho c?t h?p ?? ch? cho t? d?i nh?t trong c?t, ?? Word kh?ng b? gi?a
+        # t? (v? d? "WeightedEdge" b? c?t th?nh "Weig|hted|Edge").
+        words = [[] for _ in range(ncols)]
+        for row in [header] + rows:
+            for k, cell in enumerate(row[:ncols]):
+                clean = cell.replace("`", "").replace("**", "")
+                words[k].extend(re.split(r"[\s/,(){}]+", clean))
+        for k in range(ncols):
+            longest = max((len(w) for w in words[k] if w), default=0)
+            need = min(MAX_WORD_DASHES, math.ceil(longest * WORD_FACTOR))
+            dashes[k] = max(dashes[k], need, 5)
 
         new_delim = "|" + "|".join(
             _delimiter_cell(d, old) for d, old in zip(dashes, delimiter)

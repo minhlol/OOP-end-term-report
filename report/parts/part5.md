@@ -8,30 +8,30 @@
 
 ```
 OOP-end-term report/
-├── GraphLab.sln                    # 3 project
-├── global.json                     # ghim SDK 10.0.404 (sàn), rollForward: latestPatch
+├── GraphLab.sln                # 3 project
+├── global.json                 # ghim SDK 10.0.404, latestPatch
 ├── src/
-│   ├── GraphLab.Core/              # tầng miền + ứng dụng + lưu trữ (không Avalonia)
-│   │   ├── Model/                  # 15 lớp thực thể + 5 kiểu hỗ trợ
-│   │   ├── Algorithms/             # 3 thuật toán, 2 heuristic, 3 factory
-│   │   ├── Steps/                  # Command + Observer
-│   │   ├── Layout/                 # 3 chiến lược bố trí: radial, layered, force
-│   │   ├── Rendering/              # hình học cạnh, xếp nhãn, hệ toạ độ khung nhìn
-│   │   ├── Persistence/            # IGraphRepository + CSV + JSON
-│   │   ├── Services/               # GraphService (BR9)
-│   │   ├── Error/                  # 3 lớp ngoại lệ
-│   │   └── Util/                   # Fmt
-│   └── GraphLab.App/               # Avalonia: Views, ViewModels, Controls
-│       ├── ViewModels/             # GraphViewModel, ResultViewModel
-│       └── Controls/               # GraphCanvas, GraphRenderer, PlaybackController
-├── tests/GraphLab.Tests/           # 17 tệp kiểm thử, 112 ca
-├── diagrams/                       # nguồn PlantUML (.puml) + graphlab-style.iuml (bảng màu chung)
-├── report/                         # báo cáo Markdown + figures (PNG sinh tự động)
-├── data/graphs/                    # 11 bộ dữ liệu mẫu
-├── scripts/check_evidence.py       # 8 cổng minh chứng
-├── scripts/render-figures.ps1      # sinh lại 7 sơ đồ + 7 ảnh giao diện
-├── docs/                           # DEMO, QA-BANK, GIT-WORKFLOW, HANDOFF-HUNG, evidence/, demo/
-└── dist/                           # sản phẩm đóng gói (không commit)
+│   ├── GraphLab.Core/          # miền + ứng dụng + lưu trữ
+│   │   ├── Model/              # 15 lớp thực thể + 5 kiểu hỗ trợ
+│   │   ├── Algorithms/         # 3 thuật toán, 2 heuristic, 3 factory
+│   │   ├── Steps/              # Command + Observer
+│   │   ├── Layout/             # bố trí: radial, layered, force
+│   │   ├── Rendering/          # hình học cạnh, nhãn, toạ độ
+│   │   ├── Persistence/        # IGraphRepository + CSV + JSON
+│   │   ├── Services/           # GraphService (BR9)
+│   │   ├── Error/              # 3 lớp ngoại lệ
+│   │   └── Util/               # Fmt
+│   └── GraphLab.App/           # Avalonia: Views, ViewModels, Controls
+│       ├── ViewModels/         # GraphViewModel, ResultViewModel
+│       └── Controls/           # GraphCanvas, Renderer, Playback
+├── tests/GraphLab.Tests/       # 17 tệp kiểm thử, 112 ca
+├── diagrams/                   # PlantUML (.puml) + graphlab-style.iuml
+├── report/                     # Markdown + figures/ (PNG sinh tự động)
+├── data/graphs/                # 11 bộ dữ liệu mẫu
+├── scripts/check_evidence.py   # 8 cổng minh chứng
+├── scripts/render-figures.ps1  # sinh 7 sơ đồ + 7 ảnh
+├── docs/                       # DEMO, QA-BANK, GIT-WORKFLOW, evidence/
+└── dist/                       # sản phẩm đóng gói (không commit)
 ```
 
 **Kích thước:** 69 tệp `.cs` trong `src/` (4 131 dòng không trống), 17 tệp kiểm thử, 112 ca kiểm thử.
@@ -41,7 +41,13 @@ OOP-end-term report/
 `global.json`:
 
 ```json
-{ "sdk": { "version": "10.0.404", "rollForward": "latestPatch", "allowPrerelease": false } }
+{
+  "sdk": {
+    "version": "10.0.404",
+    "rollForward": "latestPatch",
+    "allowPrerelease": false
+  }
+}
 ```
 
 Máy phát triển có **ba** SDK (8.0.416, 10.0.101, 10.0.404). Không ghim thì hai máy có
@@ -56,8 +62,9 @@ Avalonia 12.2.1 khai dependency cho cả `net8.0` và `net10.0`.
 ### Đóng gói — một tệp chạy được
 
 ```powershell
-dotnet publish src\GraphLab.App -c Release -r win-x64 --self-contained true `
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+dotnet publish src\GraphLab.App -c Release -r win-x64 `
+  --self-contained true -p:PublishSingleFile=true `
+  -p:IncludeNativeLibrariesForSelfExtract=true `
   -p:EnableCompressionInSingleFile=true -o dist
 ```
 
@@ -157,13 +164,20 @@ về `[0,06; 0,94]` — không có yếu tố ngẫu nhiên nên cùng đồ th�
 **Ảnh sinh bằng lệnh, không chụp màn hình.** Điểm vào `Program` có nhánh:
 
 ```powershell
-GraphLab.App.exe --render out.png small-weighted.csv dijkstra 0   A E --scale 2            # H8a
-GraphLab.App.exe --render out.png small-weighted.csv dijkstra 0.5 A E --scale 2            # H8b
-GraphLab.App.exe --render out.png small-weighted.csv dijkstra 1   A E --scale 2            # H8c
-GraphLab.App.exe --render out.png flow-directed.csv ford-fulkerson 1 s t --scale 2         # H8d
-GraphLab.App.exe --render out.png grid-consistent.csv astar 1 00 04 --scale 2              # H8e
-GraphLab.App.exe --render out.png grid-consistent.csv dijkstra 1 00 04 --scale 2           # H8f
-GraphLab.App.exe --render out.png grid-consistent.csv dijkstra 1 00 04 1 force --scale 2   # H8g
+GraphLab.App.exe --render out.png small-weighted.csv `
+  dijkstra 0 A E --scale 2                                  # H8a
+GraphLab.App.exe --render out.png small-weighted.csv `
+  dijkstra 0.5 A E --scale 2                                # H8b
+GraphLab.App.exe --render out.png small-weighted.csv `
+  dijkstra 1 A E --scale 2                                  # H8c
+GraphLab.App.exe --render out.png flow-directed.csv `
+  ford-fulkerson 1 s t --scale 2                            # H8d
+GraphLab.App.exe --render out.png grid-consistent.csv `
+  astar 1 00 04 --scale 2                                   # H8e
+GraphLab.App.exe --render out.png grid-consistent.csv `
+  dijkstra 1 00 04 --scale 2                                # H8f
+GraphLab.App.exe --render out.png grid-consistent.csv `
+  astar 1 00 04 1 force --scale 2                           # H8g
 ```
 
 Nhánh này gọi **đúng** `GraphViewModel.Run()` rồi `GraphCanvas.Render()` vào một

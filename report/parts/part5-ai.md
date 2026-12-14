@@ -9,7 +9,7 @@ dụng AI có trách nhiệm"*.
 **Phần lớn mã nguồn và bản thảo báo cáo được một trợ lý AI (GitHub Copilot) soạn
 nháp dưới sự chỉ đạo của nhóm.** Nhóm không trình bày đây là công việc tự viết hoàn
 toàn, và cũng không nêu một "tỉ lệ phần trăm" — không có cách đo khách quan cho con
-số đó, nên nêu ra sẽ là một con số bịa.
+số đó, nên nêu ra sẽ là một con số không kiểm chứng được.
 
 Phân định trách nhiệm rõ ràng:
 
@@ -42,9 +42,6 @@ Mọi khẳng định kỹ thuật trong báo cáo phải truy được về m�
 
 ## 3. Những chỗ AI làm sai và nhóm phát hiện
 
-Đây là phần quan trọng nhất của mục này: nó cho thấy việc kiểm chứng có tác dụng
-thật, không phải hình thức.
-
 1. **Dữ liệu A\* đầu tiên không chứng minh được gì.** Bản nháp đặt nguồn và đích ở
    hai góc đối diện của lưới 5×4. Nhóm kiểm bằng mô phỏng: mọi đỉnh đều nằm trên một
    đường đơn điệu, nên `f` bằng nhau ở khắp nơi và A\* chốt đúng 20 đỉnh như Dijkstra
@@ -63,8 +60,8 @@ thật, không phải hình thức.
    cổng 3 báo lệch giữa tổng số ca và số ca có chủ.
 
 Năm lỗi trên đều là lỗi **của bản nháp do AI soạn**, được phát hiện bằng chính bộ
-công cụ nhóm dựng. Nhóm ghi lại vì đó là bằng chứng trung thực nhất về cách AI được
-dùng: như công cụ soạn thảo, không phải nguồn chân lý.
+công cụ nhóm dựng. Nhóm ghi lại vì đó là bằng chứng về cách AI được dùng: như công cụ
+soạn thảo, không phải nguồn chân lý.
 
 ## 4. Giới hạn
 
@@ -85,8 +82,8 @@ bất kỳ đoạn mã nào, và sẽ không dùng câu "phần đó do AI viế
 Chạy lại toàn bộ trên máy thứ hai (Windows 11, .NET SDK 10.0.405) ngày 14–15/12/2026 bằng
 `scripts\get-numbers.ps1 -Save`. Kết quả: `dotnet build` 0 lỗi; `dotnet test` **112 ca,
 0 thất bại**; `check_evidence.py` báo **8 PASS · 0 FAIL** sau commit thứ 10 của tôi
-(`3d4611e`) — trước đó, khi tôi mới có 9 commit, cổng 7 là cổng duy nhất chưa đạt, và
-nhóm ghi đúng như vậy. Số liệu lần chạy trên máy tôi nằm ở `docs/evidence/numbers.txt`.
+(`3d4611e`) — trước đó, khi tôi mới có 9 commit, cổng 7 là cổng duy nhất chưa đạt. Số
+liệu lần chạy trên máy tôi nằm ở `docs/evidence/numbers.txt`.
 
 Đối chiếu tay ba khẳng định dễ sai nhất trong báo cáo:
 

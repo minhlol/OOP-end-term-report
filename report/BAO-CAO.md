@@ -76,57 +76,27 @@ Cột **Mức** phân biệt ba tình trạng: *đầy đủ* (chứng minh ngay
 | 16 | Phụ thuộc qua interface, mở rộng không sửa cũ | IV.4: bảng phụ thuộc; đổi định dạng = 1 dòng; 4 factory | Đầy đủ |
 | 17 | Đóng gói 1 tệp thực thi, chạy trên máy khác | V.1: `dist/GraphLab.App.exe` 47.5 MB, self-contained, chạy từ thư mục copy; cổng 6 | Đầy đủ |
 | 18 | Dữ liệu mẫu + ≥20 test case | V.3: 112 ca (65/47) lấy từ `.trx`; 11 bộ dữ liệu mỗi bộ một vai trò | Đầy đủ |
-| 19 | Ngoại lệ, cấu hình, Git ≥20 commit chia đều | V.4 ngoại lệ đầy đủ; cấu hình: **không cần** (lý do ở V.4); Git: 63 commit, `minhlol` 53 / Hùng 10 — cổng 7 đạt (Phụ lục E.3) | Đầy đủ |
+| 19 | Ngoại lệ, cấu hình, Git ≥20 commit chia đều | V.4 ngoại lệ đầy đủ; cấu hình: **không cần** (lý do ở V.4); Git: 72 commit, `minhlol` 62 / Hùng 10 — cổng 7 đạt (Phụ lục D.3) | Đầy đủ |
 | 20 | Báo cáo, README, kịch bản demo, Git, thuyết trình | Báo cáo + `docs/DEMO.md` + `docs/QA-BANK.md` (40 câu); Git: xem dòng 19 | Đầy đủ |
 
 **Về hai dòng 19–20.** Chúng từng bị đánh "một phần" khi lịch sử Git mới có 9 commit của
 Hùng; sau commit thứ 10 (`3d4611e`) chúng chuyển sang "đầy đủ". Chi tiết cách con số này
-đạt được — kể cả lần lịch sử bị chia hai tên hiển thị và việc gộp lại — ghi ở Phụ lục E.3.
+đạt được — kể cả lần lịch sử bị chia hai tên hiển thị và việc gộp lại — ghi ở Phụ lục D.3.
 
 {{PAGEBREAK}}
 
-# Phụ lục B — Cách kiểm lại báo cáo này
-
-Toàn bộ con số trong báo cáo lấy từ máy, không chép tay:
-
-```powershell
-dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-python scripts\check_evidence.py --strict
-```
-
-Tám cổng của `check_evidence.py`:
-
-| # | Cổng | Kiểm gì |
-|---|---|---|
-| 1 | Điểm vào use case | Mọi `Lớp.Phương thức` trong bảng đặc tả là **thành viên thật trong thân lớp** |
-| 2 | Quy tắc nghiệp vụ | BR01–BR12 mỗi quy tắc có ≥1 ca kiểm thử mang mã |
-| 3 | Số ca kiểm thử | Đọc từ `.trx`; mọi ca **thất bại đều chặn**, kể cả không có Owner |
-| 4 | Sơ đồ lớp | Kiểu, thành viên và **hai đầu quan hệ** khớp mã |
-| 5 | Ranh giới tầng | Core không tham chiếu Avalonia / `GraphLab.App` / `CommunityToolkit.Mvvm` |
-| 6 | Đường dẫn | Không có đường dẫn tuyệt đối trong `src/` |
-| 7 | Git | ≥20 commit, ≥10 mỗi người |
-| 8 | Hình | Mọi ảnh được tham chiếu tồn tại |
-
-**Điều các cổng này không chứng minh** (nhóm ghi rõ để không phóng đại): cổng 1 là kiểm
-tĩnh — một phương thức tồn tại nhưng ném `NotImplementedException` vẫn đạt; cổng 4 không
-kiểm ngữ nghĩa quan hệ UML; cổng 3 không chứng minh các ca kiểm thử có ý nghĩa. Những
-phần đó được kiểm tay và ghi lại ở mục V.7 §2.4 (rà 90 quan hệ, sửa 5 chỗ — ghi chép rà
-tay của nhóm, không có log tự động) và V.3 (mỗi ca kiểm một giá trị cụ thể).
-
-{{PAGEBREAK}}
-
-# Phụ lục C — Kết quả kiểm thử
+# Phụ lục B — Kết quả kiểm thử và cách kiểm lại
 
 {{APPENDIXC}}
 
 {{PAGEBREAK}}
 
-# Phụ lục D — Kịch bản demo 10 phút
+# Phụ lục C — Kịch bản demo 10 phút
 
 {{APPENDIXD}}
 
 {{PAGEBREAK}}
 
-# Phụ lục E — Phân công và hiểu chéo
+# Phụ lục D — Phân công và hiểu chéo
 
 {{APPENDIXE}}

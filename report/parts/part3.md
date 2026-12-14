@@ -4,9 +4,9 @@
 
 ## III.1. Bốn mẫu và lý do chọn
 
-Nhóm chọn **bốn mẫu**, không phải ba (sàn của đề bài) và không phải bảy (mỗi mẫu thêm
-là thêm bề mặt phải bảo vệ trong vấn đáp). Tiêu chí chọn: **mẫu phải giải quyết một vấn
-đề có thật trong bài toán này**, không phải một mẫu có thể gắn vào.
+Nhóm chọn **bốn mẫu** — không phải ba (sàn của đề bài), và không phải bảy: mỗi mẫu thêm
+là một cơ chế phải cài đúng và giải thích được. Tiêu chí chọn là **mẫu phải giải quyết
+một vấn đề có thật trong bài toán này**, không phải một mẫu có thể gắn vào.
 
 | Mẫu | Vấn đề nếu **không** dùng | Mẫu giải quyết gì | Phương án đã loại |
 |---|---|---|---|
@@ -15,25 +15,23 @@ là thêm bề mặt phải bảo vệ trong vấn đáp). Tiêu chí chọn: **
 | **Strategy** | `switch` theo id thuật toán/bố trí nằm rải trong ViewModel, UI và test | Thay thuật toán/bố trí/heuristic khi chạy mà không sửa nơi gọi | Kế thừa cứng: thêm thuật toán phải sửa lớp cha |
 | **Factory** | Nơi gọi phải biết tên lớp cụ thể; thêm thuật toán phải sửa 3 nơi | Ánh xạ id (dữ liệu) sang lớp cài đặt | `if/else` rải rác: chính là vấn đề cần tránh |
 
-### Ba thứ cố ý **không** dùng như mẫu chính
-
-Đây là phần hay bị hỏi nhất, nên nêu lý do thay vì bỏ qua:
+### Những thứ cố ý **không** dùng như mẫu chính
 
 | Cấu trúc | Có trong mã? | Vì sao không phải mẫu chính |
 |---|---|---|
-| **Facade** | `GraphService` là một lớp che 3 lớp (2 repository + `Graph`), nhưng chỉ **một** điểm vào | Muốn gọi là Facade thì phải có hệ thống con phức tạp với nhiều lối vào. Dự án chỉ có một, nên "Facade" ở đây chỉ là một tầng gọi thêm. Báo cáo không nhận danh hiệu mẫu cho nó. |
-| **Template Method** | `ShortestPathAlgorithmBase.Solve()` cố định khung, lớp con override `Priority()`/`Prepare()` | Đúng là Template Method về cơ chế, nhưng giáo trình môn không dạy mẫu này; gọi tên một mẫu người chấm không có trong tài liệu sẽ buộc phải giải thích thêm mà không được điểm thêm. Mô tả bằng cơ chế ("khung cố định, lớp con chỉ đổi hai điểm") là đủ. |
+| **Facade** | `GraphService` là một lớp che 3 lớp (2 repository + `Graph`), nhưng chỉ **một** điểm vào | Muốn gọi là Facade thì phải có hệ thống con phức tạp với nhiều lối vào. Dự án chỉ có một, nên đây chỉ là một tầng gọi thêm. Báo cáo không nhận danh hiệu mẫu cho nó. |
+| **Template Method** | `ShortestPathAlgorithmBase.Solve()` cố định khung, lớp con override `Priority()`/`Prepare()` | Đúng là Template Method về cơ chế, nhưng giáo trình môn không dạy mẫu này; gọi tên một mẫu ngoài tài liệu sẽ buộc phải giải thích thêm mà không được điểm thêm. Mô tả bằng cơ chế ("khung cố định, lớp con chỉ đổi hai điểm") là đủ. |
 | **Repository** | `IGraphRepository` + 2 cài đặt | Cùng lý do: mẫu thuộc PoEAA, không thuộc GoF và không có trong bài giảng. Báo cáo mô tả nó là **trừu tượng hoá lưu trữ**, phục vụ dòng 16 (phụ thuộc qua giao diện), không tính vào số mẫu. |
 | **Singleton** | Không có | Không có nhu cầu đúng-một-thể-hiện; mọi lớp đều được tiêm từ ngoài nên kiểm thử được. |
 | **Adapter** | Không có | Không có hệ thống cũ nào cần chuyển đổi giao diện. Gọi repository là Adapter sẽ là gọi sai tên. |
 
-Vì vậy con số đúng là: **4 mẫu** (Command, Observer, Strategy, Factory) — vượt sàn 3, và
-cả bốn đều có trong bài giảng (Bai 16) nên người chấm đối chiếu được với mã.
+Cả bốn mẫu được đếm đều có trong bài giảng (Bai 16), nên người chấm đối chiếu được với
+mã.
 
 ## III.2. Vai trò từng lớp trong mẫu
 
-Bảng dưới đây là bảng **participant ↔ lớp cụ thể ↔ tệp**. Đây là nội dung trả lời trực
-tiếp cho câu hỏi "vai trò của từng lớp trong sơ đồ Design Pattern là gì".
+Bảng **participant ↔ lớp cụ thể ↔ tệp**. Đây là nội dung trả lời trực tiếp cho câu hỏi
+"vai trò của từng lớp trong sơ đồ Design Pattern là gì".
 
 ### Command
 
@@ -56,12 +54,12 @@ tiếp cho câu hỏi "vai trò của từng lớp trong sơ đồ Design Patter
 
 ### Strategy
 
-Ứng dụng **ba lần**, và đây là bằng chứng nhóm hiểu mẫu chứ không chép một lần:
+Ứng dụng **ba lần**:
 
 | Vai trò | Lần 1 — thuật toán | Lần 2 — heuristic | Lần 3 — bố trí |
 |---|---|---|---|
 | **Strategy** | `IGraphAlgorithm` | `IHeuristic` | `ILayoutStrategy` |
-| **ConcreteStrategy** | `DijkstraAlgorithm`, `AStarAlgorithm`, `FordFulkersonAlgorithm` | `ZeroHeuristic`, `EuclideanHeuristic` | `RadialLayout`, `LayeredLayout` (+ `GridLayout` ở phần mở rộng) |
+| **Concrete Strategy** | `DijkstraAlgorithm`, `AStarAlgorithm`, `FordFulkersonAlgorithm` | `ZeroHeuristic`, `EuclideanHeuristic` | `RadialLayout`, `LayeredLayout` (+ `GridLayout` ở phần mở rộng) |
 | **Context** | `GraphViewModel` | `AStarAlgorithm` (được tiêm hàm ước lượng) | `GraphViewModel` |
 | **Client chọn** | `AlgorithmFactory` | `HeuristicFactory` | `LayoutFactory` |
 
@@ -74,8 +72,7 @@ tiếp cho câu hỏi "vai trò của từng lớp trong sơ đồ Design Patter
 | **Factory** | `AlgorithmFactory`, `HeuristicFactory`, `LayoutFactory` | `Algorithms/`, `Layout/` |
 
 `AlgorithmFactory` là **Simple Factory idiom** (một hàm tĩnh chọn theo id), không phải
-Factory Method của GoF (không có lớp con factory). Nhóm ghi đúng tên để không bị hỏi
-vặn về phân loại.
+Factory Method của GoF (không có lớp con factory).
 
 ## III.3. Cơ chế phối hợp khi chương trình chạy
 
@@ -85,8 +82,10 @@ Phần này trả lời dòng 11: *"cài đặt đúng cơ chế phối hợp (�
 
 ```csharp
 // GraphViewModel.Run()
-var algorithm = AlgorithmFactory.Create(SelectedAlgorithmId, SelectedHeuristicId);
-var run = algorithm.Solve(_graph, parameters, Recorder);   // gọi qua IGraphAlgorithm
+var algorithm = AlgorithmFactory.Create(
+    SelectedAlgorithmId, SelectedHeuristicId);
+var run = algorithm.Solve(                   // gọi qua giao diện
+    _graph, parameters, Recorder);
 ```
 
 Biến `algorithm` có kiểu `IGraphAlgorithm`; `Solve` phân giải tới `ShortestPathAlgorithmBase.Solve`
@@ -112,22 +111,23 @@ Notify();
 `ResidualArc.ResidualCapacity`. Nhờ vậy cùng một recorder phục vụ cả trạng thái hiển thị
 và trạng thái mạng thặng dư **mà không cần biết về chúng**.
 
-Điểm tinh tế đáng nêu trong vấn đáp: `FlowStateStep` kiểm **mọi** cung trước khi sửa
-**cung đầu tiên** (`EnsureState`), nên một bước cũ áp lên trạng thái khác sẽ ném `BR10`
-và **không để lại trạng thái nửa vời**. Áp dụng có tính nguyên tử, hoàn tác cũng vậy.
+`FlowStateStep` kiểm **mọi** cung trước khi sửa **cung đầu tiên** (`EnsureState`), nên
+một bước cũ áp lên trạng thái khác sẽ ném `BR10` và **không để lại trạng thái nửa vời**.
+Áp dụng có tính nguyên tử, hoàn tác cũng vậy.
 
 ### Khởi tạo — nơi duy nhất biết tên lớp cụ thể
 
 ```csharp
 // AlgorithmFactory.Create
 "dijkstra"        => new DijkstraAlgorithm(),
-"astar" or "a*"   => new AStarAlgorithm(HeuristicFactory.Create(heuristicId)),
+"astar" or "a*"   => new AStarAlgorithm(
+    HeuristicFactory.Create(heuristicId)),
 "ford-fulkerson"  => new FordFulkersonAlgorithm(),
 ```
 
 Toàn bộ `new` của tầng thuật toán nằm trong **ba factory**. Đây là hệ quả trực tiếp của
-việc dùng id dạng **dữ liệu** thay vì `if/else` rải trong UI — và là điều kiện để
-Bảng III.4 đo được chi phí mở rộng.
+việc dùng id dạng **dữ liệu** thay vì `if/else` rải trong UI — và là điều kiện để bảng
+ở mục III.4 đo được chi phí mở rộng.
 
 ### Luồng phối hợp đầy đủ
 
@@ -169,8 +169,8 @@ Muốn thêm Bellman–Ford: viết `BellmanFordAlgorithm : IGraphAlgorithm` (ho
 
 ### Phép đo 2 — thêm một bố trí (đã làm thật)
 
-Nhóm đã thực hiện phép đo này chứ không chỉ nói, **ba lần** (lần thứ ba là bố trí lực ở
-mục V.2). Bản mở rộng nằm ở `docs/demo/` và trên nhánh `demo/grid-layout`:
+Nhóm đã thực hiện phép đo này **ba lần** (lần thứ ba là bố trí lực ở mục V.2). Bản mở
+rộng nằm ở `docs/demo/` và trên nhánh `demo/grid-layout`:
 
 | Tệp | Loại | Số dòng |
 |---|---|---|
@@ -182,11 +182,10 @@ mục V.2). Bản mở rộng nằm ở `docs/demo/` và trên nhánh `demo/grid
 xanh) — kể cả ca kiểm "factory liệt kê đúng những gì nó tạo được", vì ca đó đối chiếu hai
 chiều chứ không ghim số lượng.
 
-Câu kết luận có thể bảo vệ: *"Chi phí thêm một bố trí là một lớp và một dòng đăng ký.
-Nếu `GraphViewModel` viết `switch (layoutId)` thì mỗi lần thêm bố trí phải sửa ViewModel,
-và mỗi bố trí mới là một nhánh phải kiểm thử lại thủ công."* Bố trí `force` ở mục V.2 đi
-đúng con đường đó: thêm một lớp, một dòng trong factory, và giao diện tự có thêm lựa chọn —
-`GraphViewModel.LayoutIds` đọc từ `LayoutFactory.SupportedIds`, không giữ mảng cứng.
+Chi phí thêm một bố trí là một lớp và một dòng đăng ký. Nếu `GraphViewModel` viết
+`switch (layoutId)` thì mỗi bố trí mới phải sửa ViewModel. Bố trí `force` ở mục V.2 đi
+đúng con đường đó: thêm một lớp, một dòng trong factory, và giao diện tự có thêm lựa chọn
+— `GraphViewModel.LayoutIds` đọc từ `LayoutFactory.SupportedIds`, không giữ mảng cứng.
 
 ### Phép đo 3 — chi phí của chính Command (mặt trái)
 
@@ -198,12 +197,11 @@ và mỗi bố trí mới là một nhánh phải kiểm thử lại thủ công
 | Timeline vừa là dữ liệu vừa là lời giải thích | Lỗi `Undo()` **không ném ngoại lệ** — chỉ tua sai |
 | Hoàn tác **một bước** O(|Δ|) — chỉ chạm đúng ô bước đó đổi; tua qua k bước là O(k·|Δ|), vẫn không chạy lại thuật toán | 5 lớp bước + 11 ca kiểm thử để bảo đảm BR10 |
 
-Đây là lý do `StepRecorder` và các lớp bước chiếm tỉ lệ lớn nhất trong bộ kiểm thử.
+Vì vậy `StepRecorder` và các lớp bước chiếm tỉ lệ lớn nhất trong bộ kiểm thử.
 
 ### Phép đo 4 — số đỉnh chốt: A\* so với Dijkstra
 
-Không phải phép đo pattern, nhưng là phép đo **hiệu quả của Strategy lần 2 (heuristic)**,
-và là điều dễ bị hiểu sai nhất:
+Phép đo **hiệu quả của Strategy lần 2 (heuristic)**:
 
 | Bộ dữ liệu | Cặp đỉnh | Dijkstra | A\* + Euclid | Chi phí |
 |---|---|---:|---:|---:|
@@ -213,12 +211,8 @@ và là điều dễ bị hiểu sai nhất:
 
 Hàng thứ hai là điều **phải** nói: A\* **không** luôn chốt ít đỉnh hơn. Khi nguồn và đích
 ở hai góc đối diện, mọi đỉnh đều nằm trên một đường đơn điệu nên `f` bằng nhau ở khắp
-nơi và A\* không cắt được gì. Đây là phát hiện của chính nhóm khi kiểm bộ dữ liệu đầu
-tiên (xem Phần V, mục AI), và là lý do báo cáo chỉ phát biểu khẳng định **có điều kiện**:
+nơi và A\* không cắt được gì. Vì vậy báo cáo chỉ phát biểu khẳng định **có điều kiện**:
 *"trên lưới, với cặp đỉnh `00 → 04`, A\* chốt ít hơn Dijkstra 6 đỉnh"* — không phải
-"trên mọi đồ thị".
-
-Nguyên nhân hình học: với chi phí mỗi cạnh bằng nhau và heuristic Euclid, `f(n) = g(n) + h(n)`
-bằng đúng chi phí đường tối ưu với **mọi** đỉnh nằm trên một đường đơn điệu từ nguồn tới
-đích. Những đỉnh đó là "bắt buộc" — A\* không có cơ sở để nghi ngờ chúng, nên nó chốt
-đúng chúng. Chỉ những đỉnh đi vòng mới có `f >` tối ưu, và chỉ chúng bị cắt.
+"trên mọi đồ thị". Lý do hình học: với chi phí mỗi cạnh bằng nhau và heuristic Euclid,
+`f(n) = g(n) + h(n)` bằng đúng chi phí đường tối ưu với mọi đỉnh nằm trên đường đơn điệu
+từ nguồn tới đích; chỉ đỉnh đi vòng mới có `f` lớn hơn, và chỉ chúng bị cắt.

@@ -4,41 +4,34 @@
 
 ## II.1. Kiến trúc bốn tầng
 
-![Hình H2 — kiến trúc bốn tầng và chiều phụ thuộc một chiều](../figures/layers.png){width=70%}
+![Hình H2 — kiến trúc bốn tầng và chiều phụ thuộc một chiều](../figures/layers.png){width=88%}
 
 *Hình H2 — bốn tầng và chiều phụ thuộc một chiều. Nguồn `diagrams/layers.puml`.*
 
-| Tầng | Thư mục / namespace | Trách nhiệm | Được phép phụ thuộc |
-|---|---|---|---|
-| 1. Trình bày | `GraphLab.App` (`Views`, `ViewModels`, `Controls`) | Bố trí màn hình, đồng hồ phát lại, vẽ | 2, 3, 4 |
-| 2. Ứng dụng | `GraphLab.Core/Services` | Điều phối một use case trọn vẹn | 3, 4 |
-| 3. Miền | `GraphLab.Core/{Model, Algorithms, Steps, Layout, Rendering}` | Thực thể, thuật toán, bước hoàn tác, bố trí, hình học vẽ | 3 |
-| 4. Lưu trữ | `GraphLab.Core/Persistence` | Đọc/ghi CSV và JSON | 3 |
+| Tầng (thư mục / namespace) | Trách nhiệm | Được phép phụ thuộc |
+|---|---|---|
+| 1. Trình bày — `GraphLab.App` (`Views`, `ViewModels`, `Controls`) | Bố trí màn hình, đồng hồ phát lại, vẽ | 2, 3, 4 |
+| 2. Ứng dụng — `GraphLab.Core/Services` | Điều phối một use case trọn vẹn | 3, 4 |
+| 3. Miền — `GraphLab.Core/{Model, Algorithms, Steps, Layout, Rendering}` | Thực thể, thuật toán, bước hoàn tác, bố trí, hình học vẽ | 3 |
+| 4. Lưu trữ — `GraphLab.Core/Persistence` | Đọc/ghi CSV và JSON | 3 |
 
-Chiều phụ thuộc: **1 → 2 → 3**, **2 → 4**, **4 → 3**. Không có chiều ngược:
-tầng miền không biết tầng ứng dụng tồn tại, tầng lưu trữ không biết tầng ứng dụng.
+Chiều phụ thuộc: **1 → 2 → 3**, **2 → 4**, **4 → 3**. Không có chiều ngược: tầng miền
+không biết tầng ứng dụng tồn tại, tầng lưu trữ không biết tầng ứng dụng.
 
 **Vì sao hình học vẽ nằm ở tầng miền.** `GraphLab.Core/Rendering` chứa `Vector2`,
-`EdgeCurve`, `LabelLayout`, `ViewportTransform` — toàn bộ phép tính vị trí cạnh, vị trí
-nhãn và đổi hệ toạ độ. Chúng **không** dùng một kiểu nào của Avalonia, nên kiểm thử được
-bằng số thuần (12 ca trong `RenderingGeometryTests`), và nhờ vậy lớp vẽ ở tầng 1 chỉ còn
-việc dịch `Vector2` sang `Point` rồi gọi `DrawingContext`. Nếu đặt phần này ở tầng 1 thì
-"nhãn có đè nhau không" và "zoom có giữ đúng điểm dưới con trỏ không" chỉ kiểm được bằng
-mắt — đúng thứ mà đồ án muốn tránh.
+`EdgeCurve`, `LabelLayout`, `ViewportTransform` — phép tính vị trí cạnh, vị trí nhãn và
+đổi hệ toạ độ. Chúng **không** dùng kiểu nào của Avalonia, nên kiểm thử được bằng số
+thuần (12 ca trong `RenderingGeometryTests`). Lớp vẽ ở tầng 1 chỉ còn việc dịch `Vector2`
+sang `Point` rồi gọi `DrawingContext`. Nếu đặt phần này ở tầng 1 thì "nhãn có đè nhau
+không" và "zoom có giữ đúng điểm dưới con trỏ không" chỉ kiểm được bằng mắt.
 
 **Vị trí đặt giao diện.** `IGraphRepository` khai báo **trong tầng lưu trữ** và
 `GraphService` (tầng 2) phụ thuộc **giao diện** đó — đây là chiều 2 → 4, không phải
-"tầng ứng dụng nằm trong tầng lưu trữ". Cách khác (đặt `IGraphRepository` ở tầng ứng
-dụng) sẽ đảo chiều 4 → 2, và khi đó tầng lưu trữ buộc phải biết tầng ứng dụng.
+"tầng ứng dụng nằm trong tầng lưu trữ". Đặt `IGraphRepository` ở tầng ứng dụng sẽ đảo
+chiều thành 4 → 2, và khi đó tầng lưu trữ buộc phải biết tầng ứng dụng.
 
-**Bốn tầng này được kiểm bằng máy, không bằng lời khai:**
-
-- Cổng 5 (`scripts/check_evidence.py`) đọc mọi tệp `.cs` trong `GraphLab.Core` và báo
-  lỗi nếu thấy `Avalonia`, `GraphLab.App` hay `CommunityToolkit.Mvvm`. Hiện tại **0 vi phạm**.
-- Cổng 6 báo lỗi nếu có đường dẫn tuyệt đối trong `src/`.
-
-Hệ quả thực dụng: **112 ca kiểm thử chạy mà không khởi tạo Avalonia**, nên kiểm thử nhanh
-(≈100 ms) và không phụ thuộc môi trường đồ hoạ.
+Ranh giới này được kiểm tự động bởi cổng 5 (mục I.6): Core không có một tham chiếu nào
+tới Avalonia, và 112 ca kiểm thử chạy mà không khởi tạo Avalonia.
 
 ## II.2. Sơ đồ lớp
 
@@ -46,8 +39,7 @@ Hệ quả thực dụng: **112 ca kiểm thử chạy mà không khởi tạo A
 
 *Hình H3 — sơ đồ lớp tổng thể: 68 kiểu, 206 thành viên, 90 quan hệ. Nguồn `diagrams/class-diagram.puml`.*
 
-Sơ đồ lớp chuẩn của báo cáo (68 kiểu, 206 thành viên, 90 quan hệ). Mọi mục sau đây trích
-"Hình H3", không vẽ lại. Nguồn `diagrams/class-diagram.puml`.
+Sơ đồ lớp chuẩn của báo cáo. Mọi mục sau đây trích "Hình H3", không vẽ lại.
 
 Sơ đồ vẽ **đủ 68 kiểu** trong mã nguồn, chia 9 gói: Domain (15 thực thể), Support (5 kiểu
 hỗ trợ), Algorithms (10), Steps (9), Layout (6), Rendering (7), Persistence & Service (5),
@@ -75,40 +67,24 @@ sai ở bản nháp đầu:
 
 ### Vì sao 68 kiểu, không phải ít hơn
 
-Số lớp chỉ đáng bàn khi mỗi lớp có một lý do đổi riêng. Bốn phép thử gộp:
-
-1. **Gộp 5 lớp bước.** Mỗi lớp giữ đúng dữ liệu `Undo()` của nó cần:
-   `FlowStateStep` giữ sức chứa dư **trước và sau** của từng `ResidualArc`;
-   `VertexStateStep` giữ hai `VertexVisualState`. Gộp lại thì mọi bước mang hợp của mọi
-   trường và `Undo()` phải rẽ nhánh theo loại — đúng thứ Command sinh ra để loại bỏ.
-2. **Gộp 3 thuật toán.** Chúng khác cấu trúc dữ liệu và điều kiện dừng: Dijkstra/A\*
-   dùng hàng đợi ưu tiên trên `DistanceLabel`; Ford–Fulkerson dùng DFS trên
-   `ResidualNetwork`. Gộp thì `Solve()` thành một khối `switch`.
-3. **Gộp `ShortestPathRun` với `MaxFlowRun`.** Không có trường chung: một bên là
-   `GraphPath` + số đỉnh chốt, một bên là `Augmentations` + `MinimumCut`. Gộp thì một
-   nửa số trường luôn `null`.
-4. **Gộp CSV với JSON.** Mỗi lớp là một bộ phân tích cú pháp; gộp thì phép chọn theo
-   đuôi tệp tràn vào tầng ứng dụng thay vì nằm ở biên.
+Số lớp chỉ đáng bàn khi mỗi lớp có một lý do đổi riêng. Tiêu chí giữ một lớp: nó làm
+được ít nhất một trong năm việc — (1) tách một lý do đổi độc lập; (2) đặt ranh giới kiến
+trúc giữa hai tầng; (3) gói một bất biến có nghĩa; (4) cho phép thay thế hoặc kiểm thử;
+(5) chặn một phụ thuộc sai chiều giữa các tầng. Lớp chỉ bọc lớp khác mà không thêm việc
+nào trong năm việc trên là ứng viên để bỏ.
 
 Chỗ nào gộp được thì đã gộp: `AbstractStep` không tồn tại (5 lớp bước cài thẳng
-`IGraphStep`); `Node` trong hàng đợi là một tuple, không phải lớp (`PriorityEntry` đã
-bị bỏ — lý do ở mục III.1).
+`IGraphStep`); `Node` trong hàng đợi là một tuple, không phải lớp (`PriorityEntry` đã bị
+bỏ theo đúng tiêu chí trên).
 
-**Tiêu chí giữ một lớp.** Một lớp được giữ khi nó làm được ít nhất một trong năm việc
-sau: (1) tách một lý do đổi độc lập; (2) đặt ranh giới kiến trúc giữa hai tầng; (3) gói
-một bất biến có nghĩa; (4) cho phép thay thế hoặc kiểm thử; (5) chặn một phụ thuộc
-không đúng chiều giữa các tầng. Một lớp chỉ bọc lớp khác mà không thêm việc nào trong
-năm việc trên là ứng viên để bỏ — `AbstractStep` và `PriorityEntry` là hai chỗ đã bỏ
-theo đúng tiêu chí này.
-
-**Bỏ một nhóm thì mất gì.** Bảng dưới nói theo nhóm cơ chế, để câu hỏi "sao không ít
-hơn" có câu trả lời cụ thể thay vì "cần thiết":
+Bảng dưới nói theo nhóm cơ chế: bỏ nhóm đó thì trách nhiệm gì biến mất.
 
 | Nhóm cơ chế | Trách nhiệm mất đi nếu bỏ nhóm |
 |---|---|
-| **Steps** — `IGraphStep`, 5 lớp bước, `StepRecorder`, `IStepObserver`, `VisualizationState`, `TimelineSnapshot` | Không còn đối tượng nào để tua lui; gộp 5 lớp bước thành một thì `Undo()` phải rẽ nhánh theo loại — đúng thứ Command sinh ra để loại bỏ |
-| **Algorithms** — `IGraphAlgorithm`, `ShortestPathAlgorithmBase` + hai lớp con, `FordFulkersonAlgorithm`, hai heuristic, ba factory, `DistanceLabel`, `ResidualNetwork`, `ResidualArc` | Lời gọi thuật toán rơi về `switch` theo id nằm trong ViewModel; mạng thặng dư mất ranh giới riêng (BR5) |
-| **Persistence & Service** — `IGraphRepository`, `CsvGraphRepository`, `JsonGraphRepository`, `GraphService`, `Fmt` | Tầng trình bày đọc/ghi tệp trực tiếp; đổi định dạng chạm tầng ứng dụng và BR9 (nạp lỗi không thay đồ thị) không còn nơi cài |
+| **Steps** — `IGraphStep`, 5 lớp bước, `StepRecorder`, `IStepObserver`, `VisualizationState`, `TimelineSnapshot` | Không còn đối tượng nào để tua lui. Mỗi lớp bước giữ đúng dữ liệu `Undo()` của nó cần (`FlowStateStep` giữ sức chứa dư trước/sau; `VertexStateStep` giữ hai `VertexVisualState`); gộp 5 lớp thì mọi bước mang hợp của mọi trường và `Undo()` phải rẽ nhánh theo loại |
+| **Algorithms** — `IGraphAlgorithm`, `ShortestPathAlgorithmBase` + hai lớp con, `FordFulkersonAlgorithm`, hai heuristic, ba factory, `DistanceLabel`, `ResidualNetwork`, `ResidualArc` | Lời gọi thuật toán rơi về `switch` theo id trong ViewModel. Ba thuật toán khác cấu trúc dữ liệu và điều kiện dừng (hàng đợi ưu tiên so với DFS trên mạng thặng dư), nên gộp thì `Solve()` thành một khối `switch`; mạng thặng dư cũng mất ranh giới riêng (BR5) |
+| **AlgorithmRun** — `ShortestPathRun`, `MaxFlowRun` | Hai lớp con không có trường chung (`GraphPath` + số đỉnh chốt so với `Augmentations` + `MinimumCut`); gộp thì một nửa số trường luôn `null` |
+| **Persistence & Service** — `IGraphRepository`, `CsvGraphRepository`, `JsonGraphRepository`, `GraphService`, `Fmt` | Tầng trình bày đọc/ghi tệp trực tiếp; phép chọn theo đuôi tệp tràn vào tầng ứng dụng thay vì nằm ở biên; đổi định dạng chạm tầng ứng dụng và BR9 không còn nơi cài |
 | **Layout** — `ILayoutStrategy`, ba lớp bố trí, `LayoutFactory`, `LayoutResult` | Mỗi lần thêm bố trí phải sửa ViewModel thay vì thêm lớp (III.4, phép đo 2) |
 | **Rendering** — `GraphRenderer`, `EdgeCurve`, `EdgeCurveBuilder`, `LabelLayout`, `GraphCanvas` | Phép vẽ không tách khỏi control nên không kiểm được nếu không dựng Avalonia |
 | **Presentation** — `GraphViewModel`, `ResultViewModel`, `PlaybackController`, `MainWindow`, `ObservableObjectBase` | Mất chỗ duy nhất biết cả service lẫn canvas; hoặc service bị kéo xuống control, phạm ranh giới tầng (cổng 5) |
@@ -146,25 +122,25 @@ Ngược lại `GraphPath` ◇── `Vertex` là kết tập: `GraphPath` chỉ
 
 ### Vì sao `ShortestPathAlgorithmBase` là lớp trừu tượng, không phải giao diện
 
-Có ba thuật toán nhưng chỉ **hai** chia sẻ khung vòng lặp (Dijkstra và A\*);
-Ford–Fulkerson có cấu trúc hoàn toàn khác. Về cơ chế, lớp cơ sở trừu tượng này là
-**Template Method**: `Solve()` cố định khung vòng lặp, hai lớp con chỉ điền hai điểm biến
-thiên (`Priority`, `Prepare`). Đặt khung vào lớp cơ sở để không phải chép vòng lặp hai
-lần và không nhét Ford–Fulkerson vào một khung không liên quan. Một thiết kế chỉ có giao
-diện vẫn làm được, nhưng phải thêm một cơ chế khác (lớp trợ giúp hoặc phương thức dùng
-chung) để chia sẻ phần cài đặt — tức thêm một cộng sự không có lý do đổi riêng:
+Có ba thuật toán nhưng chỉ **hai** chia sẻ khung vòng lặp (Dijkstra và A\*); Ford–Fulkerson
+có cấu trúc hoàn toàn khác. Về cơ chế, lớp cơ sở trừu tượng này là **Template Method**:
+`Solve()` cố định khung vòng lặp, hai lớp con chỉ điền hai điểm biến thiên (`Priority`,
+`Prepare`). Cách này tránh chép vòng lặp hai lần và không nhét Ford–Fulkerson vào một khung
+không liên quan. Một thiết kế chỉ có giao diện vẫn làm được, nhưng phải thêm một cơ chế
+khác (lớp trợ giúp hoặc phương thức dùng chung) để chia sẻ phần cài đặt — tức thêm một
+cộng sự không có lý do đổi riêng.
 
-``
+```
 IGraphAlgorithm
-   ├── ShortestPathAlgorithmBase (abstract: vòng lặp, lazy deletion, dựng đường)
-   │      ├── DijkstraAlgorithm      (Priority = g)
-   │      └── AStarAlgorithm         (Priority = g + h; Prepare → BR7)
+   ├── ShortestPathAlgorithmBase (abstract: vòng lặp, dựng đường)
+   │      ├── DijkstraAlgorithm   (Priority = g)
+   │      └── AStarAlgorithm      (Priority = g + h; Prepare → BR7)
    └── FordFulkersonAlgorithm
-``
+```
 
-Bản nháp đầu tiên cho `AStarAlgorithm : DijkstraAlgorithm` — sai về ngữ nghĩa ("A\* **là một**
+Bản nháp đầu cho `AStarAlgorithm : DijkstraAlgorithm`, sai ngữ nghĩa ("A\* là một
 Dijkstra" không đúng) và là phản ví dụ về nguyên lý thay thế được. Đổi sang lớp cơ sở
-trừu tượng, `DijkstraAlgorithm` còn 9 dòng.
+trừu tượng, `DijkstraAlgorithm` chỉ còn 9 dòng.
 
 ## II.4. Bốn sơ đồ tương tác
 
@@ -173,35 +149,33 @@ thật trong mã.
 
 ### H4 — Chạy Dijkstra từ lúc bấm nút tới lần vẽ lại (UC4 + UC5)
 
-![Hình H4 — tuần tự: chạy Dijkstra từ nút bấm tới lần vẽ lại](../figures/run-dijkstra.png){width=92%}
+![Hình H4 — tuần tự: chạy Dijkstra từ nút bấm tới lần vẽ lại](../figures/run-dijkstra.png){width=100%}
 
 *Hình H4 — chạy Dijkstra từ nút bấm tới lần vẽ lại. Nguồn `diagrams/sequence/run-dijkstra.puml`.*
 
 Thứ tự then chốt: `Solve()` **kiểm dữ liệu trước** (`graph.Validate()` → BR1,
-`parameters.ValidateFor()` → BR6), rồi mới vào vòng lặp; mọi bước đều đi qua
-`StepRecorder.Record`, nên timeline và trạng thái hiển thị **không thể lệch nhau**.
+`parameters.ValidateFor()` → BR6), rồi mới vào vòng lặp. Mọi bước đều đi qua
+`StepRecorder.Record`, nên timeline và trạng thái hiển thị không thể lệch nhau.
 
-Điểm dễ sai khi đọc sơ đồ: `Settle()` sinh **hai** bước cho mỗi đỉnh được chốt — một
-`VertexStateStep` (nhãn + cờ đã chốt) và một `MetricUpdateStep` (số đỉnh đã chốt). Vì
-vậy `TotalSteps` lớn hơn số đỉnh chốt, và thanh tua dài hơn số đỉnh.
+`Settle()` sinh **hai** bước cho mỗi đỉnh được chốt — một `VertexStateStep` (nhãn + cờ đã
+chốt) và một `MetricUpdateStep` (số đỉnh đã chốt). Vì vậy `TotalSteps` lớn hơn số đỉnh
+chốt, và thanh tua dài hơn số đỉnh.
 
 ### H5 — Tua lui và kéo thanh tua (UC5)
 
-![Hình H5 — tuần tự: tua lui và kéo thanh tua](../figures/undo-seek.png){height=19cm}
+![Hình H5 — tuần tự: tua lui và kéo thanh tua](../figures/undo-seek.png){height=18cm}
 
 *Hình H5 — tua lui và kéo thanh tua. Nguồn `diagrams/sequence/undo-seek.puml`.*
 
-Điều sơ đồ này chứng minh: **đường tua lui không đi qua `Solve()`**. Timeline là **bản
-ghi** của một lần chạy, không phải lần chạy lại. Hệ quả: tính tất định chỉ cần đúng một
-lần (lúc ghi); điều kiện còn lại là từng cặp `Apply()/Undo()` phải đúng (BR10).
-
-Đây cũng là **điểm yếu cố hữu** của thiết kế, và nhóm ghi rõ: nếu một `Undo()` sai,
-chương trình không ném ngoại lệ nào — nó chỉ tua lại sai. Vì vậy `StepRecorder` và 5 lớp
-bước chiếm phần lớn ca kiểm thử (11 ca).
+Sơ đồ này chứng minh **đường tua lui không đi qua `Solve()`**. Timeline là **bản ghi**
+của một lần chạy, không phải lần chạy lại: tính tất định chỉ cần đúng một lần (lúc ghi),
+và điều kiện còn lại là từng cặp `Apply()/Undo()` phải đúng (BR10). Đây cũng là điểm yếu
+cố hữu của thiết kế: nếu một `Undo()` sai, chương trình không ném ngoại lệ nào — nó chỉ
+tua lại sai. Vì vậy `StepRecorder` và 5 lớp bước chiếm phần lớn ca kiểm thử (11 ca).
 
 ### H6 — Ford–Fulkerson trên mạng thặng dư (UC4)
 
-![Hình H6 — tuần tự: Ford–Fulkerson trên mạng thặng dư](../figures/ford-fulkerson.png){width=92%}
+![Hình H6 — tuần tự: Ford–Fulkerson trên mạng thặng dư](../figures/ford-fulkerson.png){width=100%}
 
 *Hình H6 — Ford–Fulkerson trên mạng thặng dư. Nguồn `diagrams/sequence/ford-fulkerson.puml`.*
 
@@ -209,14 +183,14 @@ Hai chi tiết quan trọng:
 
 1. `ResidualNetwork.From` kiểm **BR5** ngay ở hàm dựng, trước khi thuật toán chạy — nhờ
    vậy vòng lặp không phải kiểm lại "cạnh này có sức chứa không".
-2. Trước vòng lặp, thuật toán ghi **nhãn `0/sức chứa` cho mọi cạnh**. Nếu thiếu bước này,
-   cạnh chưa từng được đẩy luồng sẽ không có nhãn và canvas sẽ vẽ trọng số `0` — vô
-   nghĩa trên mạng luồng. Lỗi này có thật trong bản nháp đầu, phát hiện bằng ca kiểm thử
+2. Trước vòng lặp, thuật toán ghi **nhãn `0/sức chứa` cho mọi cạnh**. Nếu thiếu, cạnh
+   chưa từng được đẩy luồng sẽ không có nhãn và canvas vẽ trọng số `0` — vô nghĩa trên
+   mạng luồng. Lỗi này có thật trong bản nháp đầu, phát hiện bằng ca kiểm thử
    `FordFulkerson_FlowConservation_HoldsOnEveryEdgeLabel`.
 
 ### H7 — Hoạt động: nạp tệp có xử lý lỗi (UC1)
 
-![Hình H7 — hoạt động: nạp tệp có xử lý lỗi](../figures/load-graph.png){height=18cm}
+![Hình H7 — hoạt động: nạp tệp có xử lý lỗi](../figures/load-graph.png){height=16cm}
 
 *Hình H7 — hoạt động nạp tệp có nhánh lỗi. Nguồn `diagrams/activity/load-graph.puml`.*
 

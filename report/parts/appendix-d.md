@@ -10,10 +10,3 @@ Kịch bản đầy đủ ở `docs/DEMO.md`. Bảng dưới đây là bản rú
 | 7:00–8:00 | `malformed.csv` rồi mở lại `small-weighted` | báo **dòng 5**; đồ thị cũ còn nguyên (BR9) |
 | 8:00–9:00 | `dotnet test`, `check_evidence.py`, chạy `dist/GraphLab.App.exe` từ thư mục copy | **112/112**, tám cổng đạt |
 | 9:00–10:00 | Nhánh `demo/grid-layout`: `git diff --stat master` | **3 tệp, +119 −2**, 116 ca xanh |
-
-Hai câu chốt bắt buộc thuộc lòng:
-
-1. *"A\* chỉ cắt đỉnh khi `w(u,v) ≥ d(u,v)`; không thoả thì chương trình từ chối, không
-   tự thay bằng `h = 0` — nếu thay ngầm thì kết luận 'A\* cắt được đỉnh' sẽ thành sai."*
-2. *"Mạng thặng dư dựng mới cho mỗi lần chạy, nên chạy lại ba thuật toán trên cùng một
-   đồ thị vẫn đúng."*

@@ -8,16 +8,14 @@
 
 ### Trừu tượng hoá — bốn hợp đồng
 
-| Giao diện | Trừu tượng hoá cái gì | Số thành viên | Ai cài |
-|---|---|---:|---|
-| `IGraphAlgorithm` | "một thuật toán chạy được trên đồ thị" | 3 | 3 lớp (qua lớp cơ sở) |
-| `IGraphRepository` | "một định dạng tệp đọc/ghi được" | 2 | 2 lớp |
-| `ILayoutStrategy` | "một cách bố trí đỉnh" | 3 | 3 lớp |
-| `IStepObserver` | "một view muốn biết timeline đổi" | 1 | 2 lớp |
+| Giao diện | Trừu tượng hoá cái gì | Ai cài |
+|---|---|---|
+| `IGraphAlgorithm` | "một thuật toán chạy được trên đồ thị" | 3 lớp (qua lớp cơ sở) |
+| `IGraphRepository` | "một định dạng tệp đọc/ghi được" | 2 lớp |
+| `ILayoutStrategy` | "một cách bố trí đỉnh" | 3 lớp |
+| `IStepObserver` | "một view muốn biết timeline đổi" | 2 lớp |
 
-Giao diện được giữ **nhỏ có chủ ý**: `IStepObserver` có đúng 1 phương thức, `IGraphStep`
-đúng 3 (`Apply`, `Undo`, `Description`). Giao diện nhỏ làm lớp cài dễ viết và giảm nguy
-cơ phải sửa mọi lớp cài khi thêm thành viên.
+(Số thành viên của từng giao diện ở bảng "Giao diện nhỏ", mục IV.3.)
 
 Minh hoạ tách **đặc tả** khỏi **cài đặt**: `GraphViewModel.Run` không biết nó đang chạy
 Dijkstra hay Ford–Fulkerson; nó chỉ biết `IGraphAlgorithm`. Ba thuật toán có cấu trúc dữ
@@ -36,9 +34,8 @@ phải có một dòng `if` nào.
 | `GraphService` | `Current` có setter **private** | Chỉ đổi ở nhánh thành công của `Load` (BR9) |
 
 **Điểm đáng nêu:** `Graph` trả `IReadOnlyList<Vertex>` chứ không trả `List<Vertex>`. Nếu
-trả `List`, người dùng có thể thêm đỉnh vòng qua `Graph.AddVertex` và phá vỡ bất biến id duy nhất mà
-`AddVertex` bảo vệ. Đóng gói ở đây không phải "cho vui" — nó là điều kiện để BR1 có giá
-trị.
+trả `List`, người dùng có thể thêm đỉnh vòng qua `Graph.AddVertex` và phá vỡ bất biến id
+duy nhất mà `AddVertex` bảo vệ. Đóng gói ở đây là điều kiện để BR1 có giá trị.
 
 **Đóng gói không đồng nghĩa với "mọi thứ private".** `VisualizationState` có setter
 công khai (`SetVertex`, `SetEdge`) vì nó **là** đối tượng nhận của Command: các lớp bước
@@ -47,8 +44,8 @@ phải ghi được vào nó. Cái được che ở đây là **ai** giữ tham 
 
 ### Nơi kiểm quy tắc — nguyên tắc đã dùng
 
-Hàm dựng chỉ giữ **bất biến cục bộ** (một mình đối tượng quyết định được). Quy tắc phụ
-thuộc ngữ cảnh nằm ở nơi có đủ ngữ cảnh:
+Nguyên tắc (đã nêu ở I.5): hàm dựng chỉ giữ **bất biến cục bộ**; quy tắc phụ thuộc ngữ
+cảnh nằm ở nơi có đủ ngữ cảnh. Bảng dưới cho từng quy tắc.
 
 | Quy tắc | Nơi kiểm | Vì sao không ở hàm dựng |
 |---|---|---|
@@ -56,12 +53,12 @@ thuộc ngữ cảnh nằm ở nơi có đủ ngữ cảnh:
 | BR1, BR2 (id, hai đầu mút) | `Graph.AddVertex`, `Graph.AddEdge` | Cần biết **toàn bộ** đồ thị mới quyết định được id có trùng |
 | BR5 (có hướng + toàn `FlowEdge`) | `ResidualNetwork.EnsureFlowCapable` | Cần biết **mọi** cạnh của đồ thị |
 | BR6 (nguồn/đích) | `AlgorithmParameters.ValidateFor` | Cần biết **loại thuật toán** |
-| BR7 (hình học heuristic) | `EuclideanHeuristic.ValidateFor` | Cần biết **mọi đỉnh và mọi cạnh** |
+| BR7 (hình học heuristic) | `EuclideanHeuristic.ValidateFor` | Cần biết **mọi** đỉnh và mọi cạnh |
 | BR9 (không thay đồ thị khi lỗi) | `GraphService.Load` | Cần biết **trạng thái đang mở** |
 
-Nhồi BR1 vào hàm dựng `Graph` sẽ là sai về ngữ nghĩa: một `Graph` rỗng là hợp lệ **trong
-lúc dựng**, chỉ không hợp lệ **khi chạy thuật toán** — và đó là lý do `Validate()` tồn tại
-như một phương thức riêng, không phải một phép kiểm trong hàm dựng.
+Một `Graph` rỗng là hợp lệ **trong lúc dựng**, chỉ không hợp lệ **khi chạy thuật toán** —
+đó là lý do `Validate()` tồn tại như một phương thức riêng, không phải một phép kiểm
+trong hàm dựng.
 
 ## IV.2. Kế thừa, đa hình và khả năng thay thế
 
@@ -91,7 +88,7 @@ Cộng thêm `IGraphAlgorithm` (giao diện) với ba cài đặt, và `Observab
 
 ### Nguyên lý thay thế được (LSP) — kiểm bằng test
 
-Không phát biểu suông. Ba ca kiểm thử khẳng định trực tiếp:
+Ba ca kiểm thử khẳng định trực tiếp:
 
 | Ca kiểm thử | Khẳng định |
 |---|---|
@@ -106,15 +103,11 @@ trước khi dựng mạng thặng dư, thay vì ép kiểu ngầm. Các ca ki�
 đồng lớp cha được giữ nguyên; chúng không chứng minh rằng mọi thao tác đồ thị chấp nhận
 mọi kiểu con.
 
-**Phản ví dụ đã sửa.** Bản nháp đầu cho `AStarAlgorithm : DijkstraAlgorithm`. Về mặt
-máy móc nó chạy đúng, nhưng nó khẳng định "A\* **là một** Dijkstra" — sai ngữ nghĩa, vì
-một `AStarAlgorithm` không thể thay `DijkstraAlgorithm` ở nơi kỳ vọng hành vi
-"luôn chốt theo `g`". Đổi sang lớp cơ sở trừu tượng `ShortestPathAlgorithmBase` để quan
-hệ nói đúng điều đúng: cả hai **là** thuật toán tìm đường, và khác nhau ở **cách chọn
-khoá ưu tiên**.
-
-Đây cũng là lý do `DijkstraAlgorithm` chỉ còn 9 dòng: nó không "là cơ sở", nó chỉ khai
-`Kind`, `DisplayName` và dùng `Priority = g` mặc định của lớp cơ sở.
+**Phản ví dụ đã sửa.** Bản nháp đầu cho `AStarAlgorithm : DijkstraAlgorithm` — sai ngữ
+nghĩa (mục II.3). Đổi sang lớp cơ sở trừu tượng `ShortestPathAlgorithmBase` để quan hệ
+nói đúng điều đúng: cả hai **là** thuật toán tìm đường, khác nhau ở **cách chọn khoá ưu
+tiên**. Vì vậy `DijkstraAlgorithm` chỉ còn 9 dòng: nó khai `Kind`, `DisplayName` và dùng
+`Priority = g` mặc định của lớp cơ sở.
 
 ### Đa hình thể hiện ở đâu
 
@@ -165,7 +158,7 @@ nhất quán trên **68 kiểu trong 69 tệp nguồn** — đó là điều dò
 
 | Giao diện | Số thành viên | Ghi chú |
 |---|---:|---|
-| `IStepObserver` | 1 | Đúng một phương thức |
+| `IStepObserver` | 1 | Đúng một phương thức — lý do chọn giao diện thay vì `event`: hợp đồng tường minh, đăng ký/huỷ đăng ký qua hai phương thức của `StepRecorder` |
 | `IGraphRepository` | 2 | Đọc và ghi — cố ý gộp vì cùng khái niệm "định dạng tệp" |
 | `IGraphStep` | 3 | `Description`, `Apply`, `Undo` |
 | `IGraphAlgorithm` | 3 | `Kind`, `DisplayName`, `Solve` |
@@ -217,19 +210,7 @@ sai định lý. Trừu tượng hoá chỉ có giá trị khi có ≥2 cài đ�
 Tương tự, `StepRecorder` phụ thuộc lớp `VisualizationState` cụ thể vì đó là **receiver**
 duy nhất của các bước; thêm receiver thứ hai sẽ là thêm một trục thay đổi không có nhu cầu.
 
-Đây là điểm cần nói rõ khi bảo vệ: **trừu tượng hoá có chi phí**, và không trừu tượng
-hoá một thứ chỉ có một cài đặt là quyết định đúng, không phải thiếu sót.
+**Trừu tượng hoá có chi phí**, và không trừu tượng hoá một thứ chỉ có một cài đặt là
+quyết định đúng, không phải thiếu sót.
 
-### Ranh giới tích hợp giữa hai thành viên
-
-Bốn giao diện (gom thành ba nhóm hợp đồng) là **hợp đồng** giữa hai người; không ai đổi
-mà không báo người kia:
-
-| Giao diện | Minh cài | Hùng cài |
-|---|---|---|
-| `IGraphAlgorithm` | — (Minh không cài lớp nào; chỉ dùng qua `AlgorithmFactory`) | 3 thuật toán |
-| `IGraphRepository` | 2 repository | (Hùng không cài) |
-| `IGraphStep` / `IStepObserver` | 5 lớp bước, `StepRecorder` | 2 ViewModel |
-
-Nhờ đó hai người làm song song được: Minh hoàn thành `StepRecorder` trước khi có canvas,
-Hùng dựng canvas trước khi có thuật toán xong — vì cả hai chỉ cần biết giao diện.
+Phân công ai cài giao diện nào ở bảng cuối Phụ lục D (D.1).
