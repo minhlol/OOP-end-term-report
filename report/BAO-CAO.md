@@ -76,13 +76,12 @@ Cột **Mức** phân biệt ba tình trạng: *đầy đủ* (chứng minh ngay
 | 16 | Phụ thuộc qua interface, mở rộng không sửa cũ | IV.4: bảng phụ thuộc; đổi định dạng = 1 dòng; 4 factory | Đầy đủ |
 | 17 | Đóng gói 1 tệp thực thi, chạy trên máy khác | V.1: `dist/GraphLab.App.exe` 47.5 MB, self-contained, chạy từ thư mục copy; cổng 6 | Đầy đủ |
 | 18 | Dữ liệu mẫu + ≥20 test case | V.3: 105 ca (58/47) lấy từ `.trx`; 5 bộ dữ liệu mỗi bộ một vai trò | Đầy đủ |
-| 19 | Ngoại lệ, cấu hình, Git ≥20 commit chia đều | V.4 ngoại lệ đầy đủ; cấu hình: **không cần** (lý do ở V.4); Git: **chưa đạt** (V.6 mục 6) | Một phần |
-| 20 | Báo cáo, README, kịch bản demo, Git, thuyết trình | Báo cáo + `docs/DEMO.md` + `docs/QA-BANK.md` (40 câu); Git: xem dòng 19 | Một phần |
+| 19 | Ngoại lệ, cấu hình, Git ≥20 commit chia đều | V.4 ngoại lệ đầy đủ; cấu hình: **không cần** (lý do ở V.4); Git: `minhlol` 46 / Hùng 10 — cổng 7 đạt (Phụ lục E.3) | Đầy đủ |
+| 20 | Báo cáo, README, kịch bản demo, Git, thuyết trình | Báo cáo + `docs/DEMO.md` + `docs/QA-BANK.md` (40 câu); Git: xem dòng 19 | Đầy đủ |
 
-**Về hai dòng "một phần".** Dòng 19 và 20 bị đánh "một phần" vì số commit theo người trong
-lịch sử Git chưa đạt: `minhlol` có 45 commit, `Đoàn Việt Hùng` có 9 — thiếu một commit nữa
-của Hùng để chạm sàn 10 (Phụ lục C, E.3). Nhóm không đánh dấu "đầy đủ" cho một yêu cầu mà
-mình biết là chưa đạt, và ghi nguyên nhân thay vì im lặng.
+**Về hai dòng 19–20.** Chúng từng bị đánh "một phần" khi lịch sử Git mới có 9 commit của
+Hùng; sau commit thứ 10 (`3d4611e`) chúng chuyển sang "đầy đủ". Chi tiết cách con số này
+đạt được — kể cả lần lịch sử bị chia hai tên hiển thị và việc gộp lại — ghi ở Phụ lục E.3.
 
 {{PAGEBREAK}}
 

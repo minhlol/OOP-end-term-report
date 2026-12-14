@@ -7,9 +7,9 @@ nhận phần việc từ Minh, xác minh, rồi commit thành **11 commit** đ�
 - Repo: `https://github.com/minhlol/OOP-end-term-report.git`
 - Nhánh làm việc: `master` (nhánh mở rộng `demo/grid-layout` tạo ở Ngày 4)
 - Tệp bàn giao: `hung-part.patch` — **441.434 byte** (≈431 KB)
-- Trạng thái hiện tại: Hùng đã có **9 commit** (Ngày 1–3 xong), còn **2 commit**: `docs/DEMO.md`
-  và `docs/QA-BANK.md`. Cổng 7 đang **FAIL** vì thiếu đúng một commit nữa của Hùng.
-- Kết quả cuối: Hùng ≥ 10 commit → cổng 7 đạt, `check_evidence.py` báo **8 PASS · 0 FAIL**
+- Trạng thái hiện tại: Hùng đã có **10 commit** (đủ sàn cổng 7), còn lại **1 việc tuỳ chọn**:
+  `docs/QA-BANK.md` rà lại. Cổng 7 đã **đạt**; `check_evidence.py` báo `8 PASS · 0 FAIL`.
+- Kết quả cuối: như hiện tại là đủ nộp — mọi commit còn lại chỉ làm dày thêm bằng chứng.
 
 > **Đọc trước khi commit.** Phần III, IV, V và Phụ lục D–E do AI soạn nháp dưới chỉ đạo
 > của nhóm. Bạn phải đọc và **giải thích được** nội dung đó trước khi ký tên vào commit
@@ -126,21 +126,19 @@ dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 python scripts\check_evidence.py
 ```
 
-Kỳ vọng:
+Kỳ vọng (sau commit thứ 10 của bạn, `3d4611e`):
 
 ```
 Build succeeded. 0 Warning(s) 0 Error(s)
 Passed!  - Failed: 0, Passed: 105, Skipped: 0
-[FAIL] 7. Git: ≥10 commit/người, ≥20 tổng
-        phân bố: minhlol=45, Đoàn Việt Hùng=9
-        hai tác giả đóng góp nhiều nhất chỉ có [45, 9]; cần ≥10 mỗi người
-Tổng: 7 PASS · 1 FAIL · 0 SKIP
+[PASS] 7. Git: ≥10 commit/người, ≥20 tổng
+        phân bố: minhlol=46, Đoàn Việt Hùng=10
+Tổng: 8 PASS · 0 FAIL · 0 SKIP
 ```
 
-Cổng 7 **báo FAIL là đúng** ở trạng thái hiện tại: bạn mới có 9 commit, thiếu một commit
-thật nữa. Tên hiển thị trong lịch sử đã được gộp về một tên cho mỗi người (`minhlol` /
-`Đoàn Việt Hùng`), nên con số này là con số thật. Sau commit thứ 10 của bạn, cổng sẽ xanh:
-`Tổng: 8 PASS · 0 FAIL · 0 SKIP`.
+Cổng 7 đạt vì lý do thật: tên hiển thị trong lịch sử đã gộp về một tên cho mỗi người
+(`minhlol` / `Đoàn Việt Hùng`), và bạn đã có 10 commit do chính bạn tạo. Số của Minh sẽ
+tiếp tục tăng khi Minh commit; điều kiện của cổng chỉ là **cả hai ≥ 10**.
 
 Nếu bất kỳ bước nào ở 2.3 hỏng, **dừng lại**: đừng commit phần chưa kiểm được.
 
@@ -367,7 +365,7 @@ git --no-pager log --no-merges --date=short --format="%ad|%an" |
   } | Format-Table -AutoSize
 ```
 
-Kỳ vọng sau commit thứ 11:
+Kỳ vọng sau commit thứ 10:
 
 ```
 Tổng: 8 PASS · 0 FAIL · 0 SKIP
@@ -378,8 +376,8 @@ KẾT LUẬN: ĐẠT
 >
 > | Sau commit thứ | Cổng 7 | Tổng kết |
 > |---|---|---|
-> | 9 (hiện tại) | FAIL — `[45, 9]` | 7 PASS · 1 FAIL |
-> | 10 | PASS | 8 PASS · 0 FAIL |
+> | 9 | FAIL — `[45, 9]` | 7 PASS · 1 FAIL |
+> | 10 (đã xong) | PASS — `[46, 10]` | 8 PASS · 0 FAIL |
 > | 11 | PASS, có dư | 8 PASS · 0 FAIL |
 >
 > Dòng `[FAIL] 7. Git` luôn in lý do ngay bên dưới; đọc dòng

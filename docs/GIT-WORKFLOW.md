@@ -101,8 +101,9 @@ ba ngày × 3 commit là nhịp bình thường.
 `BAO-CAO.md` (khung + Phụ lục A–B); `appendix-c.md`; script xuất `.docx`/`.pdf`;
 `docs/evidence/`; hướng dẫn Git này.
 
-**Đã xong — Hùng (9 commit, mục 1–9 dưới đây).** Còn lại **2 commit**: #10 `docs/DEMO.md`
-và #11 `docs/QA-BANK.md`. Danh sách gốc giữ nguyên để đối chiếu:
+**Đã xong — Hùng (10 commit).** `minhlol` 46, `Đoàn Việt Hùng` 10 → **cổng 7 đạt**. Commit
+thứ 10 là `docs/evidence/numbers.txt`, số liệu Hùng tự đo trên máy mình. Danh sách gốc giữ
+nguyên để đối chiếu:
 
 | Ngày | # | Đường dẫn | Thông điệp |
 |---|---|---|---|
@@ -127,6 +128,8 @@ Sau đó (tuỳ chọn, không tính cổng 7): bản xuất cuối
 Kết quả kỳ vọng: **tổng ≥ 56 commit**, `minhlol` ≥ 10, Hùng ≥ 10 (mỗi người đã chỉ còn
 một tên hiển thị) → cổng 7 đạt, `check_evidence.py` báo **8 PASS · 0 FAIL**, và `--strict`
 cũng đạt (105 ca, 58/47).
+
+> Đã đạt tại commit `3d4611e`: `minhlol` 46, `Đoàn Việt Hùng` 10, `Tổng: 8 PASS · 0 FAIL`.
 
 > Commit trên nhánh **chưa merge** (`demo/grid-layout`) **không** được cổng 7 đếm
 > (`git log --no-merges` trên `master`). Nó vẫn có giá trị làm bằng chứng mở rộng ở

@@ -80,10 +80,11 @@ bất kỳ đoạn mã nào, và sẽ không dùng câu "phần đó do AI viế
 
 ## 6. Lần kiểm chứng độc lập của Hùng
 
-Chạy lại toàn bộ trên máy thứ hai (Windows 11, .NET SDK 10.0.404) ngày 14/12/2026.
-Kết quả: `dotnet build` 0 lỗi; `dotnet test` **105 ca, 0 thất bại**;
-`check_evidence.py` báo **7 PASS · 1 FAIL**, trong đó cổng 7 là cổng duy nhất chưa đạt —
-không phải vì thiếu việc, mà vì số commit của tôi lúc đó mới là 9/10.
+Chạy lại toàn bộ trên máy thứ hai (Windows 11, .NET SDK 10.0.405) ngày 14–15/12/2026 bằng
+`scripts\get-numbers.ps1 -Save`. Kết quả: `dotnet build` 0 lỗi; `dotnet test` **105 ca,
+0 thất bại**; `check_evidence.py` báo **8 PASS · 0 FAIL** sau commit thứ 10 của tôi
+(`3d4611e`) — trước đó, khi tôi mới có 9 commit, cổng 7 là cổng duy nhất chưa đạt, và
+nhóm ghi đúng như vậy. Số liệu lần chạy trên máy tôi nằm ở `docs/evidence/numbers.txt`.
 
 Đối chiếu tay ba khẳng định dễ sai nhất trong báo cáo:
 

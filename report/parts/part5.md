@@ -335,8 +335,8 @@ nằm ở nhánh `--render` của tầng trình bày, nơi bộ kiểm thử c�
 | Báo cáo | Phần I, II | Phần III, IV, V, mục AI |
 | Khác | `diagrams/`, `scripts/` | `docs/DEMO.md`, nhánh mở rộng, đóng gói |
 
-Tính đến commit `6b4230a`, `master` có **54 commit**: `minhlol` 45 và `Đoàn Việt Hùng` 9.
-Hùng còn **một** commit nữa mới đủ sàn 10 của cổng 7 — xem Phụ lục E.3.
+Tính đến commit `3d4611e`, `master` có **55 commit**: `minhlol` 46 và `Đoàn Việt Hùng` 10 —
+cổng 7 đạt (Phụ lục E.3).
 
 ## V.6. Kết luận và hạn chế
 
@@ -369,9 +369,10 @@ Hùng còn **một** commit nữa mới đủ sàn 10 của cổng 7 — xem Ph�
    không ném ngoại lệ. `FlowStateStep` có kiểm trạng thái trước/sau nên bắt được trường
    hợp lệch, nhưng các bước chỉ đổi hiển thị thì không. Đây là giá phải trả của thiết kế
    "timeline là bản ghi".
-6. **Số commit theo người.** Cổng 7 cần ≥10 commit mỗi người. Tại commit `6b4230a`, `minhlol`
-   có 45, Hùng có 9 — thiếu **một** commit của Hùng nên cổng 7 chưa đạt (Phụ lục C, E.3).
-   Nhóm ghi đúng con số thay vì bù bằng commit rỗng hay commit của người kia.
+6. **Số commit theo người.** Cổng 7 cần ≥10 commit mỗi người. Tại commit `3d4611e`, lịch sử
+   có `minhlol` 46 và `Đoàn Việt Hùng` 10 — cổng 7 đạt. Điều kiện thật là mỗi người ≥ 10
+   commit **dưới một tên duy nhất**, nên trước đó nhóm đã gộp hai tên hiển thị của Minh về
+   một (Phụ lục E.3): con số phải đúng vì lý do đúng, không phải vì tên bị chia.
 
 ### Hướng phát triển
 

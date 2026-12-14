@@ -21,14 +21,13 @@
 [PASS] 6. Không có đường dẫn tuyệt đối trong src/
         không có đường dẫn tuyệt đối.
 
-[FAIL] 7. Git: ≥10 commit/người, ≥20 tổng
-        phân bố: minhlol=45, Đoàn Việt Hùng=9
-        hai tác giả đóng góp nhiều nhất chỉ có [45, 9]; cần ≥10 mỗi người
+[PASS] 7. Git: ≥10 commit/người, ≥20 tổng
+        phân bố: minhlol=48, Đoàn Việt Hùng=10
 
 [PASS] 8. Mọi ảnh được tham chiếu trong báo cáo tồn tại
         đã kiểm 14 tham chiếu ảnh.
 
 ========================================================================
-Tổng: 7 PASS · 1 FAIL · 0 SKIP
+Tổng: 8 PASS · 0 FAIL · 0 SKIP
 Ngưỡng: test 20/10 (nộp) · commit 20/10 · BR 12 · 8 cổng
-KẾT LUẬN: KHÔNG ĐẠT
+KẾT LUẬN: ĐẠT

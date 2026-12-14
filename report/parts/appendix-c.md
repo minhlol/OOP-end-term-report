@@ -62,7 +62,7 @@ xác nhận **12/12** quy tắc có ít nhất một ca. Bảng dưới đây gh
 
 ## C.4. Đầu ra cổng kiểm minh chứng
 
-Chạy `python scripts/check_evidence.py` ngày cuối:
+Chạy `python scripts/check_evidence.py` sau commit `3d4611e` (commit thứ 10 của Hùng):
 
 ```
 [PASS] 1. Điểm vào code của use case là thành viên thật  (90 tham chiếu)
@@ -71,11 +71,12 @@ Chạy `python scripts/check_evidence.py` ngày cuối:
 [PASS] 4. Sơ đồ lớp khớp mã nguồn  (68 kiểu / 206 thành viên / 90 quan hệ)
 [PASS] 5. GraphLab.Core không phụ thuộc Avalonia  (0 vi phạm)
 [PASS] 6. Không có đường dẫn tuyệt đối trong src/  (0 vi phạm)
-[FAIL] 7. Git: ≥10 commit/người, ≥20 tổng            (xem Phụ lục E)
+[PASS] 7. Git: ≥10 commit/người, ≥20 tổng  (minhlol=46, Đoàn Việt Hùng=10)
 [PASS] 8. Mọi ảnh được tham chiếu đều tồn tại  (14 ảnh)
 ```
 
-Bảy cổng đạt và **một cổng chưa đạt**, ghi nguyên trạng: `minhlol=45, Đoàn Việt Hùng=9`
-nên `hai tác giả đóng góp nhiều nhất chỉ có [45, 9]`. Thiếu **một** commit thật của Hùng
-để cổng 7 đạt. Nhóm không sửa script để cổng xanh, không tạo commit rỗng cho đủ số, và
-không đánh dấu dòng 19 của bảng chấm là "đầy đủ" (Phụ lục A).
+**Tám cổng đạt.** Cổng 7 đạt vì lý do thật, không phải nhờ tên tác giả bị chia: lịch sử đã
+được gộp về một tên cho mỗi người (`minhlol`, `Đoàn Việt Hùng`) và Hùng đã có commit thật
+thứ 10 (xem Phụ lục E.3). Nhóm không sửa script để cổng xanh và không tạo commit rỗng cho
+đủ số; hai thứ đó vẫn là điều kiện của nhóm, kể cả khi lịch sử trước đó có lúc in ra một
+dòng `PASS` nhờ tên bị chia đôi (E.3 ghi lại đúng chuyện đó).

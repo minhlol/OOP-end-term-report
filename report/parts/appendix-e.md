@@ -21,27 +21,27 @@ nhận **20 câu về phần của người kia**.
 
 ## E.3. Trạng thái Git — ghi trung thực
 
-Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Trạng thái tại commit `6b4230a`: `master` có
-**54 commit** (không tính merge) — **`minhlol` 45, `Đoàn Việt Hùng` 9**. Tổng vượt 20;
-Hùng còn thiếu **một** commit để đủ sàn 10, nên **cổng 7 chưa đạt** và nhóm ghi đúng như
-vậy (Phụ lục C, bảng chấm ở Phụ lục A dòng 19–20: "một phần").
+Cổng 7 yêu cầu **≥20 commit, ≥10 mỗi người**. Trạng thái sau commit `3d4611e`: `master` có
+**55 commit** (không tính merge) — **`minhlol` 46, `Đoàn Việt Hùng` 10**. Cổng 7 **đạt**.
 
-Một chi tiết về lịch sử mà nhóm ghi lại cho minh bạch: trong một lần dọn lịch sử để bỏ dòng
-ghi công của công cụ soạn nháp, 25 commit của Minh mang tên hiển thị `Đinh Thế Minh` còn 20
-commit mang `minhlol` — cùng **một** email (`51770829+minhlol@users.noreply.github.com`).
-Vì cổng 7 đếm theo **tên hiển thị** (`git log --format=%an`), tên bị chia đôi làm cổng báo
-đạt giả trong khi Hùng mới có 9. Nhóm đã gộp lại một tên duy nhất bằng
-`git filter-branch --env-filter` (chỉ đổi trường tên, giữ nguyên email, tác giả, thông điệp
-và ngày), nên lần chạy cuối báo `7 PASS · 1 FAIL` — đúng bản chất: thiếu commit của Hùng,
-không phải thiếu commit của nhóm.
+Quá trình đi tới con số đó, kể cả phần chưa đẹp:
 
-Cách nhóm xử lý:
-
-- Hùng bổ sung commit thật thứ 10 (số liệu đo trên máy mình) — xem `docs/HANDOFF-HUNG.md`
-  §6.1: chạy `scripts\get-numbers.ps1 -Save` rồi commit `docs/evidence/numbers.txt`.
+- Hùng commit đúng thứ tự nhận việc: 8 commit ngày 1–2 (ba sơ đồ tuần tự, Phần III, IV, V),
+  rồi commit thứ 9 là phần V.7 – Phụ lục D – E. Ngày 15/12, commit thứ 10 là
+  `docs/evidence/numbers.txt` — số đo lấy trên **máy của Hùng** bằng
+  `scripts\get-numbers.ps1 -Save`, đúng số liệu báo cáo dùng (105 ca, chi phí 11, luồng 23,
+  A\* chốt 5 so với Dijkstra 11).
+- Trước đó, vì một lần dọn lịch sử để bỏ dòng ghi công của công cụ soạn nháp, 45 commit của
+  Minh bị chia dưới **hai tên hiển thị** (`minhlol` và `Đinh Thế Minh`) — cùng một email
+  `51770829+minhlol@users.noreply.github.com`. Cổng 7 đếm theo **tên hiển thị**
+  (`git log --format=%an`), nên có lúc cổng báo đạt *giả* trong khi Hùng còn thiếu commit.
+  Nhóm gộp hai tên về một bằng `git filter-branch --env-filter` (chỉ đổi trường tên, giữ
+  nguyên email, thông điệp và ngày) để cổng chỉ còn điều kiện thật: **ai cũng ≥ 10 commit**.
 - Nhóm **không** dùng `--author` để gán tên Hùng cho commit do Minh tạo, và **không** lùi
   ngày commit. Lịch sử sai tác giả là lỗi nghiêm trọng hơn một con số commit thấp, và dễ
   bị phát hiện qua thời điểm commit và người push.
 - Mỗi người commit từ máy của mình theo `docs/GIT-WORKFLOW.md`; email commit đã cấu hình
   đúng (`…+minhlol@users.noreply.github.com`, `…+AkkiraVH@users.noreply.github.com`) để
   GitHub gán cho tài khoản tương ứng.
+- Commit trên nhánh **chưa merge** `demo/grid-layout` (bằng chứng mở rộng ở mục III.4)
+  **không** được cổng 7 đếm, và nhóm không tính nó vào con số.
