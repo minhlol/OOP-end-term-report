@@ -68,7 +68,7 @@ Strategy được dùng ba lần:
 | Vai trò | Lớp cụ thể | Tệp |
 |---|---|---|
 | **Product** | `IGraphAlgorithm`, `IHeuristic`, `ILayoutStrategy` | `Algorithms/`, `Layout/` |
-| **ConcreteProduct** | 3 thuật toán, 2 heuristic, 3 bố trí | như trên |
+| **ConcreteProduct** | 3 thuật toán, 2 heuristic, 5 bố trí | như trên |
 | **Factory** | `AlgorithmFactory`, `HeuristicFactory`, `LayoutFactory` | `Algorithms/`, `Layout/` |
 
 `AlgorithmFactory` là Simple Factory idiom — một hàm tĩnh chọn theo id — chứ không phải
@@ -178,7 +178,7 @@ Nhóm đã làm phép đo này ba lần; lần thứ ba là bố trí lực ở 
 | `src/GraphLab.Core/Layout/LayoutFactory.cs` | sửa — thêm một nhánh `case` và một id trong `SupportedIds` | +3 −2 |
 | `tests/GraphLab.Tests/Layout/GridLayoutTests.cs` | **mới** — 4 ca | +74 |
 
-**Tổng: 3 tệp, +119 −2. Không có ca kiểm thử cũ nào phải sửa** (128 → 132 ca, tất cả
+**Tổng: 3 tệp, +119 −2. Không có ca kiểm thử cũ nào phải sửa** (134 → 138 ca, tất cả
 xanh), kể cả ca kiểm "factory liệt kê đúng những gì nó tạo được", vì ca đó đối chiếu hai
 chiều chứ không ghim số lượng.
 

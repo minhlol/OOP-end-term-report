@@ -50,7 +50,7 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 | B2 | Bảng 15 lớp thực thể + ý nghĩa từng thuộc tính | I.4 | I.4 | — |
 | B3 | Bảng 12 quy tắc nghiệp vụ BR1–BR12 | I.5 | I.5 | III, V.3 |
 | H2 | Sơ đồ kiến trúc 4 tầng + chiều phụ thuộc | `diagrams/layers.puml` | II.1 | IV.4 |
-| H3 | Sơ đồ lớp tổng thể (≥16 lớp, 5 khối theo tầng) | `diagrams/class-diagram.puml` | II.2 | PL A |
+| H3a–H3k | Sơ đồ lớp: H3a là sơ đồ gói, H3b–H3k là sơ đồ lớp từng gói (72 kiểu) | `diagrams/class-diagram.puml` → `scripts/split-class-diagram.py` | II.2 | PL A |
 | B4 | Bảng quan hệ giữa các lớp + cách cài trong C# | II.3 | II.3 | — |
 | H4 | Tuần tự: chạy Dijkstra từ nút bấm tới lần vẽ lại | `diagrams/sequence/run-dijkstra.puml` | II.4 | III.3 |
 | H5 | Tuần tự: tua lui (undo) và kéo thanh tua | `diagrams/sequence/undo-seek.puml` | II.4 | III.3 |
@@ -119,8 +119,8 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 - **Năm kiểu hỗ trợ** — `ValidationIssue`, `VertexVisualState`, `EdgeVisualState`,
   `TimelineSnapshot`, `AlgorithmKind` — trình bày ở **bảng riêng**, ghi rõ "kiểu hỗ trợ,
   không tính vào 15 lớp thực thể". Tổng 20 kiểu miền/hỗ trợ; báo cáo **không** được gọi
-  20 là "20 lớp thực thể". Mã nguồn hiện khai **71 kiểu** (gồm giao diện, thuật toán, bố
-  trí, repository, service, ViewModel, control, hình học vẽ) — sơ đồ lớp H3 vẽ đủ 71 kiểu.
+  20 là "20 lớp thực thể". Mã nguồn hiện khai **72 kiểu** (gồm giao diện, thuật toán, bố
+  trí, repository, service, ViewModel, control, hình học vẽ) — sơ đồ lớp H3a–H3k vẽ đủ 72 kiểu.
 - Các lớp **không** nằm trong 15 nhưng có mặt trong sơ đồ lớp (Command 6 lớp, giao diện,
   repository, service, ViewModel) trình bày ở Phần II, không trộn vào bảng B2.
 - Câu bắt buộc: nêu tiêu chí "thực thể" đã dùng (khái niệm miền dùng chung, có ngữ nghĩa
@@ -162,8 +162,9 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 - Bảng: thư mục ↔ namespace ↔ tầng ↔ được phép gọi tầng nào (chép lại bảng trên vào báo cáo).
 
 **II.2. Sơ đồ lớp** — *dòng 5*
-- H3: ≥16 lớp, chia 5 khối (Model, Steps, Algorithms, Persistence+Services, UI).
-- Ghi rõ: đây là **sơ đồ chuẩn**; các phần sau trích `Hình H3`, không vẽ lại.
+- H3a–H3k: H3a là sơ đồ gói (31 quan hệ giữa các gói), H3b–H3k là sơ đồ lớp từng gói
+  (72 kiểu, 218 thành viên); tách theo gói để chữ in ra còn 8–10 pt thay vì ~1 pt.
+- Ghi rõ: đây là **sơ đồ chuẩn**; các phần sau trích `Hình H3a–H3k`, không vẽ lại.
 - Bảng đối chiếu: tên lớp trong sơ đồ ↔ tệp nguồn. Cổng 4 kiểm **kiểu, thành viên và hai
   đầu của mỗi quan hệ**, không chỉ tên lớp.
 
@@ -197,7 +198,7 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
   kèm lý do "không có vấn đề tương ứng trong bài toán này".
 
 **III.2. Vai trò từng lớp** — *dòng 10*
-- Bảng 4 mẫu × (participant | lớp cụ thể | tệp nguồn). Trỏ về H3.
+- Bảng 4 mẫu × (participant | lớp cụ thể | tệp nguồn). Trỏ về H3a–H3k.
 
 **III.3. Cơ chế phối hợp khi chạy** — *dòng 11*
 - Đa hình: lời gọi `IGraphAlgorithm.Solve` không biết lớp cụ thể (dẫn H4).
@@ -295,7 +296,7 @@ báo cáo: cùng một sơ đồ lớp không được xuất hiện hai lần v
 2. Mọi khẳng định kỹ thuật phải trỏ được tới `Tệp:Lớp.Phương thức` hoặc một hình/bảng.
 3. Số liệu (số lớp, số ca, số commit) **không gõ tay**: lấy từ `scripts/check_evidence.py`
    và `.trx`; nếu lệch, sửa số liệu chứ không sửa script.
-4. Không lặp sơ đồ: dùng "xem Hình H3" thay vì vẽ lại.
+4. Không lặp sơ đồ: dùng "xem Hình H3a–H3k" thay vì vẽ lại.
 5. Tài liệu tham khảo: giáo trình MI4090 (Bai 16, Bai 17), GoF 1994, CLRS, tài liệu Avalonia/.NET.
 
 ## 6. Checklist trước khi nộp

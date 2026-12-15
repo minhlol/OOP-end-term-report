@@ -22,35 +22,43 @@ internal sealed class GraphRenderer
 {
     public const double VertexRadius = 17;
 
-    private const double EdgeLabelFontSize = 11;
-    private const double AnnotationFontSize = 10;
-    private const double VertexFontSize = 12;
-    private const double ArrowLength = 11;
-    private const double ArrowHalfWidth = 5.5;
+    private const double EdgeLabelFontSize = 10.5;
+    private const double AnnotationFontSize = 9.5;
+    private const double VertexFontSize = 12.5;
+    private const double ArrowLength = 10;
+    private const double ArrowHalfWidth = 5;
     private const double EdgeLabelOffset = 6;
     private const double LabelGap = 2;
-    private const double ChipPadX = 4;
-    private const double ChipPadY = 2;
+    private const double ChipPadX = 3.5;
+    private const double ChipPadY = 1.5;
     private const double Epsilon = 1e-9;
 
     private static readonly Typeface Face = Typeface.Default;
 
-    private static readonly IBrush VertexFill = new SolidColorBrush(Color.FromRgb(0xEE, 0xF2, 0xF7));
-    private static readonly IBrush SettledFill = new SolidColorBrush(Color.FromRgb(0xC8, 0xE6, 0xC9));
-    private static readonly IBrush ActiveFill = new SolidColorBrush(Color.FromRgb(0xFF, 0xF1, 0x76));
-    private static readonly IBrush PathFill = new SolidColorBrush(Color.FromRgb(0xBB, 0xDE, 0xFB));
-    private static readonly IBrush EdgeBrush = new SolidColorBrush(Color.FromRgb(0x60, 0x7D, 0x8B));
-    private static readonly IBrush HotEdgeBrush = new SolidColorBrush(Color.FromRgb(0xE5, 0x39, 0x35));
+    // Bảng màu theo hướng tối giản của các ví dụ tham chiếu (Graphviz gallery, D3 force
+    // gallery): đỉnh tô mềm với viền mảnh một nét, cạnh xám nhạt, nhãn trọng số là chữ
+    // màu trung tính trên nền trắng mờ không viền — không dùng viền đen dày hay khung nhãn
+    // nặng, vì chúng lấn át chính đồ thị.
+    private static readonly IBrush VertexFill = new SolidColorBrush(Color.FromRgb(0xF1, 0xF5, 0xF9));
+    private static readonly IBrush SettledFill = new SolidColorBrush(Color.FromRgb(0xDC, 0xFC, 0xE7));
+    private static readonly IBrush ActiveFill = new SolidColorBrush(Color.FromRgb(0xFE, 0xF0, 0x8A));
+    private static readonly IBrush PathFill = new SolidColorBrush(Color.FromRgb(0xDB, 0xEA, 0xFE));
+    private static readonly IBrush VertexStroke = new SolidColorBrush(Color.FromRgb(0x64, 0x74, 0x8B));
+    private static readonly IBrush SettledStroke = new SolidColorBrush(Color.FromRgb(0x15, 0x80, 0x3D));
+    private static readonly IBrush ActiveStroke = new SolidColorBrush(Color.FromRgb(0xA1, 0x62, 0x07));
+    private static readonly IBrush PathStroke = new SolidColorBrush(Color.FromRgb(0x25, 0x63, 0xEB));
+    private static readonly IBrush EdgeBrush = new SolidColorBrush(Color.FromRgb(0x94, 0xA3, 0xB8));
+    private static readonly IBrush HotEdgeBrush = new SolidColorBrush(Color.FromRgb(0xDC, 0x26, 0x26));
     // Chữ đỏ trên nền trắng phải đậm hơn nét vẽ: #E53935 chỉ đạt 4,23:1, dưới ngưỡng 4,5:1.
-    private static readonly IBrush HotEdgeInk = new SolidColorBrush(Color.FromRgb(0xC6, 0x28, 0x28));
+    private static readonly IBrush HotEdgeInk = new SolidColorBrush(Color.FromRgb(0xB9, 0x1C, 0x1C));
     private static readonly IBrush ResidualBrush = new SolidColorBrush(Color.FromRgb(0x6A, 0x1B, 0x9A));
-    private static readonly IBrush TextBrush = Brushes.Black;
-    private static readonly IBrush LabelInk = new SolidColorBrush(Color.FromRgb(0x21, 0x2B, 0x36));
-    private static readonly IBrush VertexInk = new SolidColorBrush(Color.FromRgb(0x0F, 0x4C, 0x81));
-    private static readonly IBrush LabelBackdrop = new SolidColorBrush(Color.FromArgb(0xF2, 0xFF, 0xFF, 0xFF));
-    private static readonly IBrush HaloBrush = new SolidColorBrush(Color.FromArgb(0x90, 0x21, 0x96, 0xF3));
+    private static readonly IBrush TextBrush = new SolidColorBrush(Color.FromRgb(0x0F, 0x17, 0x2A));
+    private static readonly IBrush LabelInk = new SolidColorBrush(Color.FromRgb(0x47, 0x55, 0x69));
+    private static readonly IBrush VertexInk = new SolidColorBrush(Color.FromRgb(0x1D, 0x4E, 0xD8));
+    private static readonly IBrush LabelBackdrop = new SolidColorBrush(Color.FromArgb(0xEB, 0xFF, 0xFF, 0xFF));
+    private static readonly IBrush HaloBrush = new SolidColorBrush(Color.FromArgb(0x99, 0x60, 0xA5, 0xFA));
 
-    private static readonly Pen HaloPen = new(HaloBrush, 7, new DashStyle(new double[] { 3, 2 }, 0));
+    private static readonly Pen HaloPen = new(HaloBrush, 6, new DashStyle(new double[] { 3, 2 }, 0));
 
     public void Draw(
         DrawingContext context,
@@ -131,7 +139,7 @@ internal sealed class GraphRenderer
 
             var state = StateOf(snapshot, edge.Id);
             var brush = state.IsHighlighted ? HotEdgeBrush : EdgeBrush;
-            var pen = new Pen(brush, state.IsHighlighted ? 2.6 : 1.5);
+            var pen = new Pen(brush, state.IsHighlighted ? 2.4 : 1.3);
 
             DrawCurve(context, curve, pen);
 
@@ -140,7 +148,7 @@ internal sealed class GraphRenderer
                 // Nhịp sáng ngắn sau mỗi bước: cạnh vừa được nới/đẩy luồng được chú ý mà
                 // không cần đọc chữ, và tắt dần để không gây nhiễu ở bước sau.
                 var glow = new Pen(
-                    new SolidColorBrush(Color.FromArgb((byte)(130 * Math.Clamp(pulse, 0, 1)), 0xE5, 0x39, 0x35)),
+                    new SolidColorBrush(Color.FromArgb((byte)(120 * Math.Clamp(pulse, 0, 1)), 0xDC, 0x26, 0x26)),
                     7);
                 DrawCurve(context, curve, glow);
                 DrawCurve(context, curve, pen);
@@ -236,14 +244,16 @@ internal sealed class GraphRenderer
         var onPath = snapshot.HighlightedPath.Contains(vertex.Id);
 
         var fill = onPath ? PathFill : state.IsSettled ? SettledFill : state.IsHighlighted ? ActiveFill : VertexFill;
-        var outline = new Pen(Brushes.Black, onPath || state.IsSettled ? 2.0 : 1.2);
+        var stroke = onPath ? PathStroke : state.IsSettled ? SettledStroke : state.IsHighlighted ? ActiveStroke : VertexStroke;
+        var thickness = onPath ? 2.2 : state.IsSettled || state.IsHighlighted ? 1.8 : 1.3;
 
-        context.DrawEllipse(fill, outline, ToPoint(center), VertexRadius, VertexRadius);
+        context.DrawEllipse(fill, new Pen(stroke, thickness), ToPoint(center), VertexRadius, VertexRadius);
 
-        if (state.IsSettled)
+        if (state.IsSettled && !onPath)
         {
-            // Vòng trong: phân biệt "đã chốt" bằng hình dạng, không chỉ bằng màu.
-            context.DrawEllipse(null, new Pen(Brushes.Black, 1.0), ToPoint(center), VertexRadius - 4, VertexRadius - 4);
+            // Vòng trong mảnh cùng màu với viền: phân biệt "đã chốt" bằng hình dạng, không chỉ
+            // bằng màu, nhưng không dùng nét đen dày như trước để khỏi lấn át đồ thị.
+            context.DrawEllipse(null, new Pen(stroke, 0.9), ToPoint(center), VertexRadius - 4, VertexRadius - 4);
         }
     }
 
@@ -373,7 +383,7 @@ internal sealed class GraphRenderer
         LabelBox box)
     {
         var rect = new Rect(box.X, box.Y, box.Width, box.Height);
-        context.DrawRectangle(LabelBackdrop, new Pen(ink, 0.8), rect, 3, 3);
+        context.DrawRectangle(LabelBackdrop, null, rect, 4, 4);
 
         var size = Measure(text, fontSize);
         context.DrawText(

@@ -2,38 +2,19 @@
 ' Chiều: 1 -> 2 -> 3; 2 -> 4; 4 -> 3. Không có chiều ngược.
 @startuml
 !include graphlab-style.iuml
-skinparam componentStyle rectangle
 
-package "1. Presentation — GraphLab.App" as p1 #E8F1FA {
-  [Views / MainWindow]
-  [ViewModels\nGraphViewModel, ResultViewModel]
-  [Controls\nGraphCanvas, PlaybackController]
-}
+rectangle "1. Trình bày — GraphLab.App" #E8F1FA
+rectangle "2. Ứng dụng — Core/Services" #EAF6EE
+rectangle "3. Miền — Core/{Model, Algorithms, Steps, Layout, Rendering}" #FDF4E3
+rectangle "4. Lưu trữ — Core/Persistence" #F1ECF7
 
-package "2. Application — Core/Services" as p2 #EAF6EE {
-  [GraphService]
-}
+"1. Trình bày — GraphLab.App" --> "2. Ứng dụng — Core/Services" : gọi
+"1. Trình bày — GraphLab.App" --> "3. Miền — Core/{Model, Algorithms, Steps, Layout, Rendering}" : đọc trạng thái
+"2. Ứng dụng — Core/Services" --> "3. Miền — Core/{Model, Algorithms, Steps, Layout, Rendering}" : dùng thực thể
+"2. Ứng dụng — Core/Services" --> "4. Lưu trữ — Core/Persistence" : dùng IGraphRepository
+"4. Lưu trữ — Core/Persistence" --> "3. Miền — Core/{Model, Algorithms, Steps, Layout, Rendering}" : dựng Graph
 
-package "3. Domain — Core/{Model, Algorithms, Steps, Layout}" as p3 #FDF4E3 {
-  [Model\n15 lớp thực thể]
-  [Algorithms\nIGraphAlgorithm + 3 cài đặt]
-  [Steps\nCommand + Observer]
-  [Layout\nILayoutStrategy + 3 bố trí]
-}
-
-package "4. Persistence — Core/Persistence" as p4 #F1ECF7 {
-  [IGraphRepository]
-  [CsvGraphRepository]
-  [JsonGraphRepository]
-}
-
-p1 --> p2 : gọi
-p1 --> p3 : đọc trạng thái
-p2 --> p3 : dùng thực thể
-p2 --> p4 : dùng IGraphRepository
-p4 --> p3 : dựng Graph
-
-note bottom of p3
+note bottom of "3. Miền — Core/{Model, Algorithms, Steps, Layout, Rendering}"
   Tầng miền không tham chiếu Avalonia.
   Cổng 5 của scripts/check_evidence.py kiểm điều này.
 end note

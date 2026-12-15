@@ -20,17 +20,17 @@ participant "IStepObserver" as OBS
 participant "GraphCanvas" as CV
 
 == Tua một bước lùi ==
-User -> MW : bấm "◀ Bước trước"
+User -> MW : bấm Bước trước
 MW -> VM : StepBack()
 VM -> REC : StepBack()
 
 REC -> STEP : Undo()
-note right of STEP
+note over STEP
   BR10: bước tự giữ dữ liệu "before" của đúng
   phần tử nó đổi; không suy ra phép ngược.
 end note
 
-REC -> OBS : OnTimelineChanged(Snapshot())
+REC -> OBS : OnTimelineChanged
 OBS -> CV : InvalidateVisual()
 MW -> MW : SyncSlider()
 
@@ -46,11 +46,11 @@ loop Cursor < index
   REC -> STEP : Apply()
 end
 
-REC -> OBS : OnTimelineChanged(Snapshot())
+REC -> OBS : OnTimelineChanged
 OBS -> CV : InvalidateVisual()
 
 == Phát lại ==
-User -> MW : bấm "Phát"
+User -> MW : bấm Phát
 MW -> VM : TogglePlay()
 MW -> PLAY : Start(VM.Advance)
 
@@ -58,14 +58,14 @@ loop mỗi nhịp đồng hồ (≈350 ms) cho tới khi hết bước
   PLAY -> VM : Advance()
   VM -> REC : StepForward()
   REC -> STEP : Apply()
-  REC -> OBS : OnTimelineChanged(Snapshot())
+  REC -> OBS : OnTimelineChanged
   OBS -> CV : InvalidateVisual()
   VM --> PLAY : true / false
 end
 
 PLAY -> MW : Finished
 MW -> VM : TogglePlay()
-note right of PLAY
+note over PLAY
   Đồng hồ thuộc tầng View; logic timeline vẫn
   nằm ở StepRecorder trong Core.
 end note

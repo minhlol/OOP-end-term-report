@@ -127,7 +127,7 @@ Sau đó (tuỳ chọn, không tính cổng 7): bản xuất cuối
 
 Kết quả kỳ vọng: **tổng ≥ 56 commit**, `minhlol` ≥ 10, Hùng ≥ 10 (mỗi người đã chỉ còn
 một tên hiển thị) → cổng 7 đạt, `check_evidence.py` báo **8 PASS · 0 FAIL**, và `--strict`
-cũng đạt (128 ca, 76/52).
+cũng đạt (134 ca, 79/55).
 
 > Đã đạt tại commit `3d4611e`: `minhlol` 46, `Đoàn Việt Hùng` 10, `Tổng: 8 PASS · 0 FAIL`.
 

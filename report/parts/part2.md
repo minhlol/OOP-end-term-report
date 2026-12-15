@@ -4,9 +4,11 @@
 
 ## II.1. Kiến trúc bốn tầng
 
-![Hình H2 — kiến trúc bốn tầng và chiều phụ thuộc một chiều](../figures/layers.png){width=88%}
+![Hình H2 — kiến trúc bốn tầng và chiều phụ thuộc một chiều](../figures/layers.png){width=60%}
 
 *Hình H2 — bốn tầng và chiều phụ thuộc một chiều. Nguồn `diagrams/layers.puml`.*
+
+Hình chỉ vẽ bốn tầng ở mức gói; thành phần bên trong từng tầng ở bảng dưới.
 
 | Tầng (thư mục / namespace) | Trách nhiệm | Được phép phụ thuộc |
 |---|---|---|
@@ -31,19 +33,69 @@ nhau không" và "zoom có giữ đúng điểm dưới con trỏ không" chỉ 
 phải biết tầng ứng dụng.
 
 Ranh giới này được kiểm tự động bởi cổng 5 (mục I.6): Core không có tham chiếu nào tới
-Avalonia, và 128 ca kiểm thử chạy mà không khởi tạo Avalonia.
+Avalonia, và 134 ca kiểm thử chạy mà không khởi tạo Avalonia.
 
 ## II.2. Sơ đồ lớp
 
-![Hình H3 — sơ đồ lớp tổng thể, 71 kiểu](../figures/class-diagram.png){width=100%}
+Sơ đồ lớp của báo cáo gồm 11 hình: **Hình H3a** là sơ đồ gói, **Hình H3b–H3k** là sơ đồ
+lớp của từng gói. Cách trình bày này do kích thước: sơ đồ gộp 72 kiểu rộng 163 cm ở cỡ
+chữ 13 pt, in vào cột chữ 16,5 cm thì chữ chỉ còn khoảng 1,3 pt. Tách theo gói, chữ
+trong hình còn 8–10 pt, đọc được trên bản in. Cả 11 hình sinh từ một tệp nguồn duy nhất
+`diagrams/class-diagram.puml` qua `scripts/split-class-diagram.py`; cổng 4 kiểm tệp nguồn
+này, nên các hình không thể lệch khỏi mã.
 
-*Hình H3 — sơ đồ lớp tổng thể: 71 kiểu, 217 thành viên, 94 quan hệ. Nguồn `diagrams/class-diagram.puml`.*
+Sơ đồ vẽ đủ 72 kiểu trong mã nguồn, chia 9 gói: Domain (15 thực thể), Support (5 kiểu hỗ
+trợ), Algorithms (10), Steps (9), Layout (10), Rendering (7), Persistence & Service (5),
+Error (3), Presentation (8); tổng cộng 218 thành viên. Trong 96 quan hệ, 61 quan hệ nằm
+trọn trong một hình, 31 quan hệ giữa các gói vẽ ở Hình H3a, và 4 quan hệ nối hai nửa của
+gói Domain và Layout được vẽ ở hình chứa đầu nhận, với đầu còn lại là ô «xem Hình …»
+(3 quan hệ ở Hình H3b, 1 quan hệ ở Hình H3h).
 
-Sơ đồ lớp chuẩn của báo cáo. Các mục sau đây trích "Hình H3", không vẽ lại.
+Các mục sau đây trích các hình này, không vẽ lại.
 
-Sơ đồ vẽ đủ 71 kiểu trong mã nguồn, chia 9 gói: Domain (15 thực thể), Support (5 kiểu hỗ
-trợ), Algorithms (10), Steps (9), Layout (9), Rendering (7), Persistence & Service (5),
-Error (3), Presentation (8). Tổng cộng 217 thành viên và 94 quan hệ.
+![Hình H3a — quan hệ giữa 9 gói](../figures/class-packages.png){width=98%}
+
+*Hình H3a — 9 gói và 31 quan hệ giữa các gói; số cạnh mũi tên là số quan hệ. Nguồn `diagrams/class-diagram.puml`.*
+
+![Hình H3b — gói Domain, phần 1: đồ thị, cạnh, đường đi](../figures/class-domain-graph.png){width=100%}
+
+*Hình H3b — Domain 7/15 thực thể: `Graph`, `Vertex`, `GraphEdge`, `WeightedEdge`, `FlowEdge`, `GraphPath`, `DistanceLabel`. Hai ô «xem H3c» mang hai quan hệ `ResidualNetwork ..> Graph`, `ResidualNetwork ..> FlowEdge`.*
+
+![Hình H3c — gói Domain, phần 2: tham số, kết quả, mạng thặng dư](../figures/class-domain-run.png){width=90%}
+
+*Hình H3c — Domain 8/15 thực thể: `AlgorithmParameters`, `AlgorithmRun`, `ShortestPathRun`, `MaxFlowRun`, `Augmentation`, `MinimumCut`, `ResidualNetwork`, `ResidualArc`.*
+
+![Hình H3d — năm kiểu hỗ trợ](../figures/class-support.png){width=57%}
+
+*Hình H3d — Support: `ValidationIssue`, `VertexVisualState`, `EdgeVisualState`, `TimelineSnapshot`, `AlgorithmKind`.*
+
+![Hình H3e — gói Algorithms](../figures/class-algorithms.png){width=80%}
+
+*Hình H3e — Algorithms: `IGraphAlgorithm`, `ShortestPathAlgorithmBase` và hai lớp con, `FordFulkersonAlgorithm`, hai heuristic, ba factory.*
+
+![Hình H3f — gói Steps (Command + Observer)](../figures/class-steps.png){width=100%}
+
+*Hình H3f — Steps: `IGraphStep`, 5 lớp bước, `StepRecorder`, `IStepObserver`, `VisualizationState`.*
+
+![Hình H3g — gói Layout, phần 1: chiến lược](../figures/class-layout-strategies.png){width=100%}
+
+*Hình H3g — Layout 7/10 kiểu: `ILayoutStrategy`, năm lớp bố trí, `LayoutFactory`.*
+
+![Hình H3h — gói Layout, phần 2: kết quả, tinh chỉnh, đo lường](../figures/class-layout-support.png){width=100%}
+
+*Hình H3h — Layout 3/10 kiểu: `LayoutResult`, `LayoutRefinement`, `LayoutMetrics`; ô «xem H3g» mang quan hệ `ILayoutStrategy ..> LayoutResult`.*
+
+![Hình H3i — gói Rendering](../figures/class-rendering.png){width=100%}
+
+*Hình H3i — Rendering: `Vector2`, `CurveKind`, `EdgeCurve`, `EdgeCurveBuilder`, `LabelBox`, `LabelLayout`, `ViewportTransform`.*
+
+![Hình H3j — gói Persistence & Service và Error](../figures/class-persistence.png){width=100%}
+
+*Hình H3j — `IGraphRepository`, hai repository, `GraphService`, `Fmt`, và ba lớp ngoại lệ.*
+
+![Hình H3k — gói Presentation](../figures/class-presentation.png){width=73%}
+
+*Hình H3k — Presentation: `GraphViewModel`, `ResultViewModel`, `PlaybackController`, `GraphCanvas`, `GraphRenderer`, `MainWindow`, `App`, `ObservableObjectBase`.*
 
 Sơ đồ đồng bộ với mã theo ba chiều, và cả ba đều được cổng 4 kiểm tự động:
 
@@ -54,7 +106,7 @@ Sơ đồ đồng bộ với mã theo ba chiều, và cả ba đều được c�
    ứng trong mã, không chỉ là một chuỗi xuất hiện trong tệp.
 3. Hai đầu quan hệ: mỗi mũi tên phải trỏ tới kiểu có thật.
 
-Cổng 4 không kiểm ngữ nghĩa của quan hệ. Nhóm đã rà tay 94 quan hệ và sửa năm chỗ sai ở
+Cổng 4 không kiểm ngữ nghĩa của quan hệ. Nhóm đã rà tay 96 quan hệ và sửa năm chỗ sai ở
 bản nháp đầu:
 
 | Sai | Đúng | Vì sao |
@@ -65,7 +117,7 @@ bản nháp đầu:
 | `GraphService *-- Graph` | `GraphService --> Graph` | service không tạo ra đồ thị (repository tạo) |
 | (thiếu) | `VisualizationState ..> VertexVisualState` | bổ sung |
 
-### Vì sao 71 kiểu, không phải ít hơn
+### Vì sao 72 kiểu, không phải ít hơn
 
 Một lớp chỉ đáng giữ khi nó có lý do thay đổi riêng. Nhóm dùng năm tiêu chí: lớp phải
 làm được ít nhất một việc — tách một lý do đổi độc lập; đặt ranh giới kiến trúc giữa
@@ -85,7 +137,7 @@ Bảng dưới đây cho biết mỗi nhóm cơ chế giữ trách nhiệm gì.
 | **Algorithms** — `IGraphAlgorithm`, `ShortestPathAlgorithmBase` + hai lớp con, `FordFulkersonAlgorithm`, hai heuristic, ba factory, `DistanceLabel`, `ResidualNetwork`, `ResidualArc` | Lời gọi thuật toán rơi về `switch` theo id trong ViewModel. Ba thuật toán khác cấu trúc dữ liệu và điều kiện dừng (hàng đợi ưu tiên so với DFS trên mạng thặng dư), nên gộp thì `Solve()` thành một khối `switch`; mạng thặng dư cũng mất ranh giới riêng (BR5) |
 | **AlgorithmRun** — `ShortestPathRun`, `MaxFlowRun` | Hai lớp con không có trường chung (`GraphPath` + số đỉnh chốt so với `Augmentations` + `MinimumCut`); gộp thì một nửa số trường luôn `null` |
 | **Persistence & Service** — `IGraphRepository`, `CsvGraphRepository`, `JsonGraphRepository`, `GraphService`, `Fmt` | Tầng trình bày đọc/ghi tệp trực tiếp; phép chọn theo đuôi tệp tràn vào tầng ứng dụng thay vì nằm ở biên; đổi định dạng chạm tầng ứng dụng và BR9 không còn nơi cài |
-| **Layout** — `ILayoutStrategy`, bốn lớp bố trí, `LayoutFactory`, `LayoutResult`, `LayoutRefinement` | Mỗi lần thêm bố trí phải sửa ViewModel thay vì thêm lớp (III.4, phép đo 2) |
+| **Layout** — `ILayoutStrategy`, năm lớp bố trí (`RadialLayout`, `LayeredLayout`, `ForceDirectedLayout`, `GivenCoordinatesLayout`, `AutoLayout`), `LayoutFactory`, `LayoutResult`, `LayoutRefinement` | Mỗi lần thêm bố trí phải sửa ViewModel thay vì thêm lớp (III.4, phép đo 2) |
 | **Rendering** — `GraphRenderer`, `EdgeCurve`, `EdgeCurveBuilder`, `LabelLayout`, `GraphCanvas` | Phép vẽ không tách khỏi control nên không kiểm được nếu không dựng Avalonia |
 | **Presentation** — `GraphViewModel`, `ResultViewModel`, `PlaybackController`, `MainWindow`, `ObservableObjectBase` | Mất chỗ duy nhất biết cả service lẫn canvas; hoặc service bị kéo xuống control, phạm ranh giới tầng (cổng 5) |
 | **Error** — `GraphLabException`, hai lớp con, `ValidationIssue` | Mỗi nơi gọi tự `catch`; lỗi hệ thống lọt vào cùng nhánh với lỗi nghiệp vụ |
@@ -148,7 +200,8 @@ sang lớp cơ sở trừu tượng, `DijkstraAlgorithm` chỉ còn 9 dòng.
 ## II.4. Bốn sơ đồ tương tác
 
 Cả bốn sơ đồ phản ánh đúng thứ tự gọi hàm khi chạy; tên phương thức trên sơ đồ là tên
-thật trong mã.
+thật trong mã. Mỗi sơ đồ vẽ các cột chính để chữ còn đọc được khi in; lời gọi phụ (tạo
+tham số, `ValidateFor`, `IGraphStep.Apply`) ghi trong note.
 
 ### H4 — Chạy Dijkstra từ lúc bấm nút tới lần vẽ lại (UC4 + UC5)
 
@@ -166,7 +219,7 @@ chốt, và thanh tua dài hơn số đỉnh.
 
 ### H5 — Tua lui và kéo thanh tua (UC5)
 
-![Hình H5 — tuần tự: tua lui và kéo thanh tua](../figures/undo-seek.png){height=18cm}
+![Hình H5 — tuần tự: tua lui và kéo thanh tua](../figures/undo-seek.png){width=96%}
 
 *Hình H5 — tua lui và kéo thanh tua. Nguồn `diagrams/sequence/undo-seek.puml`.*
 
@@ -193,7 +246,7 @@ Hai chi tiết đáng chú ý:
 
 ### H7 — Hoạt động: nạp tệp có xử lý lỗi (UC1)
 
-![Hình H7 — hoạt động: nạp tệp có xử lý lỗi](../figures/load-graph.png){height=16cm}
+![Hình H7 — hoạt động: nạp tệp có xử lý lỗi](../figures/load-graph.png){width=84%}
 
 *Hình H7 — hoạt động nạp tệp có nhánh lỗi. Nguồn `diagrams/activity/load-graph.puml`.*
 

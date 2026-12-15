@@ -74,9 +74,10 @@ UC4 đã kết thúc. Những phụ thuộc nội bộ có thật được thể
 Phần II. Thêm một mũi tên `<<include>>` chỉ vì giáo trình có dạy ký pháp đó sẽ đưa vào
 mô hình một quan hệ không tồn tại.
 
-![Hình H1 — sơ đồ use case: tám oval độc lập, hai tác nhân](../figures/usecase.png){height=15cm}
+![Hình H1 — sơ đồ use case: tám oval độc lập, hai tác nhân](../figures/usecase.png){width=55%}
 
-*Nguồn `diagrams/usecase.puml`, sinh bằng PlantUML.*
+*Hình H1 — tám use case độc lập, hai tác nhân; không dùng `<<include>>` hay `<<extend>>`.
+Nguồn `diagrams/usecase.puml`, sinh bằng PlantUML.*
 
 ## I.3. Đặc tả tám use case
 
@@ -220,10 +221,10 @@ quả. Các kiểu không có vòng đời và không mang hành vi nghiệp v�
 `AlgorithmKind`) xếp vào nhóm kiểu hỗ trợ và không tính vào 15.
 
 Báo cáo dùng ba con số tách biệt nhau: 15 lớp thực thể (ba bảng dưới), 5 kiểu hỗ trợ
-(bảng cuối mục này), tức 20 kiểu miền, và 71 kiểu trong sơ đồ lớp H3 — gồm cả giao diện,
-thuật toán, bố trí, lưu trữ, service, ViewModel, control và hình học vẽ. Con số 68 là số
-kiểu của phần cài đặt, không phải số lớp thực thể, và không dùng để trả lời dòng 2 của
-bảng chấm.
+(bảng cuối mục này), tức 20 kiểu miền, và 72 kiểu trong sơ đồ lớp (Hình H3a–H3k) — gồm
+cả giao diện, thuật toán, bố trí, lưu trữ, service, ViewModel, control và hình học vẽ.
+Con số 72 là số kiểu của cả sơ đồ lớp, không phải số lớp thực thể, và không dùng để trả
+lời dòng 2 của bảng chấm.
 
 Năm lớp dễ bị coi là "không phải thực thể" — `GraphEdge`, `AlgorithmParameters`,
 `AlgorithmRun`, `GraphPath`, `DistanceLabel` — được giải thích ở đoạn "Vì sao đây là thực
@@ -304,10 +305,10 @@ Ba lớp dưới đây là thực thể chứ không phải DTO:
 | `TimelineSnapshot` | Kiểu truyền dữ liệu bất biến giữa recorder và observer |
 | `AlgorithmKind` | Enum ba giá trị, chỉ dùng để kiểm tham số (BR6) và chọn cài đặt |
 
-`LayoutResult` không nằm trong năm kiểu này: theo sơ đồ lớp H3 nó thuộc gói Layout
-(mục II.2), tức là một trong 48 kiểu cài đặt còn lại.
+`LayoutResult` không nằm trong năm kiểu này: theo sơ đồ lớp (Hình H3h) nó thuộc gói Layout
+(mục II.2), tức là một trong 52 kiểu cài đặt còn lại.
 
-Vậy tổng cộng có 15 lớp thực thể + 5 kiểu hỗ trợ = 20 kiểu miền. 48 kiểu còn lại của phần
+Vậy tổng cộng có 15 lớp thực thể + 5 kiểu hỗ trợ = 20 kiểu miền. 52 kiểu còn lại của phần
 cài đặt (giao diện, thuật toán, bố trí, repository, service, ViewModel, control và hình
 học vẽ) được vẽ đủ trong sơ đồ lớp ở Phần II; tiêu chí giữ lớp ở mục II.2.
 
@@ -389,7 +390,7 @@ MainWindow.OnRun
 ```
 
 Không có mũi tên nào từ `Core` quay lại `App`. Nhờ vậy `GraphLab.Tests` kiểm được toàn
-bộ logic mà không dựng giao diện: 128 ca kiểm thử chạy mà không khởi tạo Avalonia. Chế
+bộ logic mà không dựng giao diện: 134 ca kiểm thử chạy mà không khởi tạo Avalonia. Chế
 độ dòng lệnh `--render` cũng đi đúng đường này (`GraphViewModel.Run` rồi
 `GraphCanvas.Render` ra PNG, chi tiết ở mục V.2), nên ảnh trong báo cáo là ảnh của
 chính chương trình.

@@ -31,6 +31,36 @@ public class AutoLayoutTests
 
     [Fact]
     [Trait("Owner", "Minh")]
+    public void GivenCoordinatesLayout_KeepsAGridSquareWithNoCrossings()
+    {
+        var graph = Load("mesh-6x6.csv");
+
+        var layout = new GivenCoordinatesLayout().Compute(graph);
+
+        Assert.Equal("coordinates", layout.StrategyId);
+        Assert.Equal(0, LayoutMetrics.CrossingCount(graph, layout));
+
+        var lengths = graph.Edges
+            .Select(e => LayoutMetrics.Distance(layout, e.From.Id, e.To.Id))
+            .ToArray();
+        Assert.True(lengths.Max() / lengths.Min() < 1.05, $"cạnh không đều: {lengths.Max() / lengths.Min():0.###}");
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void GivenCoordinatesLayout_FallsBackToForceWhenSomeVertexHasNoCoordinates()
+    {
+        var graph = Load("no-coords.csv");
+
+        var layout = new GivenCoordinatesLayout().Compute(graph);
+
+        // Không có toạ độ: không bỏ đỉnh nào lại, và kết quả là bố trí lực.
+        Assert.Equal(graph.VertexCount, layout.Positions.Count);
+        Assert.Equal("force", layout.StrategyId);
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
     public void AutoLayout_PicksRadialForATree()
     {
         var graph = Tree();
@@ -104,6 +134,16 @@ public class AutoLayoutTests
         Assert.False(AutoLayout.IsForest(graph));
         Assert.True(AutoLayout.IsAcyclic(graph));
         Assert.Equal("layered", AutoLayout.ChooseId(graph));
+    }
+
+    [Fact]
+    [Trait("Owner", "Minh")]
+    public void AutoLayout_PicksCoordinatesWhenEveryVertexHasCoordinates()
+    {
+        var graph = Load("mesh-6x6.csv");
+
+        Assert.Equal("coordinates", AutoLayout.ChooseId(graph));
+        Assert.Equal("coordinates", new AutoLayout().Compute(graph).StrategyId);
     }
 
     [Fact]

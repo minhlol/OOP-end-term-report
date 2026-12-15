@@ -25,7 +25,7 @@ public sealed class GraphViewModel : ObservableObjectBase, IStepObserver
 
     private string _statusText = "Chưa nạp đồ thị.";
     private string _selectedAlgorithmId = "dijkstra";
-    private string _selectedLayoutId = "radial";
+    private string _selectedLayoutId = "auto";
     private string _selectedHeuristicId = "euclid";
     private string _sourceId = string.Empty;
     private string _targetId = string.Empty;

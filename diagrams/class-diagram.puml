@@ -24,7 +24,7 @@ package "Domain — thực thể (15)" as domain #FDF4E3 {
     + Edges : IReadOnlyList<WeightedEdge>
     + VertexCount : int
     + EdgeCount : int
-    + AddVertex(id, label, x, y) : Vertex
+    + AddVertex(id, label, …) : Vertex
     + AddEdge(edge) : void
     + Neighbours(vertex) : IEnumerable
     + GetVertex(id) : Vertex
@@ -311,14 +311,18 @@ package "Persistence & Service" as io #F1ECF7 {
 
     class LayoutRefinement {
       + DefaultMinDistance : double
-      + NormalizeUniform(ids, xs, ys, margin) : Dictionary<string, (double, double)>
-      + SpaceOut(input, minDistance, margin, passes) : Dictionary<string, (double, double)>
+      + NormalizeUniform(ids, xs, …) : Dictionary<string, (double, double)>
+      + SpaceOut(input, minDistance, …) : Dictionary<string, (double, double)>
     }
 
     class AutoLayout {
       + ChooseId(graph) : string
       + IsForest(graph) : bool
       + IsAcyclic(graph) : bool
+      + Compute(graph) : LayoutResult
+    }
+
+    class GivenCoordinatesLayout {
       + Compute(graph) : LayoutResult
     }
 
@@ -379,7 +383,7 @@ package "Rendering" as render #E8F1FA {
   class EdgeCurveBuilder {
     + DefaultParallelSpacing : double
     + DefaultSelfLoopSize : double
-    + Build(graph, positionOf, vertexRadius, parallelSpacing, selfLoopSize) : IReadOnlyDictionary<string, EdgeCurve>
+    + Build(graph, positionOf, …) : IReadOnlyDictionary<string, EdgeCurve>
   }
 
   struct LabelBox {
@@ -396,7 +400,7 @@ package "Rendering" as render #E8F1FA {
 
   class LabelLayout {
     + DefaultPadding : double
-    + Place(candidates, width, height, occupied, padding) : int
+    + Place(candidates, width, …) : int
     + Centered(center, width, height) : LabelBox
     + Collides(box, occupied, padding) : bool
   }
@@ -406,10 +410,10 @@ package "Rendering" as render #E8F1FA {
     + Scale : double
     + OffsetX : double
     + OffsetY : double
-    + ToScreen(nx, ny, width, height) : Vector2
+    + ToScreen(nx, ny, …) : Vector2
     + ToWorld(screen, width, height) : Vector2
     + Pan(dx, dy) : ViewportTransform
-    + ZoomAt(factor, screenAnchor, width, height, minScale, maxScale) : ViewportTransform
+    + ZoomAt(factor, screenAnchor, …) : ViewportTransform
   }
 }
 
@@ -477,7 +481,7 @@ package "Presentation" as ui #DDE9F6 {
   }
 
   class GraphRenderer {
-    + Draw(context, graph, layout, snapshot, view, width, height, pulse) : void
+    + Draw(context, graph, …) : void
   }
 
   class App {
@@ -577,7 +581,9 @@ ILayoutStrategy <|.. RadialLayout
 ILayoutStrategy <|.. LayeredLayout
 ILayoutStrategy <|.. ForceDirectedLayout
 ILayoutStrategy <|.. AutoLayout
+ILayoutStrategy <|.. GivenCoordinatesLayout
 AutoLayout ..> LayoutFactory : uỷ quyền chọn
+GivenCoordinatesLayout ..> Vertex : đọc toạ độ thuật toán
 LayoutMetrics ..> LayoutResult : đọc vị trí
 LayoutMetrics ..> Graph : đọc cạnh
 ILayoutStrategy ..> Graph : đọc để bố trí

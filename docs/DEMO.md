@@ -14,7 +14,7 @@ dotnet build GraphLab.sln -c Release
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
 ```
 
-- Mở sẵn cửa sổ ở `small-weighted`, bố trí `radial`.
+- Mở sẵn cửa sổ ở `small-weighted`, bố trí `auto` (chọn `coordinates` vì đồ thị có toạ độ).
 - Dự phòng: ảnh trong `report/figures/` nếu máy chiếu trục trặc.
 - Dự phòng 2: `--render` sinh lại đúng ảnh đó bằng dòng lệnh (không cần chuột).
 
@@ -109,15 +109,15 @@ Trên lưới này đúng, nên heuristic nhất quán."*
 | `no-coords.csv` | dijkstra / astar + euclid | `A→D = 6` / BR7 *thiếu toạ độ* |
 | `disconnected.csv` | dijkstra `A→F` / `D→E` | "Không có đường từ A tới F" / 1 |
 | `mesh-6x6.csv` | dijkstra vs astar `00→05` | 500; Dijkstra chốt **16**, A\* chốt **6**; zoom quanh con trỏ để thử |
-| `vietnam-roads.csv` | bố trí `auto` | mạng đường bộ 35 thành phố; `auto` chọn `force`; A\* + euclid hợp lệ (`hanoi→hcm = 1615`) |
+| `vietnam-roads.csv` | bố trí `auto` | mạng đường bộ 35 thành phố; `auto` chọn `coordinates` (hình địa lý thật); A\* + euclid hợp lệ (`hanoi→hcm = 1615`) |
 
 ## 5. Kiểm thử và đóng gói (1 phút)
 
 ```powershell
 dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"
-# Passed! - Failed: 0, Passed: 128
+# Passed! - Failed: 0, Passed: 134
 python scripts\check_evidence.py
-# 8 cổng: BR 12/12, sơ đồ 71 kiểu khớp mã, Core không phụ thuộc Avalonia
+# 8 cổng: BR 12/12, sơ đồ 72 kiểu khớp mã, Core không phụ thuộc Avalonia
 ```
 
 - Mở `dist\GraphLab.App.exe` từ thư mục đã copy sang chỗ khác → chạy được, không

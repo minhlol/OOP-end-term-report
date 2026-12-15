@@ -13,9 +13,9 @@ Bài tập lớn môn **Lập trình hướng đối tượng (MI4090)** — nh�
 - **Ba thuật toán:** Dijkstra, A\* (heuristic `0` hoặc Euclid), Ford–Fulkerson (DFS).
 - **Timeline hoàn tác thật:** mỗi bước giữ giá trị trước/sau của đúng phần tử nó đổi
   (Command), nên tua lui là khôi phục trạng thái, không phải chạy lại thuật toán.
-- **Bố trí thay đổi khi chạy:** `radial`, `layered`, `force`, và `auto` (chọn theo cấu trúc: cây → radial, DAG → layered, có chu trình → force) — đổi bố trí không đổi kết quả thuật toán.
+- **Bố trí thay đổi khi chạy:** `radial`, `layered`, `force`, `coordinates` (dùng toạ độ thuật toán có sẵn), và `auto` (mọi đỉnh có toạ độ → `coordinates`; cây → `radial`; DAG → `layered`; có chu trình → `force`) — đổi bố trí không đổi kết quả thuật toán.
 - **Nạp/lưu CSV và JSON**, lỗi báo kèm số dòng cho cả tệp.
-- **Không phụ thuộc giao diện ở tầng miền:** 128 ca kiểm thử chạy mà không khởi tạo Avalonia.
+- **Không phụ thuộc giao diện ở tầng miền:** 134 ca kiểm thử chạy mà không khởi tạo Avalonia.
 
 ## Yêu cầu
 
@@ -27,7 +27,7 @@ Bài tập lớn môn **Lập trình hướng đối tượng (MI4090)** — nh�
 
 ```powershell
 dotnet build GraphLab.sln
-dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"   # 128 ca
+dotnet test tests\GraphLab.Tests --logger "trx;LogFileName=team69.trx"   # 134 ca
 dotnet run --project src\GraphLab.App
 ```
 
@@ -63,13 +63,14 @@ Tệp `.puml` vẫn là nguồn gốc; sửa trong `.drawio` thì báo cáo khô
 |---|---|
 | `src/GraphLab.Core/` | Tầng miền, ứng dụng và lưu trữ — **không** tham chiếu Avalonia |
 | `src/GraphLab.App/` | Giao diện Avalonia: Views, ViewModels, Controls |
-| `tests/GraphLab.Tests/` | 128 ca kiểm thử, chia 76 (Minh) / 52 (Hùng) |
+| `tests/GraphLab.Tests/` | 134 ca kiểm thử, chia 79 (Minh) / 55 (Hùng) |
 | `data/graphs/` | 12 bộ dữ liệu mẫu (đường đi, luồng, lưới nhất quán/không, tệp lỗi, cạnh âm, cạnh song song, thiếu toạ độ, không liên thông, lưới 6×6) |
 | `diagrams/` | Nguồn PlantUML của mọi hình trong báo cáo; `graphlab-style.iuml` là bảng màu dùng chung |
 | `diagrams/drawio/` | Bản chép `.drawio` của 7 sơ đồ, mở và sửa tay bằng diagrams.net |
 | `report/` | Báo cáo Markdown, `figures/`, và script ghép/xuất `.docx` |
 | `scripts/check_evidence.py` | Tám cổng kiểm minh chứng (điểm vào code, BR, `.trx`, sơ đồ lớp, ranh giới tầng, đường dẫn, Git, hình) |
-| `scripts/render-figures.ps1` | Sinh lại 7 sơ đồ và 7 ảnh giao diện trong `report/figures/` từ nguồn |
+| `scripts/render-figures.ps1` | Sinh lại sơ đồ và 7 ảnh giao diện trong `report/figures/` từ nguồn |
+| `scripts/split-class-diagram.py` | Tách `diagrams/class-diagram.puml` thành 11 hình theo gói cho báo cáo |
 | `scripts/puml-to-drawio.py` | Chép 7 sơ đồ `.puml` sang `diagrams/drawio/*.drawio` để sửa tay |
 | `docs/` | `DEMO.md` (kịch bản 10 phút), `QA-BANK.md` (40 câu vấn đáp), `GIT-WORKFLOW.md` |
 

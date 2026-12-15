@@ -11,6 +11,8 @@ namespace GraphLab.Core.Layout;
 /// <para>
 /// Thứ tự xét:
 /// <list type="number">
+/// <item>Mọi đỉnh đều có <b>toạ độ thuật toán</b> → <c>coordinates</c>: đồ thị đã kèm sẵn
+/// hình vẽ của nó (lưới, bản đồ, mạng luồng) thì dùng thẳng, không để lực bẻ hình.</item>
 /// <item>Đồ thị <b>rừng</b> (kể cả cây, không có chu trình khi bỏ hướng và không có cạnh
 /// song song/vòng tự thân) → <c>radial</c>: đỉnh xếp trên vòng tròn nên không có dây cung
 /// dài cắt nhau, đúng dáng của một cây.</item>
@@ -38,6 +40,11 @@ public sealed class AutoLayout : ILayoutStrategy
     public static string ChooseId(Graph graph)
     {
         ArgumentNullException.ThrowIfNull(graph);
+
+        if (graph.Vertices.Count > 0 && graph.Vertices.All(v => v.HasAlgorithmicCoordinates))
+        {
+            return "coordinates";
+        }
 
         if (IsForest(graph))
         {
